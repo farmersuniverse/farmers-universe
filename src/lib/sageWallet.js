@@ -10,6 +10,7 @@ const SAGE_METHODS = [
   "chia_getNextAddress",
   "chia_getNFTs",
   "chia_createOfferForIds",
+  "chia_send",
   "chia_getSyncStatus",
 ];
 
@@ -120,4 +121,22 @@ export async function createBurnToMintOffer({ v1LauncherIds, targetV2LauncherId 
     throw new Error("Sage Wallet did not return a valid offer1 string.");
   }
   return offer;
+}
+
+/**
+ * Send an XCH donation directly to the V2 distributor wallet via Sage Wallet (CHIP-0002 chia_send).
+ */
+export async function sendXchDonation({ address, amountXch }) {
+  const num = Number(amountXch);
+  if (!Number.isFinite(num) || num <= 0) {
+    throw new Error("Enter a valid positive XCH amount.");
+  }
+  const amountMojos = Math.round(num * 1e12);
+  return sageRequest("chia_send", {
+    walletId: 1,
+    address,
+    amount: amountMojos,
+    fee: 0,
+    memos: ["Farmers Universe V2 XCH Support"],
+  });
 }

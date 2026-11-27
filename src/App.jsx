@@ -13,10 +13,15 @@ import {
   ExternalLink,
   Copy,
   Trophy,
+  Heart,
+  RefreshCw,
+  X,
 } from "lucide-react";
+import QRCode from "qrcode";
 import {
   API_BASE_URL,
   BURN_ADDRESS,
+  DISTRIBUTOR_ADDRESS,
   MIGRATION_TRACKS,
   WHITELIST_CUTOFF,
 } from "./lib/config.js";
@@ -24,6 +29,7 @@ import {
   connectSageWallet,
   createBurnToMintOffer,
   disconnectSageWallet,
+  sendXchDonation,
 } from "./lib/sageWallet.js";
 
 function formatCountdown(secondsLeft) {
@@ -64,6 +70,15 @@ export default function App() {
   const [s0Address, setS0Address] = useState("");
   const [s0Status, setS0Status] = useState(null);
   const [simCounts, setSimCounts] = useState({ astro_plot: 1, astro_rover: 1, space_farmer: 1 });
+
+  // Donate XCH modal state
+  const [donateOpen, setDonateOpen] = useState(false);
+  const [donateQr, setDonateQr] = useState("");
+  const [donateAmount, setDonateAmount] = useState("0.5");
+  const [donateStatus, setDonateStatus] = useState(null);
+  const [donateCopied, setDonateCopied] = useState(false);
+  const [treasury, setTreasury] = useState(null);
+  const [treasuryLoading, setTreasuryLoading] = useState(false);
 
   const track = useMemo(
     () => MIGRATION_TRACKS.find((t) => t.key === selectedTrack) || MIGRATION_TRACKS[0],
@@ -280,6 +295,63 @@ export default function App() {
     }
   }
 
+  async function refreshTreasury() {
+    setTreasuryLoading(true);
+    try {
+      const r = await fetch(`${API_BASE_URL}/api/treasury`);
+      if (r.ok) setTreasury(await r.json());
+    } catch {
+      // ignore transient errors
+    } finally {
+      setTreasuryLoading(false);
+    }
+  }
+
+  async function openDonateModal() {
+    setDonateOpen(true);
+    setDonateStatus(null);
+    refreshTreasury();
+    if (!donateQr) {
+      try {
+        const url = await QRCode.toDataURL(DISTRIBUTOR_ADDRESS, { width: 220, margin: 2 });
+        setDonateQr(url);
+      } catch {
+        // ignore QR error
+      }
+    }
+  }
+
+  function copyDistributorAddress() {
+    navigator.clipboard?.writeText(DISTRIBUTOR_ADDRESS);
+    setDonateCopied(true);
+    setTimeout(() => setDonateCopied(false), 2000);
+  }
+
+  async function handleDonateViaSage(amountOverride) {
+    const amt = amountOverride ?? donateAmount;
+    if (!wallet.connected) {
+      setDonateStatus({
+        type: "info",
+        text: "Scan the QR code or copy the XCH address in Sage Wallet — or connect Sage Wallet first to send in 1 click.",
+      });
+      return;
+    }
+    setBusy(true);
+    setDonateStatus(null);
+    try {
+      await sendXchDonation({ address: DISTRIBUTOR_ADDRESS, amountXch: amt });
+      setDonateStatus({
+        type: "success",
+        text: `Thank you! Sent ${amt} XCH to the V2 distributor wallet.`,
+      });
+      setTimeout(refreshTreasury, 4000);
+    } catch (err) {
+      setDonateStatus({ type: "error", text: err?.message || String(err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function handleSeason0Register(e) {
     e.preventDefault();
     setS0Status(null);
@@ -361,7 +433,16 @@ export default function App() {
             </button>
           </nav>
 
-          <div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={openDonateModal}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 text-sm font-semibold hover:bg-amber-500/25 transition"
+            >
+              <Heart className="w-4 h-4 fill-amber-400/30" />
+              <span className="hidden sm:inline">Donate XCH</span>
+              <span className="sm:hidden">XCH</span>
+            </button>
+
             {wallet.connected ? (
               <button
                 onClick={handleDisconnectSage}
@@ -897,11 +978,152 @@ export default function App() {
         </div>
       )}
 
+      {/* Donate XCH Modal */}
+      {donateOpen && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-3xl bg-space-900 border border-amber-400/30 p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <Heart className="w-5 h-5 text-amber-400 fill-amber-400/30" />
+                Support Farmers Universe (XCH)
+              </h3>
+              <button
+                onClick={() => setDonateOpen(false)}
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Contributions directly fund the V2 distributor wallet for Chia mainnet NFT
+              minting, zero-fee Burn-to-Mint swaps, and Season 0 operations.
+            </p>
+
+            {/* Live Distributor Balance */}
+            <div className="rounded-2xl bg-space-950 border border-white/10 p-3.5 flex items-center justify-between">
+              <div>
+                <div className="text-[11px] text-slate-400">Live V2 Distributor Balance</div>
+                <div className="text-lg font-bold font-mono text-emerald-400">
+                  {treasury ? `${treasury.balance_xch.toFixed(6)} XCH` : "Loading..."}
+                </div>
+              </div>
+              <button
+                onClick={refreshTreasury}
+                disabled={treasuryLoading}
+                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition"
+                title="Refresh on-chain balance"
+              >
+                <RefreshCw className={`w-4 h-4 ${treasuryLoading ? "animate-spin" : ""}`} />
+              </button>
+            </div>
+
+            {/* QR Code */}
+            {donateQr && (
+              <div className="flex flex-col items-center gap-2">
+                <img
+                  src={donateQr}
+                  alt="Distributor XCH Address QR"
+                  className="rounded-2xl border border-white/10 bg-white p-1.5"
+                />
+                <span className="text-[11px] text-slate-400">
+                  Scan directly with Sage Wallet or copy address below
+                </span>
+              </div>
+            )}
+
+            {/* Address Copy Box */}
+            <div className="rounded-xl bg-space-950 border border-white/10 p-2.5 flex items-center gap-2">
+              <code className="text-[11px] text-emerald-300 break-all flex-1">
+                {DISTRIBUTOR_ADDRESS}
+              </code>
+              <button
+                onClick={copyDistributorAddress}
+                className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white shrink-0"
+              >
+                {donateCopied ? "Copied!" : "Copy"}
+              </button>
+            </div>
+
+            {/* Quick Sage Wallet Send */}
+            <div className="space-y-2 pt-1">
+              <div className="text-[11px] font-semibold text-slate-300">
+                Quick Donate via Sage Wallet (CHIP-0002)
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {["0.1", "0.5", "1.0"].map((amt) => (
+                  <button
+                    key={amt}
+                    onClick={() => {
+                      setDonateAmount(amt);
+                      handleDonateViaSage(amt);
+                    }}
+                    disabled={busy}
+                    className="py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-bold hover:bg-amber-500/25 transition"
+                  >
+                    {amt} XCH
+                  </button>
+                ))}
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="number"
+                  min="0.001"
+                  step="0.05"
+                  value={donateAmount}
+                  onChange={(e) => setDonateAmount(e.target.value)}
+                  className="flex-1 px-3 py-2 rounded-xl bg-space-950 border border-white/10 text-sm font-mono text-white"
+                  placeholder="Custom XCH"
+                />
+                <button
+                  onClick={() => handleDonateViaSage()}
+                  disabled={busy}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-space-950 font-bold text-xs hover:brightness-110 transition"
+                >
+                  Send XCH
+                </button>
+              </div>
+            </div>
+
+            {donateStatus && (
+              <div
+                className={`rounded-xl p-3 text-xs border ${
+                  donateStatus.type === "success"
+                    ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200"
+                    : donateStatus.type === "info"
+                    ? "bg-cyan-500/15 border-cyan-500/40 text-cyan-200"
+                    : "bg-rose-500/15 border-rose-500/40 text-rose-200"
+                }`}
+              >
+                {donateStatus.text}
+              </div>
+            )}
+
+            <div className="text-center pt-1">
+              <a
+                href={`https://www.spacescan.io/address/${DISTRIBUTOR_ADDRESS}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[11px] text-slate-400 hover:text-emerald-300 inline-flex items-center gap-1"
+              >
+                Verify address on Spacescan.io <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Footer */}
       <footer className="border-t border-white/10 py-6 text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>© {new Date().getFullYear()} Farmers Universe · Chia Network</span>
           <div className="flex items-center gap-4">
+            <button
+              onClick={openDonateModal}
+              className="text-amber-300 hover:text-amber-200 font-medium inline-flex items-center gap-1"
+            >
+              <Heart className="w-3 h-3 fill-amber-400/30" /> Donate XCH
+            </button>
             <a
               href="/farmers_universe_V1_whitelist.json"
               target="_blank"

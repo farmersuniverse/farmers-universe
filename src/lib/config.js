@@ -13,6 +13,9 @@ export const IPFS_METADATA_CID =
 export const BURN_ADDRESS =
   "xch1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqm6ks6e8mvy";
 
+export const DISTRIBUTOR_ADDRESS =
+  "xch1xhljmqtfu22yydh8wk777hmg0xwf734n9ms32rkek29t75mr3kxs54ccms";
+
 export const WHITELIST_CUTOFF = "2025-09-25T00:00:00Z";
 
 export const V1_COLLECTIONS = {
