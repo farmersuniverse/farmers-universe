@@ -1,0 +1,921 @@
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  Flame,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  Wallet,
+  Clock,
+  CheckCircle2,
+  AlertTriangle,
+  Layers,
+  Search,
+  ExternalLink,
+  Copy,
+  Trophy,
+} from "lucide-react";
+import {
+  API_BASE_URL,
+  BURN_ADDRESS,
+  MIGRATION_TRACKS,
+  WHITELIST_CUTOFF,
+} from "./lib/config.js";
+import {
+  connectSageWallet,
+  createBurnToMintOffer,
+  disconnectSageWallet,
+} from "./lib/sageWallet.js";
+
+function formatCountdown(secondsLeft) {
+  const s = Math.max(0, secondsLeft);
+  const mm = String(Math.floor(s / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState("migrate");
+  const [selectedTrack, setSelectedTrack] = useState("astro_plot");
+
+  // Live API states
+  const [stats, setStats] = useState(null);
+  const [weather, setWeather] = useState(null);
+  const [whitelistIndex, setWhitelistIndex] = useState(null);
+  const [whitelistLoading, setWhitelistLoading] = useState(true);
+
+  // Sage Wallet state
+  const [wallet, setWallet] = useState({ connected: false, address: "", fingerprint: null });
+  const [pairingModal, setPairingModal] = useState(null);
+  const [walletError, setWalletError] = useState("");
+
+  // Whitelist lookup & Auto-Batch state
+  const [lookupAddress, setLookupAddress] = useState("");
+  const [userNfts, setUserNfts] = useState({ Plots: [], Tractors: [], Farmers: [], capsule: [] });
+  const [scanLoading, setScanLoading] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+
+  // 2-step Burn-to-Mint reservation state
+  const [reservation, setReservation] = useState(null);
+  const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+  const [migrateStatus, setMigrateStatus] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  // Season 0 state
+  const [s0Address, setS0Address] = useState("");
+  const [s0Status, setS0Status] = useState(null);
+  const [simCounts, setSimCounts] = useState({ astro_plot: 1, astro_rover: 1, space_farmer: 1 });
+
+  const track = useMemo(
+    () => MIGRATION_TRACKS.find((t) => t.key === selectedTrack) || MIGRATION_TRACKS[0],
+    [selectedTrack]
+  );
+
+  // Tick timer for 5-minute reservation countdown
+  useEffect(() => {
+    const id = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Load read-only whitelist snapshot + live Worker stats & Season 0 weather
+  useEffect(() => {
+    let cancelled = false;
+
+    async function boot() {
+      try {
+        const [wlResp, statsResp, weatherResp] = await Promise.allSettled([
+          fetch("/farmers_universe_V1_whitelist.json"),
+          fetch(`${API_BASE_URL}/api/stats`),
+          fetch(`${API_BASE_URL}/api/season0/weather`),
+        ]);
+
+        if (!cancelled && wlResp.status === "fulfilled" && wlResp.value.ok) {
+          const wl = await wlResp.value.json();
+          const byId = new Map();
+          for (const [cat, items] of Object.entries(wl)) {
+            for (const item of items) {
+              byId.set(item.launcher_id.toLowerCase(), { ...item, category: cat });
+            }
+          }
+          setWhitelistIndex({ raw: wl, byId, total: byId.size });
+        }
+        if (!cancelled && statsResp.status === "fulfilled" && statsResp.value.ok) {
+          setStats(await statsResp.value.json());
+        }
+        if (!cancelled && weatherResp.status === "fulfilled" && weatherResp.value.ok) {
+          setWeather(await weatherResp.value.json());
+        }
+      } finally {
+        if (!cancelled) setWhitelistLoading(false);
+      }
+    }
+
+    boot();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function handleConnectSage() {
+    setWalletError("");
+    try {
+      const res = await connectSageWallet((pairing) => setPairingModal(pairing));
+      setPairingModal(null);
+      setWallet({
+        connected: true,
+        address: res.address || "",
+        fingerprint: res.fingerprint,
+      });
+      if (res.address) {
+        setLookupAddress(res.address);
+        setS0Address(res.address);
+      }
+    } catch (err) {
+      setPairingModal(null);
+      setWalletError(err?.message || "Sage Wallet connection failed.");
+    }
+  }
+
+  async function handleDisconnectSage() {
+    await disconnectSageWallet();
+    setWallet({ connected: false, address: "", fingerprint: null });
+  }
+
+  // Scan an xch1 address via MintGarden public API and filter strictly against farmers_universe_V1_whitelist.json
+  async function handleScanWallet(addrInput) {
+    const addr = (addrInput || lookupAddress).trim().toLowerCase();
+    if (!/^xch1[0-9a-z]{58}$/.test(addr)) {
+      setWalletError("Enter a valid Chia xch1 address to scan eligible V1 NFTs.");
+      return;
+    }
+    if (!whitelistIndex) {
+      setWalletError("Whitelist snapshot is still loading.");
+      return;
+    }
+    setWalletError("");
+    setScanLoading(true);
+    setSelectedIds([]);
+    setReservation(null);
+
+    try {
+      const grouped = { Plots: [], Tractors: [], Farmers: [], capsule: [] };
+      let page = null;
+      for (let i = 0; i < 15; i++) {
+        const url = new URL(`https://api.mintgarden.io/address/${addr}/nfts`);
+        url.searchParams.set("type", "owned");
+        url.searchParams.set("size", "100");
+        if (page) url.searchParams.set("page", page);
+
+        const r = await fetch(url.toString());
+        if (!r.ok) break;
+        const d = await r.json();
+        const items = d.items || [];
+        for (const nft of items) {
+          const lid = (nft.id || nft.launcher_id || "").toLowerCase();
+          const match = whitelistIndex.byId.get(lid);
+          if (match) {
+            grouped[match.category].push({
+              launcher_id: lid,
+              encoded_id: nft.encoded_id || match.encoded_id,
+              name: nft.name || match.name,
+              thumbnail: nft.thumbnail_uri,
+            });
+          }
+        }
+        if (!d.next) break;
+        page = d.next;
+      }
+      setUserNfts(grouped);
+    } catch (err) {
+      setWalletError(`Wallet scan failed: ${err?.message || err}`);
+    } finally {
+      setScanLoading(false);
+    }
+  }
+
+  const eligibleForCurrentTrack = userNfts[track.inputCategory] || [];
+
+  // Auto-Batch: selects exact required batch size (2 Plots, 2 Tractors, 10 Farmers, or 2 Capsules)
+  function handleAutoBatch() {
+    const batch = eligibleForCurrentTrack
+      .slice(0, track.requiredCount)
+      .map((n) => n.launcher_id);
+    setSelectedIds(batch);
+    setReservation(null);
+    setMigrateStatus(null);
+  }
+
+  function toggleNft(id) {
+    setReservation(null);
+    setMigrateStatus(null);
+    setSelectedIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= track.requiredCount) return prev;
+      return [...prev, id];
+    });
+  }
+
+  // Step 1: Atomic D1 Reservation (POST /api/reserve)
+  async function handleReserve() {
+    setBusy(true);
+    setMigrateStatus(null);
+    try {
+      const resp = await fetch(`${API_BASE_URL}/api/reserve`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target_category: track.key,
+          launcher_ids: selectedIds,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "Reservation failed.");
+      setReservation(data);
+    } catch (err) {
+      setMigrateStatus({ type: "error", text: err?.message || String(err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Step 2: Sage Wallet CHIP-0002 Offer Signature + Broadcast (POST /api/migrate)
+  async function handleSignAndMigrate() {
+    if (!reservation) return;
+    if (!wallet.connected) {
+      setMigrateStatus({
+        type: "error",
+        text: "Connect Sage Wallet via WalletConnect v2 first to sign the partial Offer.",
+      });
+      return;
+    }
+    setBusy(true);
+    setMigrateStatus(null);
+    try {
+      const offer = await createBurnToMintOffer({
+        v1LauncherIds: selectedIds,
+        targetV2LauncherId: reservation.target_v2_launcher_id,
+      });
+
+      const resp = await fetch(`${API_BASE_URL}/api/migrate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          offer,
+          target_v2_launcher_id: reservation.target_v2_launcher_id,
+          launcher_ids: selectedIds,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "Migration broadcast failed.");
+
+      setMigrateStatus({
+        type: "success",
+        text: `Burn-to-Mint broadcast on Chia Mainnet! TX: ${data.tx_id}`,
+      });
+      setReservation(null);
+      setSelectedIds([]);
+    } catch (err) {
+      setMigrateStatus({ type: "error", text: err?.message || String(err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleSeason0Register(e) {
+    e.preventDefault();
+    setS0Status(null);
+    try {
+      const resp = await fetch(`${API_BASE_URL}/api/season0/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ wallet_address: s0Address }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "Registration failed.");
+      setS0Status({
+        type: "success",
+        text: `Registered ${data.wallet_address} for Season 0 (0 XCH fee)!`,
+      });
+    } catch (err) {
+      setS0Status({ type: "error", text: err?.message || String(err) });
+    }
+  }
+
+  const simulatedSeason0Score = useMemo(() => {
+    const base =
+      simCounts.astro_plot * 100 +
+      simCounts.astro_rover * 120 +
+      simCounts.space_farmer * 250;
+    const fullSets = Math.min(
+      simCounts.astro_plot,
+      simCounts.astro_rover,
+      simCounts.space_farmer
+    );
+    const synergy = fullSets * 150;
+    const mult = weather?.weather?.multiplier || 1.25;
+    return { base, synergy, total: Math.round((base + synergy) * mult), fullSets };
+  }, [simCounts, weather]);
+
+  const reservationSecondsLeft = reservation
+    ? Math.max(0, reservation.reserved_until - nowSec)
+    : 0;
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-space-950/85 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-space-950 font-black shadow-lg shadow-emerald-500/20">
+              FU
+            </div>
+            <div>
+              <div className="font-bold tracking-tight text-white leading-none">
+                Farmers Universe <span className="text-emerald-400">V2</span>
+              </div>
+              <div className="text-[11px] text-slate-400">
+                Chia Network · Exclusive Sage Wallet CHIP-0002
+              </div>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-1 bg-space-900/90 p-1 rounded-xl border border-white/10">
+            <button
+              onClick={() => setActiveTab("migrate")}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition ${
+                activeTab === "migrate"
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              Burn-to-Mint V2
+            </button>
+            <button
+              onClick={() => setActiveTab("season0")}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition ${
+                activeTab === "season0"
+                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              Season 0
+            </button>
+          </nav>
+
+          <div>
+            {wallet.connected ? (
+              <button
+                onClick={handleDisconnectSage}
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-medium hover:bg-emerald-500/25 transition"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>
+                  Sage #{wallet.fingerprint || "Connected"}
+                </span>
+              </button>
+            ) : (
+              <button
+                onClick={handleConnectSage}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-space-950 font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-emerald-500/20"
+              >
+                <Wallet className="w-4 h-4" />
+                <span>Connect Sage Wallet</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
+        {/* Hero */}
+        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-space-900 via-space-900 to-space-800 p-6 md:p-10">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+                <Sparkles className="w-3.5 h-3.5" />
+                V1 Snapshot Cutoff: {WHITELIST_CUTOFF}
+              </div>
+              <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white">
+                Evacuate V1.{" "}
+                <span className="bg-gradient-to-r from-emerald-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
+                  Rebuild in Orbit.
+                </span>
+              </h1>
+              <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                Atomic 2-step Burn-to-Mint powered by Chia Offers &amp; Sage Wallet
+                (CHIP-0002). Burn eligible V1 NFTs directly to the official Chia burn
+                address and claim your HD orbital V2 fleet for Season 0.
+              </p>
+
+              <div className="grid grid-cols-3 gap-3 pt-2">
+                <div className="rounded-2xl bg-space-950/70 border border-white/10 p-3">
+                  <div className="text-xs text-slate-400">Whitelisted V1</div>
+                  <div className="text-lg font-bold text-white">
+                    {whitelistLoading
+                      ? "..."
+                      : (whitelistIndex?.total || 14968).toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-space-950/70 border border-white/10 p-3">
+                  <div className="text-xs text-slate-400">V1 Burned</div>
+                  <div className="text-lg font-bold text-amber-400">
+                    {stats
+                      ? Object.values(stats.burned || {})
+                          .reduce((a, b) => a + b, 0)
+                          .toLocaleString()
+                      : "0"}
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-space-950/70 border border-white/10 p-3">
+                  <div className="text-xs text-slate-400">Season 0 Entry</div>
+                  <div className="text-lg font-bold text-emerald-400">0 XCH</div>
+                </div>
+              </div>
+            </div>
+
+            {/* 2x2 Live IPFS Artwork Showcase */}
+            <div className="grid grid-cols-2 gap-3">
+              {MIGRATION_TRACKS.map((t) => (
+                <div
+                  key={t.key}
+                  className="group relative rounded-2xl overflow-hidden border border-white/10 bg-space-950 aspect-square"
+                >
+                  <img
+                    src={t.previewImage}
+                    alt={t.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-space-950/95 via-space-950/60 to-transparent p-2.5">
+                    <div className="text-xs font-bold text-white">{t.title}</div>
+                    <div className="text-[10px] text-emerald-300">
+                      {t.ratioLabel.replace("Step A: ", "").replace("Step B: ", "")}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Mobile Tab Switcher */}
+        <div className="flex md:hidden gap-2">
+          <button
+            onClick={() => setActiveTab("migrate")}
+            className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border ${
+              activeTab === "migrate"
+                ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
+                : "bg-space-900 border-white/10 text-slate-400"
+            }`}
+          >
+            Burn-to-Mint V2
+          </button>
+          <button
+            onClick={() => setActiveTab("season0")}
+            className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border ${
+              activeTab === "season0"
+                ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
+                : "bg-space-900 border-white/10 text-slate-400"
+            }`}
+          >
+            Season 0
+          </button>
+        </div>
+
+        {walletError && (
+          <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200 flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>{walletError}</span>
+          </div>
+        )}
+
+        {/* TAB 1: BURN-TO-MINT MIGRATION */}
+        {activeTab === "migrate" && (
+          <section className="space-y-6">
+            {/* Migration Track Selector */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {MIGRATION_TRACKS.map((t) => {
+                const active = selectedTrack === t.key;
+                const inv = stats?.inventory?.[t.key];
+                return (
+                  <button
+                    key={t.key}
+                    onClick={() => {
+                      setSelectedTrack(t.key);
+                      setSelectedIds([]);
+                      setReservation(null);
+                      setMigrateStatus(null);
+                    }}
+                    className={`text-left p-4 rounded-2xl border transition ${
+                      active
+                        ? "bg-space-800 border-emerald-400/60 shadow-lg shadow-emerald-500/10"
+                        : "bg-space-900/70 border-white/10 hover:border-white/25"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-bold text-white">{t.title}</span>
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">
+                        {t.requiredCount}:1
+                      </span>
+                    </div>
+                    <div className="text-xs text-slate-400 mb-2">{t.ratioLabel}</div>
+                    <div className="text-[11px] text-emerald-300 font-medium">
+                      Available V2: {inv ? inv.available : "Pending Mint"}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Wallet Scanner & Auto-Batch Console */}
+            <div className="grid lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 rounded-3xl border border-white/10 bg-space-900/80 p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                      <Layers className="w-5 h-5 text-emerald-400" />
+                      {track.title} — Eligible Assets
+                    </h2>
+                    <p className="text-xs text-slate-400 mt-0.5">{track.description}</p>
+                  </div>
+                  <button
+                    onClick={handleAutoBatch}
+                    disabled={eligibleForCurrentTrack.length < track.requiredCount}
+                    className="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                  >
+                    Auto-Batch ({track.requiredCount})
+                  </button>
+                </div>
+
+                {/* xch1 Address Lookup Bar */}
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={lookupAddress}
+                      onChange={(e) => setLookupAddress(e.target.value)}
+                      placeholder="Paste your Chia xch1... address to scan whitelisted V1 NFTs"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-space-950 border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
+                    />
+                  </div>
+                  <button
+                    onClick={() => handleScanWallet()}
+                    disabled={scanLoading}
+                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-white transition disabled:opacity-50"
+                  >
+                    {scanLoading ? "Scanning..." : "Scan V1"}
+                  </button>
+                </div>
+
+                {/* Eligible NFT Grid */}
+                {eligibleForCurrentTrack.length === 0 ? (
+                  <div className="rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-slate-400">
+                    Scan your <code className="text-emerald-300">xch1...</code> address or connect{" "}
+                    <strong className="text-white">Sage Wallet</strong> to load eligible{" "}
+                    <strong className="text-white">{track.inputCategory}</strong> verified against{" "}
+                    <a
+                      href="/farmers_universe_V1_whitelist.json"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-cyan-300 underline"
+                    >
+                      farmers_universe_V1_whitelist.json
+                    </a>
+                    .
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-96 overflow-y-auto pr-1">
+                    {eligibleForCurrentTrack.map((nft) => {
+                      const picked = selectedIds.includes(nft.launcher_id);
+                      return (
+                        <button
+                          key={nft.launcher_id}
+                          onClick={() => toggleNft(nft.launcher_id)}
+                          className={`rounded-2xl overflow-hidden border text-left transition ${
+                            picked
+                              ? "border-emerald-400 bg-emerald-500/15 ring-2 ring-emerald-400/40"
+                              : "border-white/10 bg-space-950 hover:border-white/25"
+                          }`}
+                        >
+                          {nft.thumbnail ? (
+                            <img
+                              src={nft.thumbnail}
+                              alt={nft.name}
+                              className="w-full aspect-square object-cover"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="w-full aspect-square bg-space-800 flex items-center justify-center text-xs text-slate-500">
+                              NFT
+                            </div>
+                          )}
+                          <div className="p-2">
+                            <div className="text-xs font-semibold text-white truncate">
+                              {nft.name}
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-mono truncate">
+                              {nft.launcher_id.slice(0, 12)}...
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Right Column: Atomic 2-Step Burn-to-Mint Panel */}
+              <div className="rounded-3xl border border-white/10 bg-space-900/90 p-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-bold text-white flex items-center gap-2">
+                      <Flame className="w-5 h-5 text-amber-400" />
+                      2-Step Burn-to-Mint
+                    </h3>
+                    <span className="text-xs text-slate-400">
+                      {selectedIds.length} / {track.requiredCount} selected
+                    </span>
+                  </div>
+
+                  {/* Step 1: Reserve */}
+                  <div className="rounded-2xl bg-space-950 border border-white/10 p-4 space-y-3">
+                    <div className="text-xs font-semibold text-emerald-300 uppercase tracking-wider">
+                      Step 1 · Atomic D1 Reservation (5 min)
+                    </div>
+                    <p className="text-xs text-slate-400">
+                      Locks 1 exact <strong className="text-white">{track.title}</strong> in
+                      Cloudflare D1 so no other wallet can collide during signing.
+                    </p>
+                    <button
+                      onClick={handleReserve}
+                      disabled={busy || selectedIds.length !== track.requiredCount}
+                      className="w-full py-2.5 rounded-xl bg-emerald-500 text-space-950 font-bold text-sm hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    >
+                      {busy && !reservation ? "Reserving..." : `Reserve 1 ${track.title}`}
+                    </button>
+                  </div>
+
+                  {/* Active Reservation Preview */}
+                  {reservation && (
+                    <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-4 space-y-3">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-emerald-300">
+                          Reserved: {reservation.target_v2_name}
+                        </span>
+                        <span className="flex items-center gap-1 font-mono text-amber-300">
+                          <Clock className="w-3.5 h-3.5" />
+                          {formatCountdown(reservationSecondsLeft)}
+                        </span>
+                      </div>
+                      {reservation.image_uri && (
+                        <img
+                          src={reservation.image_uri}
+                          alt={reservation.target_v2_name}
+                          className="w-full rounded-xl aspect-square object-cover border border-white/10"
+                        />
+                      )}
+                      <div className="text-[11px] font-mono text-slate-300 break-all">
+                        Target V2: {reservation.target_v2_encoded_id}
+                      </div>
+                      <button
+                        onClick={handleSignAndMigrate}
+                        disabled={busy || reservationSecondsLeft === 0}
+                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-space-950 font-bold text-sm hover:brightness-110 disabled:opacity-40 transition flex items-center justify-center gap-2"
+                      >
+                        <Rocket className="w-4 h-4" />
+                        {busy ? "Broadcasting..." : "Sign Offer in Sage & Burn"}
+                      </button>
+                    </div>
+                  )}
+
+                  {migrateStatus && (
+                    <div
+                      className={`rounded-2xl p-3.5 text-xs border ${
+                        migrateStatus.type === "success"
+                          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200"
+                          : "bg-rose-500/15 border-rose-500/40 text-rose-200"
+                      }`}
+                    >
+                      {migrateStatus.text}
+                    </div>
+                  )}
+                </div>
+
+                {/* Official Burn Address Footer */}
+                <div className="pt-4 border-t border-white/10 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    Official Chia Burn Address
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <code className="text-[10px] text-slate-400 truncate flex-1">
+                      {BURN_ADDRESS}
+                    </code>
+                    <button
+                      onClick={() => navigator.clipboard?.writeText(BURN_ADDRESS)}
+                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"
+                      title="Copy burn address"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* TAB 2: SEASON 0 */}
+        {activeTab === "season0" && (
+          <section className="grid lg:grid-cols-2 gap-6">
+            {/* Live On-Chain Weather & Free Registration */}
+            <div className="rounded-3xl border border-white/10 bg-space-900/80 p-6 space-y-5">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Trophy className="w-5 h-5 text-amber-400" />
+                  Season 0 — 30-Day Orbital Sprint
+                </h2>
+                <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                  FREE · 0 XCH
+                </span>
+              </div>
+              <p className="text-sm text-slate-300">
+                100% deterministic on-chain scoring derived from your V2 orbital fleet
+                (Astro-Plot + Space-Farmer + Astro-Rover) and the weekly Chia block-hash
+                weather multiplier.
+              </p>
+
+              {/* Live Weather Card */}
+              <div className="rounded-2xl bg-space-950 border border-white/10 p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="text-xs text-slate-400 uppercase tracking-wider">
+                    Live On-Chain Chia Weather
+                  </div>
+                  <div className="text-xs font-mono text-cyan-300">
+                    Block #{weather?.chia_block_height?.toLocaleString() || "..."}
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 pt-1">
+                  <span className="text-3xl">{weather?.weather?.icon || "🌌"}</span>
+                  <div>
+                    <div className="font-bold text-white">
+                      {weather?.weather?.name || "Loading Coinset peak..."}
+                    </div>
+                    <div className="text-xs text-emerald-300">
+                      Multiplier: ×{weather?.weather?.multiplier || "1.25"} · Category:{" "}
+                      {weather?.weather?.bonusCategory || "all"}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Free Registration Form */}
+              <form onSubmit={handleSeason0Register} className="space-y-3">
+                <label className="block text-xs font-semibold text-slate-300">
+                  Register Chia Wallet for Season 0 (0 XCH)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    required
+                    value={s0Address}
+                    onChange={(e) => setS0Address(e.target.value)}
+                    placeholder="xch1..."
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-space-950 border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-space-950 font-bold text-sm hover:brightness-110 transition"
+                  >
+                    Register
+                  </button>
+                </div>
+                {s0Status && (
+                  <div
+                    className={`rounded-xl p-3 text-xs border ${
+                      s0Status.type === "success"
+                        ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200"
+                        : "bg-rose-500/15 border-rose-500/40 text-rose-200"
+                    }`}
+                  >
+                    {s0Status.text}
+                  </div>
+                )}
+              </form>
+            </div>
+
+            {/* Deterministic Score Simulator */}
+            <div className="rounded-3xl border border-white/10 bg-space-900/80 p-6 space-y-5">
+              <h3 className="text-lg font-bold text-white">
+                Deterministic Yield Score Simulator
+              </h3>
+              <div className="space-y-4">
+                {[
+                  { key: "astro_plot", label: "Astro-Plots V2 (100 pts)" },
+                  { key: "astro_rover", label: "Astro-Rovers V2 (120 pts)" },
+                  { key: "space_farmer", label: "Space-Farmers V2 (250 pts)" },
+                ].map((item) => (
+                  <div key={item.key} className="flex items-center justify-between gap-4">
+                    <span className="text-sm text-slate-300">{item.label}</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={simCounts[item.key]}
+                      onChange={(e) =>
+                        setSimCounts((prev) => ({
+                          ...prev,
+                          [item.key]: Math.max(0, Number(e.target.value) || 0),
+                        }))
+                      }
+                      className="w-24 px-3 py-1.5 rounded-xl bg-space-950 border border-white/10 text-right font-mono text-white"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-2xl bg-space-950 border border-emerald-500/30 p-5 space-y-2">
+                <div className="flex justify-between text-xs text-slate-400">
+                  <span>Base Fleet Power</span>
+                  <span className="font-mono text-white">{simulatedSeason0Score.base} pts</span>
+                </div>
+                <div className="flex justify-between text-xs text-slate-400">
+                  <span>
+                    Full-Set Synergy ({simulatedSeason0Score.fullSets} complete sets × 150)
+                  </span>
+                  <span className="font-mono text-cyan-300">
+                    +{simulatedSeason0Score.synergy} pts
+                  </span>
+                </div>
+                <div className="flex justify-between text-xs text-slate-400">
+                  <span>Weekly Weather Multiplier</span>
+                  <span className="font-mono text-amber-300">
+                    ×{weather?.weather?.multiplier || 1.25}
+                  </span>
+                </div>
+                <div className="pt-3 mt-2 border-t border-white/10 flex justify-between items-baseline">
+                  <span className="text-sm font-bold text-white">Projected Season 0 Score</span>
+                  <span className="text-2xl font-black text-emerald-400 font-mono">
+                    {simulatedSeason0Score.total.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+
+      {/* Sage Wallet WalletConnect QR Modal */}
+      {pairingModal && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="max-w-sm w-full rounded-3xl bg-space-900 border border-white/15 p-6 text-center space-y-4">
+            <h3 className="text-lg font-bold text-white">Scan with Sage Wallet</h3>
+            <p className="text-xs text-slate-400">
+              Open Sage Wallet → WalletConnect → scan this QR code or copy the pairing URI.
+            </p>
+            <img
+              src={pairingModal.qrDataUrl}
+              alt="Sage WalletConnect QR"
+              className="mx-auto rounded-2xl border border-white/10"
+            />
+            <div className="flex gap-2">
+              <button
+                onClick={() => navigator.clipboard?.writeText(pairingModal.uri)}
+                className="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white"
+              >
+                Copy URI
+              </button>
+              <button
+                onClick={() => setPairingModal(null)}
+                className="flex-1 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-xs font-semibold text-rose-200"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-6 text-center text-xs text-slate-500">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>© {new Date().getFullYear()} Farmers Universe · Chia Network</span>
+          <div className="flex items-center gap-4">
+            <a
+              href="/farmers_universe_V1_whitelist.json"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-emerald-300 flex items-center gap-1"
+            >
+              V1 Whitelist JSON <ExternalLink className="w-3 h-3" />
+            </a>
+            <a href="mailto:contact@farmersuniverse.com" className="hover:text-emerald-300">
+              contact@farmersuniverse.com
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
