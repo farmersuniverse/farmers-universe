@@ -31,12 +31,43 @@ import {
   WHITELIST_CUTOFF,
 } from "./lib/config.js";
 import {
+  cancelSagePairing,
   connectSageWallet,
   createBurnToMintOffer,
   disconnectSageWallet,
+  restoreSageSession,
   sendXchDonation,
   takeOfferInSage,
 } from "./lib/sageWallet.js";
+
+async function copyTextToClipboard(text) {
+  if (!text) return false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback below for mobile Safari/Chrome/WebViews where clipboard API rejects
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
 
 function formatCountdown(secondsLeft) {
   const s = Math.max(0, secondsLeft);
@@ -106,6 +137,7 @@ export default function App() {
   // Sage Wallet state
   const [wallet, setWallet] = useState({ connected: false, address: "", fingerprint: null });
   const [pairingModal, setPairingModal] = useState(null);
+  const [pairingUriCopied, setPairingUriCopied] = useState(false);
   const [walletError, setWalletError] = useState("");
 
   // Whitelist lookup & Auto-Batch state
@@ -219,6 +251,30 @@ export default function App() {
     }
 
     boot();
+    restoreSageSession().then((restored) => {
+      if (!cancelled && restored?.session) {
+        let cachedAddr = "";
+        try {
+          cachedAddr = localStorage.getItem("fu-sage-address") || "";
+        } catch {
+          // ignore
+        }
+        const addr = restored.address || cachedAddr;
+        setWallet((prev) =>
+          prev.connected
+            ? prev
+            : {
+                connected: true,
+                address: addr,
+                fingerprint: restored.fingerprint,
+              }
+        );
+        if (addr) {
+          setLookupAddress((prev) => prev || addr);
+          setS0Address((prev) => prev || addr);
+        }
+      }
+    });
     return () => {
       cancelled = true;
     };
@@ -235,18 +291,30 @@ export default function App() {
         fingerprint: res.fingerprint,
       });
       if (res.address) {
+        try {
+          localStorage.setItem("fu-sage-address", res.address);
+        } catch {
+          // ignore
+        }
         setLookupAddress(res.address);
         setS0Address(res.address);
         handleScanWallet(res.address);
       }
     } catch (err) {
       setPairingModal(null);
-      setWalletError(err?.message || "Sage Wallet connection failed.");
+      if (!err?.cancelled) {
+        setWalletError(err?.message || "Sage Wallet connection failed.");
+      }
     }
   }
 
   async function handleDisconnectSage() {
     await disconnectSageWallet();
+    try {
+      localStorage.removeItem("fu-sage-address");
+    } catch {
+      // ignore
+    }
     setWallet({ connected: false, address: "", fingerprint: null });
   }
 
@@ -388,11 +456,13 @@ export default function App() {
     }
   }
 
-  function handleCopyOffer() {
+  async function handleCopyOffer() {
     if (!generatedOffer?.offer) return;
-    navigator.clipboard?.writeText(generatedOffer.offer);
-    setOfferCopied(true);
-    setTimeout(() => setOfferCopied(false), 2000);
+    const ok = await copyTextToClipboard(generatedOffer.offer);
+    if (ok) {
+      setOfferCopied(true);
+      setTimeout(() => setOfferCopied(false), 2000);
+    }
   }
 
   function handleDownloadOffer() {
@@ -531,10 +601,12 @@ export default function App() {
     }
   }
 
-  function copyDistributorAddress() {
-    navigator.clipboard?.writeText(DISTRIBUTOR_ADDRESS);
-    setDonateCopied(true);
-    setTimeout(() => setDonateCopied(false), 2000);
+  async function copyDistributorAddress() {
+    const ok = await copyTextToClipboard(DISTRIBUTOR_ADDRESS);
+    if (ok) {
+      setDonateCopied(true);
+      setTimeout(() => setDonateCopied(false), 2000);
+    }
   }
 
   async function handleDonateViaSage(amountOverride) {
@@ -1283,35 +1355,67 @@ export default function App() {
         )}
       </main>
 
-      {/* Sage Wallet WalletConnect QR Modal */}
+      {/* Sage Wallet WalletConnect QR & URI Modal */}
       {pairingModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
           <div className="max-w-sm w-full max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-2xl dark:bg-space-900 dark:border-white/15 p-5 sm:p-6 text-center space-y-4">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              Scan with Sage Wallet
+              Connect Sage Wallet
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Open Sage Wallet → WalletConnect → scan this QR code or copy the pairing URI.
+              Open Sage Wallet → WalletConnect → scan this QR code, copy the URI below, or launch
+              Sage directly.
             </p>
             <img
               src={pairingModal.qrDataUrl}
               alt="Sage WalletConnect QR"
               className="mx-auto w-52 h-52 sm:w-60 sm:h-60 rounded-2xl border border-slate-200 dark:border-white/10 bg-white p-1"
             />
+            <div className="space-y-2 text-left">
+              <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                WalletConnect Pairing URI (tap to select):
+              </label>
+              <input
+                type="text"
+                readOnly
+                value={pairingModal.uri}
+                onFocus={(e) => e.target.select()}
+                onClick={(e) => e.target.select()}
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-800 dark:bg-space-950 dark:border-white/10 dark:text-emerald-300 select-all"
+              />
+            </div>
             <div className="flex gap-2">
               <button
-                onClick={() => navigator.clipboard?.writeText(pairingModal.uri)}
-                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white text-xs font-semibold transition touch-manipulation"
+                onClick={async () => {
+                  const ok = await copyTextToClipboard(pairingModal.uri);
+                  if (ok) {
+                    setPairingUriCopied(true);
+                    setTimeout(() => setPairingUriCopied(false), 2500);
+                  }
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 dark:text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
               >
-                Copy URI
+                <Copy className="w-3.5 h-3.5" />
+                {pairingUriCopied ? "Copied!" : "Copy URI"}
               </button>
-              <button
-                onClick={() => setPairingModal(null)}
-                className="flex-1 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-500/20 dark:hover:bg-rose-500/30 dark:text-rose-200 text-xs font-semibold transition touch-manipulation"
+              <a
+                href={pairingModal.uri}
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
               >
-                Cancel
-              </button>
+                <ExternalLink className="w-3.5 h-3.5" />
+                Open Wallet
+              </a>
             </div>
+            <button
+              onClick={() => {
+                cancelSagePairing();
+                setPairingModal(null);
+                setPairingUriCopied(false);
+              }}
+              className="w-full py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-500/20 dark:hover:bg-rose-500/30 dark:text-rose-200 text-xs font-semibold transition touch-manipulation"
+            >
+              Cancel
+            </button>
           </div>
         </div>
       )}

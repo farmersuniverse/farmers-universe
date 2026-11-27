@@ -21,6 +21,68 @@ const OPTIONAL_METHODS = [
 
 let signClient = null;
 let activeSession = null;
+let relayerListenersAttached = false;
+let cancelActivePairing = null;
+
+export function cancelSagePairing() {
+  if (typeof cancelActivePairing === "function") {
+    const fn = cancelActivePairing;
+    cancelActivePairing = null;
+    fn();
+  }
+}
+
+function attachRelayerRecovery(client) {
+  if (relayerListenersAttached || typeof window === "undefined") return;
+  relayerListenersAttached = true;
+
+  const recoverTransport = () => {
+    if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+    try {
+      const relayer = client?.core?.relayer;
+      if (relayer && !relayer.connected && typeof relayer.restartTransport === "function") {
+        relayer.restartTransport().catch(() => {});
+      }
+    } catch {
+      // ignore transport recovery errors
+    }
+  };
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", recoverTransport);
+  }
+  window.addEventListener("focus", recoverTransport);
+  window.addEventListener("online", recoverTransport);
+}
+
+async function resolveSessionAddress(session) {
+  const accounts = session?.namespaces?.chia?.accounts || [];
+  const fingerprint = accounts[0]?.split(":")[2] || null;
+  let address = null;
+
+  for (const [method, params] of [
+    ["chia_getAddress", {}],
+    ["chia_getNextAddress", { walletId: 1, newAddress: false }],
+    ["chia_getCurrentAddress", { walletId: 1 }],
+  ]) {
+    try {
+      const addrRes = await signClient.request({
+        topic: session.topic,
+        chainId: CHIA_CHAIN,
+        request: { method, params },
+      });
+      const candidate = typeof addrRes === "string" ? addrRes : addrRes?.address || null;
+      if (candidate && candidate.startsWith("xch1")) {
+        address = candidate;
+        break;
+      }
+    } catch {
+      // Try next CHIP-0002 address method variant
+    }
+  }
+
+  return { session, fingerprint, address };
+}
 
 export async function initSageWalletClient() {
   if (signClient) return signClient;
@@ -40,11 +102,47 @@ export async function initSageWalletClient() {
       ],
     },
   });
+  signClient.on("session_delete", ({ topic }) => {
+    if (activeSession?.topic === topic) {
+      activeSession = null;
+    }
+  });
+  attachRelayerRecovery(signClient);
   return signClient;
+}
+
+/**
+ * Restore an existing persisted WalletConnect v2 Sage session on page reload / mobile app switch.
+ */
+export async function restoreSageSession() {
+  if (!WALLETCONNECT_PROJECT_ID) return null;
+  try {
+    const client = await initSageWalletClient();
+    const sessions = client.session.getAll();
+    const chiaSessions = sessions.filter((s) => (s?.namespaces?.chia?.accounts || []).length > 0);
+    if (chiaSessions.length === 0) return null;
+    const latest = chiaSessions[chiaSessions.length - 1];
+    activeSession = latest;
+    const accounts = latest?.namespaces?.chia?.accounts || [];
+    const fingerprint = accounts[0]?.split(":")[2] || null;
+    return { session: latest, fingerprint, address: null };
+  } catch {
+    return null;
+  }
 }
 
 export async function connectSageWallet(onPairingUri) {
   const client = await initSageWalletClient();
+
+  // Ensure the WalletConnect relay transport is alive before creating a new pairing URI
+  try {
+    if (client?.core?.relayer && !client.core.relayer.connected) {
+      await client.core.relayer.restartTransport();
+    }
+  } catch {
+    // proceed to connect
+  }
+
   const { uri, approval } = await client.connect({
     requiredNamespaces: {
       chia: {
@@ -67,29 +165,75 @@ export async function connectSageWallet(onPairingUri) {
     onPairingUri({ uri, qrDataUrl });
   }
 
-  activeSession = await approval();
-  const accounts = activeSession?.namespaces?.chia?.accounts || [];
-  const fingerprint = accounts[0]?.split(":")[2] || null;
+  // Wait for either direct approval() OR a session established while browser tab was backgrounded
+  cancelSagePairing();
+  const existingTopics = new Set(client.session.getAll().map((s) => s.topic));
+  activeSession = await new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (sess) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve(sess);
+    };
+    const fail = (err) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(err);
+    };
 
-  let address = null;
-  for (const [method, params] of [
-    ["chia_getAddress", {}],
-    ["chia_getNextAddress", { walletId: 1, newAddress: false }],
-    ["chia_getCurrentAddress", { walletId: 1 }],
-  ]) {
-    try {
-      const addrRes = await sageRequest(method, params);
-      const candidate = typeof addrRes === "string" ? addrRes : addrRes?.address || null;
-      if (candidate && candidate.startsWith("xch1")) {
-        address = candidate;
-        break;
+    const checkForNewSession = () => {
+      if (settled) return;
+      try {
+        if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+        const relayer = client?.core?.relayer;
+        if (relayer && !relayer.connected && typeof relayer.restartTransport === "function") {
+          relayer.restartTransport().catch(() => {});
+        }
+        const newer = client.session
+          .getAll()
+          .find(
+            (s) =>
+              !existingTopics.has(s.topic) && (s?.namespaces?.chia?.accounts || []).length > 0
+          );
+        if (newer) finish(newer);
+      } catch {
+        // ignore transient checks
       }
-    } catch {
-      // Try next CHIP-0002 address method variant
-    }
-  }
+    };
 
-  return { session: activeSession, fingerprint, address };
+    const onVisibility = () => checkForNewSession();
+    const pollId = setInterval(checkForNewSession, 2000);
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", onVisibility);
+    }
+    if (typeof window !== "undefined") {
+      window.addEventListener("focus", onVisibility);
+    }
+
+    function cleanup() {
+      if (cancelActivePairing === cancelFn) cancelActivePairing = null;
+      clearInterval(pollId);
+      if (typeof document !== "undefined") {
+        document.removeEventListener("visibilitychange", onVisibility);
+      }
+      if (typeof window !== "undefined") {
+        window.removeEventListener("focus", onVisibility);
+      }
+    }
+
+    const cancelFn = () => {
+      const err = new Error("Connection cancelled.");
+      err.cancelled = true;
+      fail(err);
+    };
+    cancelActivePairing = cancelFn;
+
+    approval().then(finish, fail);
+  });
+
+  return resolveSessionAddress(activeSession);
 }
 
 export async function disconnectSageWallet() {
