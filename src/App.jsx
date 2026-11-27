@@ -16,6 +16,8 @@ import {
   Heart,
   RefreshCw,
   X,
+  Sun,
+  Moon,
 } from "lucide-react";
 import QRCode from "qrcode";
 import {
@@ -39,9 +41,57 @@ function formatCountdown(secondsLeft) {
   return `${mm}:${ss}`;
 }
 
+const TRACK_ACCENTS = {
+  emerald: {
+    activeLight: "bg-emerald-50/90 border-emerald-400 shadow-lg shadow-emerald-500/15 ring-1 ring-emerald-400/40",
+    badgeLight: "bg-emerald-100 text-emerald-800",
+    availLight: "text-emerald-700",
+  },
+  sky: {
+    activeLight: "bg-sky-50/90 border-sky-400 shadow-lg shadow-sky-500/15 ring-1 ring-sky-400/40",
+    badgeLight: "bg-sky-100 text-sky-800",
+    availLight: "text-sky-700",
+  },
+  amber: {
+    activeLight: "bg-amber-50/90 border-amber-400 shadow-lg shadow-amber-500/15 ring-1 ring-amber-400/40",
+    badgeLight: "bg-amber-100 text-amber-800",
+    availLight: "text-amber-700",
+  },
+  violet: {
+    activeLight: "bg-violet-50/90 border-violet-400 shadow-lg shadow-violet-500/15 ring-1 ring-violet-400/40",
+    badgeLight: "bg-violet-100 text-violet-800",
+    availLight: "text-violet-700",
+  },
+};
+
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("fu-theme") === "dark" ? "dark" : "light";
+    } catch {
+      return "light";
+    }
+  });
   const [activeTab, setActiveTab] = useState("migrate");
   const [selectedTrack, setSelectedTrack] = useState("astro_plot");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    try {
+      localStorage.setItem("fu-theme", theme);
+    } catch {
+      // ignore storage restrictions
+    }
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  }
 
   // Live API states
   const [stats, setStats] = useState(null);
@@ -394,39 +444,40 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-space-950/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 border-b border-emerald-200/70 bg-white/80 dark:border-white/10 dark:bg-space-950/85 backdrop-blur-md shadow-sm shadow-emerald-900/5 dark:shadow-none transition-colors">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-space-950 font-black shadow-lg shadow-emerald-500/20">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-400 to-amber-400 dark:from-emerald-400 dark:to-cyan-500 flex items-center justify-center text-white dark:text-space-950 font-black shadow-md shadow-emerald-500/25">
               FU
             </div>
             <div>
-              <div className="font-bold tracking-tight text-white leading-none">
-                Farmers Universe <span className="text-emerald-400">V2</span>
+              <div className="font-bold tracking-tight text-slate-900 dark:text-white leading-none">
+                Farmers Universe{" "}
+                <span className="text-emerald-600 dark:text-emerald-400">V2</span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
                 Chia Network · Exclusive Sage Wallet CHIP-0002
               </div>
             </div>
           </div>
 
-          <nav className="hidden md:flex items-center gap-1 bg-space-900/90 p-1 rounded-xl border border-white/10">
+          <nav className="hidden md:flex items-center gap-1 bg-emerald-50/90 dark:bg-space-900/90 p-1 rounded-xl border border-emerald-200/80 dark:border-white/10">
             <button
               onClick={() => setActiveTab("migrate")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition ${
+              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition ${
                 activeTab === "migrate"
-                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-emerald-700 border border-emerald-200 shadow-sm dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30 dark:shadow-none"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
               Burn-to-Mint V2
             </button>
             <button
               onClick={() => setActiveTab("season0")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition ${
+              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition ${
                 activeTab === "season0"
-                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-amber-700 border border-amber-200 shadow-sm dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30 dark:shadow-none"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
               Season 0
@@ -434,11 +485,21 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {/* Theme Toggle (Light Sunny Default <-> Dark Space) */}
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300/70 text-amber-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-amber-300 transition"
+              title={theme === "dark" ? "Switch to Sunny Light theme" : "Switch to Dark Space theme"}
+              aria-label={theme === "dark" ? "Switch to Sunny Light theme" : "Switch to Dark Space theme"}
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
             <button
               onClick={openDonateModal}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 text-sm font-semibold hover:bg-amber-500/25 transition"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100/80 border border-amber-300 text-amber-800 hover:bg-amber-200/80 dark:bg-amber-500/15 dark:border-amber-400/40 dark:text-amber-300 dark:hover:bg-amber-500/25 text-sm font-semibold transition"
             >
-              <Heart className="w-4 h-4 fill-amber-400/30" />
+              <Heart className="w-4 h-4 fill-amber-500/30 dark:fill-amber-400/30" />
               <span className="hidden sm:inline">Donate XCH</span>
               <span className="sm:hidden">XCH</span>
             </button>
@@ -446,17 +507,15 @@ export default function App() {
             {wallet.connected ? (
               <button
                 onClick={handleDisconnectSage}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-medium hover:bg-emerald-500/25 transition"
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 hover:bg-emerald-200/80 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/25 text-sm font-semibold transition"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                <span>
-                  Sage #{wallet.fingerprint || "Connected"}
-                </span>
+                <span>Sage #{wallet.fingerprint || "Connected"}</span>
               </button>
             ) : (
               <button
                 onClick={handleConnectSage}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-space-950 font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-emerald-500/20"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 dark:from-emerald-500 dark:to-cyan-500 text-white dark:text-space-950 font-semibold text-sm hover:brightness-105 transition shadow-md shadow-emerald-500/25"
               >
                 <Wallet className="w-4 h-4" />
                 <span>Connect Sage Wallet</span>
@@ -469,37 +528,37 @@ export default function App() {
       {/* Main Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
         {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-space-900 via-space-900 to-space-800 p-6 md:p-10">
+        <section className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-white via-emerald-50/70 to-amber-50/80 shadow-xl shadow-emerald-900/5 dark:border-white/10 dark:bg-gradient-to-br dark:from-space-900 dark:via-space-900 dark:to-space-800 dark:shadow-none p-6 md:p-10 transition-colors">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/90 border border-emerald-300/80 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-300 text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
                 V1 Snapshot Cutoff: {WHITELIST_CUTOFF}
               </div>
-              <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white">
+              <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Evacuate V1.{" "}
-                <span className="bg-gradient-to-r from-emerald-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500 dark:from-emerald-400 dark:via-cyan-300 dark:to-amber-300 bg-clip-text text-transparent">
                   Rebuild in Orbit.
                 </span>
               </h1>
-              <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+              <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed">
                 Atomic 2-step Burn-to-Mint powered by Chia Offers &amp; Sage Wallet
                 (CHIP-0002). Burn eligible V1 NFTs directly to the official Chia burn
                 address and claim your HD orbital V2 fleet for Season 0.
               </p>
 
               <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="rounded-2xl bg-space-950/70 border border-white/10 p-3">
-                  <div className="text-xs text-slate-400">Whitelisted V1</div>
-                  <div className="text-lg font-bold text-white">
+                <div className="rounded-2xl bg-white/90 border border-emerald-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-3">
+                  <div className="text-xs text-slate-500 dark:text-slate-400">Whitelisted V1</div>
+                  <div className="text-lg font-bold text-slate-900 dark:text-white">
                     {whitelistLoading
                       ? "..."
                       : (whitelistIndex?.total || 14968).toLocaleString()}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-space-950/70 border border-white/10 p-3">
-                  <div className="text-xs text-slate-400">V1 Burned</div>
-                  <div className="text-lg font-bold text-amber-400">
+                <div className="rounded-2xl bg-white/90 border border-amber-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-3">
+                  <div className="text-xs text-slate-500 dark:text-slate-400">V1 Burned</div>
+                  <div className="text-lg font-bold text-amber-600 dark:text-amber-400">
                     {stats
                       ? Object.values(stats.burned || {})
                           .reduce((a, b) => a + b, 0)
@@ -507,9 +566,11 @@ export default function App() {
                       : "0"}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-space-950/70 border border-white/10 p-3">
-                  <div className="text-xs text-slate-400">Season 0 Entry</div>
-                  <div className="text-lg font-bold text-emerald-400">0 XCH</div>
+                <div className="rounded-2xl bg-white/90 border border-teal-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-3">
+                  <div className="text-xs text-slate-500 dark:text-slate-400">Season 0 Entry</div>
+                  <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                    0 XCH
+                  </div>
                 </div>
               </div>
             </div>
@@ -519,7 +580,7 @@ export default function App() {
               {MIGRATION_TRACKS.map((t) => (
                 <div
                   key={t.key}
-                  className="group relative rounded-2xl overflow-hidden border border-white/10 bg-space-950 aspect-square"
+                  className="group relative rounded-2xl overflow-hidden border-2 border-white shadow-md shadow-emerald-900/10 bg-emerald-50 dark:border dark:border-white/10 dark:bg-space-950 dark:shadow-none aspect-square"
                 >
                   <img
                     src={t.previewImage}
@@ -527,9 +588,9 @@ export default function App() {
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     loading="lazy"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-space-950/95 via-space-950/60 to-transparent p-2.5">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent p-2.5">
                     <div className="text-xs font-bold text-white">{t.title}</div>
-                    <div className="text-[10px] text-emerald-300">
+                    <div className="text-[10px] text-emerald-300 font-medium">
                       {t.ratioLabel.replace("Step A: ", "").replace("Step B: ", "")}
                     </div>
                   </div>
@@ -543,20 +604,20 @@ export default function App() {
         <div className="flex md:hidden gap-2">
           <button
             onClick={() => setActiveTab("migrate")}
-            className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border ${
+            className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border transition ${
               activeTab === "migrate"
-                ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-                : "bg-space-900 border-white/10 text-slate-400"
+                ? "bg-emerald-100 border-emerald-400 text-emerald-800 dark:bg-emerald-500/20 dark:border-emerald-500/40 dark:text-emerald-300"
+                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
             }`}
           >
             Burn-to-Mint V2
           </button>
           <button
             onClick={() => setActiveTab("season0")}
-            className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border ${
+            className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border transition ${
               activeTab === "season0"
-                ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
-                : "bg-space-900 border-white/10 text-slate-400"
+                ? "bg-amber-100 border-amber-400 text-amber-800 dark:bg-amber-500/20 dark:border-amber-500/40 dark:text-amber-300"
+                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
             }`}
           >
             Season 0
@@ -564,8 +625,8 @@ export default function App() {
         </div>
 
         {walletError && (
-          <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0" />
+          <div className="rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200 px-4 py-3 text-sm flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-300" />
             <span>{walletError}</span>
           </div>
         )}
@@ -578,6 +639,7 @@ export default function App() {
               {MIGRATION_TRACKS.map((t) => {
                 const active = selectedTrack === t.key;
                 const inv = stats?.inventory?.[t.key];
+                const acc = TRACK_ACCENTS[t.accent] || TRACK_ACCENTS.emerald;
                 return (
                   <button
                     key={t.key}
@@ -589,18 +651,22 @@ export default function App() {
                     }}
                     className={`text-left p-4 rounded-2xl border transition ${
                       active
-                        ? "bg-space-800 border-emerald-400/60 shadow-lg shadow-emerald-500/10"
-                        : "bg-space-900/70 border-white/10 hover:border-white/25"
+                        ? `${acc.activeLight} dark:bg-space-800 dark:border-emerald-400/60 dark:ring-0 dark:shadow-lg dark:shadow-emerald-500/10`
+                        : "bg-white/90 border-slate-200/80 shadow-sm hover:border-emerald-300 hover:shadow-md dark:bg-space-900/70 dark:border-white/10 dark:shadow-none dark:hover:border-white/25"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-white">{t.title}</span>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">
+                      <span className="font-bold text-slate-900 dark:text-white">{t.title}</span>
+                      <span
+                        className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${acc.badgeLight} dark:bg-white/10 dark:text-slate-200`}
+                      >
                         {t.requiredCount}:1
                       </span>
                     </div>
-                    <div className="text-xs text-slate-400 mb-2">{t.ratioLabel}</div>
-                    <div className="text-[11px] text-emerald-300 font-medium">
+                    <div className="text-xs text-slate-600 dark:text-slate-400 mb-2">
+                      {t.ratioLabel}
+                    </div>
+                    <div className={`text-[11px] font-semibold ${acc.availLight} dark:text-emerald-300`}>
                       Available V2: {inv ? inv.available : "Pending Mint"}
                     </div>
                   </button>
@@ -610,19 +676,21 @@ export default function App() {
 
             {/* Wallet Scanner & Auto-Batch Console */}
             <div className="grid lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 rounded-3xl border border-white/10 bg-space-900/80 p-6 space-y-5">
+              <div className="lg:col-span-2 rounded-3xl border border-slate-200/80 bg-white/90 shadow-lg shadow-emerald-900/5 dark:border-white/10 dark:bg-space-900/80 dark:shadow-none p-6 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                      <Layers className="w-5 h-5 text-emerald-400" />
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Layers className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                       {track.title} — Eligible Assets
                     </h2>
-                    <p className="text-xs text-slate-400 mt-0.5">{track.description}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      {track.description}
+                    </p>
                   </div>
                   <button
                     onClick={handleAutoBatch}
                     disabled={eligibleForCurrentTrack.length < track.requiredCount}
-                    className="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 hover:bg-emerald-200/80 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/25 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition"
                   >
                     Auto-Batch ({track.requiredCount})
                   </button>
@@ -637,13 +705,13 @@ export default function App() {
                       value={lookupAddress}
                       onChange={(e) => setLookupAddress(e.target.value)}
                       placeholder="Paste your Chia xch1... address to scan whitelisted V1 NFTs"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-space-950 border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:bg-white dark:bg-space-950 dark:border-white/10 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-400 dark:focus:bg-space-950 transition"
                     />
                   </div>
                   <button
                     onClick={() => handleScanWallet()}
                     disabled={scanLoading}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-white transition disabled:opacity-50"
+                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-white/10 dark:hover:bg-white/15 text-sm font-semibold transition disabled:opacity-50"
                   >
                     {scanLoading ? "Scanning..." : "Scan V1"}
                   </button>
@@ -651,15 +719,23 @@ export default function App() {
 
                 {/* Eligible NFT Grid */}
                 {eligibleForCurrentTrack.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-slate-400">
-                    Scan your <code className="text-emerald-300">xch1...</code> address or connect{" "}
-                    <strong className="text-white">Sage Wallet</strong> to load eligible{" "}
-                    <strong className="text-white">{track.inputCategory}</strong> verified against{" "}
+                  <div className="rounded-2xl border border-dashed border-emerald-300/90 bg-emerald-50/40 dark:border-white/15 dark:bg-transparent p-8 text-center text-sm text-slate-600 dark:text-slate-400">
+                    Scan your{" "}
+                    <code className="text-emerald-700 dark:text-emerald-300 font-semibold">
+                      xch1...
+                    </code>{" "}
+                    address or connect{" "}
+                    <strong className="text-slate-900 dark:text-white">Sage Wallet</strong> to load
+                    eligible{" "}
+                    <strong className="text-slate-900 dark:text-white">
+                      {track.inputCategory}
+                    </strong>{" "}
+                    verified against{" "}
                     <a
                       href="/farmers_universe_V1_whitelist.json"
                       target="_blank"
                       rel="noreferrer"
-                      className="text-cyan-300 underline"
+                      className="text-teal-700 dark:text-cyan-300 underline font-medium"
                     >
                       farmers_universe_V1_whitelist.json
                     </a>
@@ -675,8 +751,8 @@ export default function App() {
                           onClick={() => toggleNft(nft.launcher_id)}
                           className={`rounded-2xl overflow-hidden border text-left transition ${
                             picked
-                              ? "border-emerald-400 bg-emerald-500/15 ring-2 ring-emerald-400/40"
-                              : "border-white/10 bg-space-950 hover:border-white/25"
+                              ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-400/50 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-400/40"
+                              : "border-slate-200 bg-white hover:border-emerald-300 dark:border-white/10 dark:bg-space-950 dark:hover:border-white/25"
                           }`}
                         >
                           {nft.thumbnail ? (
@@ -687,15 +763,15 @@ export default function App() {
                               loading="lazy"
                             />
                           ) : (
-                            <div className="w-full aspect-square bg-space-800 flex items-center justify-center text-xs text-slate-500">
+                            <div className="w-full aspect-square bg-slate-100 dark:bg-space-800 flex items-center justify-center text-xs text-slate-400 dark:text-slate-500">
                               NFT
                             </div>
                           )}
                           <div className="p-2">
-                            <div className="text-xs font-semibold text-white truncate">
+                            <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
                               {nft.name}
                             </div>
-                            <div className="text-[10px] text-slate-400 font-mono truncate">
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate">
                               {nft.launcher_id.slice(0, 12)}...
                             </div>
                           </div>
@@ -707,31 +783,32 @@ export default function App() {
               </div>
 
               {/* Right Column: Atomic 2-Step Burn-to-Mint Panel */}
-              <div className="rounded-3xl border border-white/10 bg-space-900/90 p-6 flex flex-col justify-between space-y-5">
+              <div className="rounded-3xl border border-slate-200/80 bg-white/95 shadow-lg shadow-emerald-900/5 dark:border-white/10 dark:bg-space-900/90 dark:shadow-none p-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-bold text-white flex items-center gap-2">
-                      <Flame className="w-5 h-5 text-amber-400" />
+                    <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Flame className="w-5 h-5 text-orange-500 dark:text-amber-400" />
                       2-Step Burn-to-Mint
                     </h3>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                       {selectedIds.length} / {track.requiredCount} selected
                     </span>
                   </div>
 
                   {/* Step 1: Reserve */}
-                  <div className="rounded-2xl bg-space-950 border border-white/10 p-4 space-y-3">
-                    <div className="text-xs font-semibold text-emerald-300 uppercase tracking-wider">
+                  <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 dark:bg-space-950 dark:border-white/10 p-4 space-y-3">
+                    <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
                       Step 1 · Atomic D1 Reservation (5 min)
                     </div>
-                    <p className="text-xs text-slate-400">
-                      Locks 1 exact <strong className="text-white">{track.title}</strong> in
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                      Locks 1 exact{" "}
+                      <strong className="text-slate-900 dark:text-white">{track.title}</strong> in
                       Cloudflare D1 so no other wallet can collide during signing.
                     </p>
                     <button
                       onClick={handleReserve}
                       disabled={busy || selectedIds.length !== track.requiredCount}
-                      className="w-full py-2.5 rounded-xl bg-emerald-500 text-space-950 font-bold text-sm hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white dark:bg-emerald-500 dark:from-emerald-500 dark:to-emerald-500 dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm shadow-emerald-500/20"
                     >
                       {busy && !reservation ? "Reserving..." : `Reserve 1 ${track.title}`}
                     </button>
@@ -739,12 +816,12 @@ export default function App() {
 
                   {/* Active Reservation Preview */}
                   {reservation && (
-                    <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-4 space-y-3">
+                    <div className="rounded-2xl bg-emerald-50 border border-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-500/40 p-4 space-y-3">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-emerald-300">
+                        <span className="font-bold text-emerald-800 dark:text-emerald-300">
                           Reserved: {reservation.target_v2_name}
                         </span>
-                        <span className="flex items-center gap-1 font-mono text-amber-300">
+                        <span className="flex items-center gap-1 font-mono font-semibold text-amber-700 dark:text-amber-300">
                           <Clock className="w-3.5 h-3.5" />
                           {formatCountdown(reservationSecondsLeft)}
                         </span>
@@ -753,16 +830,16 @@ export default function App() {
                         <img
                           src={reservation.image_uri}
                           alt={reservation.target_v2_name}
-                          className="w-full rounded-xl aspect-square object-cover border border-white/10"
+                          className="w-full rounded-xl aspect-square object-cover border border-emerald-200 dark:border-white/10"
                         />
                       )}
-                      <div className="text-[11px] font-mono text-slate-300 break-all">
+                      <div className="text-[11px] font-mono text-slate-700 dark:text-slate-300 break-all">
                         Target V2: {reservation.target_v2_encoded_id}
                       </div>
                       <button
                         onClick={handleSignAndMigrate}
                         disabled={busy || reservationSecondsLeft === 0}
-                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-space-950 font-bold text-sm hover:brightness-110 disabled:opacity-40 transition flex items-center justify-center gap-2"
+                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 transition flex items-center justify-center gap-2 shadow-md shadow-orange-500/20"
                       >
                         <Rocket className="w-4 h-4" />
                         {busy ? "Broadcasting..." : "Sign Offer in Sage & Burn"}
@@ -772,10 +849,10 @@ export default function App() {
 
                   {migrateStatus && (
                     <div
-                      className={`rounded-2xl p-3.5 text-xs border ${
+                      className={`rounded-2xl p-3.5 text-xs border font-medium ${
                         migrateStatus.type === "success"
-                          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200"
-                          : "bg-rose-500/15 border-rose-500/40 text-rose-200"
+                          ? "bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-200"
+                          : "bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/40 dark:text-rose-200"
                       }`}
                     >
                       {migrateStatus.text}
@@ -784,18 +861,18 @@ export default function App() {
                 </div>
 
                 {/* Official Burn Address Footer */}
-                <div className="pt-4 border-t border-white/10 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     Official Chia Burn Address
                   </div>
                   <div className="flex items-center gap-2">
-                    <code className="text-[10px] text-slate-400 truncate flex-1">
+                    <code className="text-[10px] text-slate-500 dark:text-slate-400 truncate flex-1">
                       {BURN_ADDRESS}
                     </code>
                     <button
                       onClick={() => navigator.clipboard?.writeText(BURN_ADDRESS)}
-                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"
+                      className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-300 transition"
                       title="Copy burn address"
                     >
                       <Copy className="w-3.5 h-3.5" />
@@ -811,39 +888,39 @@ export default function App() {
         {activeTab === "season0" && (
           <section className="grid lg:grid-cols-2 gap-6">
             {/* Live On-Chain Weather & Free Registration */}
-            <div className="rounded-3xl border border-white/10 bg-space-900/80 p-6 space-y-5">
+            <div className="rounded-3xl border border-slate-200/80 bg-white/90 shadow-lg shadow-emerald-900/5 dark:border-white/10 dark:bg-space-900/80 dark:shadow-none p-6 space-y-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-amber-400" />
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Trophy className="w-5 h-5 text-amber-500 dark:text-amber-400" />
                   Season 0 — 30-Day Orbital Sprint
                 </h2>
-                <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300 text-xs font-bold">
                   FREE · 0 XCH
                 </span>
               </div>
-              <p className="text-sm text-slate-300">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
                 100% deterministic on-chain scoring derived from your V2 orbital fleet
                 (Astro-Plot + Space-Farmer + Astro-Rover) and the weekly Chia block-hash
                 weather multiplier.
               </p>
 
               {/* Live Weather Card */}
-              <div className="rounded-2xl bg-space-950 border border-white/10 p-4 space-y-2">
+              <div className="rounded-2xl bg-gradient-to-br from-sky-50 to-amber-50/70 border border-sky-200/80 dark:from-space-950 dark:to-space-950 dark:border-white/10 p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="text-xs text-slate-400 uppercase tracking-wider">
+                  <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     Live On-Chain Chia Weather
                   </div>
-                  <div className="text-xs font-mono text-cyan-300">
+                  <div className="text-xs font-mono font-semibold text-sky-700 dark:text-cyan-300">
                     Block #{weather?.chia_block_height?.toLocaleString() || "..."}
                   </div>
                 </div>
                 <div className="flex items-center gap-3 pt-1">
                   <span className="text-3xl">{weather?.weather?.icon || "🌌"}</span>
                   <div>
-                    <div className="font-bold text-white">
+                    <div className="font-bold text-slate-900 dark:text-white">
                       {weather?.weather?.name || "Loading Coinset peak..."}
                     </div>
-                    <div className="text-xs text-emerald-300">
+                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                       Multiplier: ×{weather?.weather?.multiplier || "1.25"} · Category:{" "}
                       {weather?.weather?.bonusCategory || "all"}
                     </div>
@@ -853,7 +930,7 @@ export default function App() {
 
               {/* Free Registration Form */}
               <form onSubmit={handleSeason0Register} className="space-y-3">
-                <label className="block text-xs font-semibold text-slate-300">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Register Chia Wallet for Season 0 (0 XCH)
                 </label>
                 <div className="flex gap-2">
@@ -863,21 +940,21 @@ export default function App() {
                     value={s0Address}
                     onChange={(e) => setS0Address(e.target.value)}
                     placeholder="xch1..."
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-space-950 border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white dark:bg-space-950 dark:border-white/10 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-amber-400 dark:focus:bg-space-950 transition"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-space-950 font-bold text-sm hover:brightness-110 transition"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-sm hover:brightness-105 transition shadow-sm shadow-orange-500/20"
                   >
                     Register
                   </button>
                 </div>
                 {s0Status && (
                   <div
-                    className={`rounded-xl p-3 text-xs border ${
+                    className={`rounded-xl p-3 text-xs border font-medium ${
                       s0Status.type === "success"
-                        ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200"
-                        : "bg-rose-500/15 border-rose-500/40 text-rose-200"
+                        ? "bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-200"
+                        : "bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/40 dark:text-rose-200"
                     }`}
                   >
                     {s0Status.text}
@@ -887,8 +964,8 @@ export default function App() {
             </div>
 
             {/* Deterministic Score Simulator */}
-            <div className="rounded-3xl border border-white/10 bg-space-900/80 p-6 space-y-5">
-              <h3 className="text-lg font-bold text-white">
+            <div className="rounded-3xl border border-slate-200/80 bg-white/90 shadow-lg shadow-emerald-900/5 dark:border-white/10 dark:bg-space-900/80 dark:shadow-none p-6 space-y-5">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                 Deterministic Yield Score Simulator
               </h3>
               <div className="space-y-4">
@@ -898,7 +975,9 @@ export default function App() {
                   { key: "space_farmer", label: "Space-Farmers V2 (250 pts)" },
                 ].map((item) => (
                   <div key={item.key} className="flex items-center justify-between gap-4">
-                    <span className="text-sm text-slate-300">{item.label}</span>
+                    <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                      {item.label}
+                    </span>
                     <input
                       type="number"
                       min={0}
@@ -910,34 +989,38 @@ export default function App() {
                           [item.key]: Math.max(0, Number(e.target.value) || 0),
                         }))
                       }
-                      className="w-24 px-3 py-1.5 rounded-xl bg-space-950 border border-white/10 text-right font-mono text-white"
+                      className="w-24 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-right font-mono text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white dark:bg-space-950 dark:border-white/10 dark:text-white dark:focus:bg-space-950"
                     />
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-2xl bg-space-950 border border-emerald-500/30 p-5 space-y-2">
-                <div className="flex justify-between text-xs text-slate-400">
+              <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200 dark:bg-space-950 dark:border-emerald-500/30 p-5 space-y-2">
+                <div className="flex justify-between text-xs text-slate-600 dark:text-slate-400">
                   <span>Base Fleet Power</span>
-                  <span className="font-mono text-white">{simulatedSeason0Score.base} pts</span>
+                  <span className="font-mono font-semibold text-slate-900 dark:text-white">
+                    {simulatedSeason0Score.base} pts
+                  </span>
                 </div>
-                <div className="flex justify-between text-xs text-slate-400">
+                <div className="flex justify-between text-xs text-slate-600 dark:text-slate-400">
                   <span>
                     Full-Set Synergy ({simulatedSeason0Score.fullSets} complete sets × 150)
                   </span>
-                  <span className="font-mono text-cyan-300">
+                  <span className="font-mono font-semibold text-teal-700 dark:text-cyan-300">
                     +{simulatedSeason0Score.synergy} pts
                   </span>
                 </div>
-                <div className="flex justify-between text-xs text-slate-400">
+                <div className="flex justify-between text-xs text-slate-600 dark:text-slate-400">
                   <span>Weekly Weather Multiplier</span>
-                  <span className="font-mono text-amber-300">
+                  <span className="font-mono font-semibold text-amber-600 dark:text-amber-300">
                     ×{weather?.weather?.multiplier || 1.25}
                   </span>
                 </div>
-                <div className="pt-3 mt-2 border-t border-white/10 flex justify-between items-baseline">
-                  <span className="text-sm font-bold text-white">Projected Season 0 Score</span>
-                  <span className="text-2xl font-black text-emerald-400 font-mono">
+                <div className="pt-3 mt-2 border-t border-emerald-200 dark:border-white/10 flex justify-between items-baseline">
+                  <span className="text-sm font-bold text-slate-900 dark:text-white">
+                    Projected Season 0 Score
+                  </span>
+                  <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
                     {simulatedSeason0Score.total.toLocaleString()}
                   </span>
                 </div>
@@ -949,27 +1032,29 @@ export default function App() {
 
       {/* Sage Wallet WalletConnect QR Modal */}
       {pairingModal && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-sm w-full rounded-3xl bg-space-900 border border-white/15 p-6 text-center space-y-4">
-            <h3 className="text-lg font-bold text-white">Scan with Sage Wallet</h3>
-            <p className="text-xs text-slate-400">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="max-w-sm w-full rounded-3xl bg-white border border-slate-200 shadow-2xl dark:bg-space-900 dark:border-white/15 p-6 text-center space-y-4">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              Scan with Sage Wallet
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               Open Sage Wallet → WalletConnect → scan this QR code or copy the pairing URI.
             </p>
             <img
               src={pairingModal.qrDataUrl}
               alt="Sage WalletConnect QR"
-              className="mx-auto rounded-2xl border border-white/10"
+              className="mx-auto rounded-2xl border border-slate-200 dark:border-white/10 bg-white p-1"
             />
             <div className="flex gap-2">
               <button
                 onClick={() => navigator.clipboard?.writeText(pairingModal.uri)}
-                className="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white"
+                className="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white text-xs font-semibold transition"
               >
                 Copy URI
               </button>
               <button
                 onClick={() => setPairingModal(null)}
-                className="flex-1 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-xs font-semibold text-rose-200"
+                className="flex-1 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-500/20 dark:hover:bg-rose-500/30 dark:text-rose-200 text-xs font-semibold transition"
               >
                 Cancel
               </button>
@@ -980,38 +1065,40 @@ export default function App() {
 
       {/* Donate XCH Modal */}
       {donateOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-md w-full rounded-3xl bg-space-900 border border-amber-400/30 p-6 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-3xl bg-white border border-amber-200 dark:bg-space-900 dark:border-amber-400/30 p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                <Heart className="w-5 h-5 text-amber-400 fill-amber-400/30" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Heart className="w-5 h-5 text-amber-500 dark:text-amber-400 fill-amber-400/30" />
                 Support Farmers Universe (XCH)
               </h3>
               <button
                 onClick={() => setDonateOpen(false)}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"
+                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-300 transition"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Contributions directly fund the V2 distributor wallet for Chia mainnet NFT
               minting, zero-fee Burn-to-Mint swaps, and Season 0 operations.
             </p>
 
             {/* Live Distributor Balance */}
-            <div className="rounded-2xl bg-space-950 border border-white/10 p-3.5 flex items-center justify-between">
+            <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200 dark:bg-space-950 dark:border-white/10 p-3.5 flex items-center justify-between">
               <div>
-                <div className="text-[11px] text-slate-400">Live V2 Distributor Balance</div>
-                <div className="text-lg font-bold font-mono text-emerald-400">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Live V2 Distributor Balance
+                </div>
+                <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">
                   {treasury ? `${treasury.balance_xch.toFixed(6)} XCH` : "Loading..."}
                 </div>
               </div>
               <button
                 onClick={refreshTreasury}
                 disabled={treasuryLoading}
-                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition"
+                className="p-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-200 text-emerald-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-transparent dark:text-slate-300 transition"
                 title="Refresh on-chain balance"
               >
                 <RefreshCw className={`w-4 h-4 ${treasuryLoading ? "animate-spin" : ""}`} />
@@ -1024,22 +1111,22 @@ export default function App() {
                 <img
                   src={donateQr}
                   alt="Distributor XCH Address QR"
-                  className="rounded-2xl border border-white/10 bg-white p-1.5"
+                  className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white p-1.5 shadow-sm"
                 />
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   Scan directly with Sage Wallet or copy address below
                 </span>
               </div>
             )}
 
             {/* Address Copy Box */}
-            <div className="rounded-xl bg-space-950 border border-white/10 p-2.5 flex items-center gap-2">
-              <code className="text-[11px] text-emerald-300 break-all flex-1">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 dark:bg-space-950 dark:border-white/10 p-2.5 flex items-center gap-2">
+              <code className="text-[11px] text-emerald-700 dark:text-emerald-300 break-all flex-1">
                 {DISTRIBUTOR_ADDRESS}
               </code>
               <button
                 onClick={copyDistributorAddress}
-                className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white shrink-0"
+                className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-white/10 dark:hover:bg-white/15 text-xs font-semibold shrink-0 transition"
               >
                 {donateCopied ? "Copied!" : "Copy"}
               </button>
@@ -1047,7 +1134,7 @@ export default function App() {
 
             {/* Quick Sage Wallet Send */}
             <div className="space-y-2 pt-1">
-              <div className="text-[11px] font-semibold text-slate-300">
+              <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                 Quick Donate via Sage Wallet (CHIP-0002)
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -1059,7 +1146,7 @@ export default function App() {
                       handleDonateViaSage(amt);
                     }}
                     disabled={busy}
-                    className="py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-bold hover:bg-amber-500/25 transition"
+                    className="py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 hover:bg-amber-200/80 dark:bg-amber-500/15 dark:border-amber-400/35 dark:text-amber-200 dark:hover:bg-amber-500/25 text-xs font-bold transition"
                   >
                     {amt} XCH
                   </button>
@@ -1072,13 +1159,13 @@ export default function App() {
                   step="0.05"
                   value={donateAmount}
                   onChange={(e) => setDonateAmount(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-xl bg-space-950 border border-white/10 text-sm font-mono text-white"
+                  className="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-900 dark:bg-space-950 dark:border-white/10 dark:text-white"
                   placeholder="Custom XCH"
                 />
                 <button
                   onClick={() => handleDonateViaSage()}
                   disabled={busy}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-space-950 font-bold text-xs hover:brightness-110 transition"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-xs hover:brightness-105 transition shadow-sm shadow-orange-500/20"
                 >
                   Send XCH
                 </button>
@@ -1087,12 +1174,12 @@ export default function App() {
 
             {donateStatus && (
               <div
-                className={`rounded-xl p-3 text-xs border ${
+                className={`rounded-xl p-3 text-xs border font-medium ${
                   donateStatus.type === "success"
-                    ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200"
+                    ? "bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-200"
                     : donateStatus.type === "info"
-                    ? "bg-cyan-500/15 border-cyan-500/40 text-cyan-200"
-                    : "bg-rose-500/15 border-rose-500/40 text-rose-200"
+                    ? "bg-sky-50 border-sky-300 text-sky-800 dark:bg-cyan-500/15 dark:border-cyan-500/40 dark:text-cyan-200"
+                    : "bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/40 dark:text-rose-200"
                 }`}
               >
                 {donateStatus.text}
@@ -1104,7 +1191,7 @@ export default function App() {
                 href={`https://www.spacescan.io/address/${DISTRIBUTOR_ADDRESS}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[11px] text-slate-400 hover:text-emerald-300 inline-flex items-center gap-1"
+                className="text-[11px] text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300 inline-flex items-center gap-1"
               >
                 Verify address on Spacescan.io <ExternalLink className="w-3 h-3" />
               </a>
@@ -1114,25 +1201,28 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-white/10 py-6 text-center text-xs text-slate-500">
+      <footer className="border-t border-emerald-200/70 bg-white/60 dark:border-white/10 dark:bg-transparent py-6 text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>© {new Date().getFullYear()} Farmers Universe · Chia Network</span>
           <div className="flex items-center gap-4">
             <button
               onClick={openDonateModal}
-              className="text-amber-300 hover:text-amber-200 font-medium inline-flex items-center gap-1"
+              className="text-amber-700 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200 font-semibold inline-flex items-center gap-1"
             >
-              <Heart className="w-3 h-3 fill-amber-400/30" /> Donate XCH
+              <Heart className="w-3 h-3 fill-amber-500/30 dark:fill-amber-400/30" /> Donate XCH
             </button>
             <a
               href="/farmers_universe_V1_whitelist.json"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-emerald-300 flex items-center gap-1"
+              className="hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1"
             >
               V1 Whitelist JSON <ExternalLink className="w-3 h-3" />
             </a>
-            <a href="mailto:contact@farmersuniverse.com" className="hover:text-emerald-300">
+            <a
+              href="mailto:contact@farmersuniverse.com"
+              className="hover:text-emerald-700 dark:hover:text-emerald-300"
+            >
               contact@farmersuniverse.com
             </a>
           </div>

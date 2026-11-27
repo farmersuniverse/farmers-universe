@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +8,15 @@
       name="description"
       content="Migrate eligible V1 Farmers Universe NFTs to V2 orbital assets via Sage Wallet (CHIP-0002) and join Season 0 on Chia Network."
     />
+    <script>
+      try {
+        if (localStorage.getItem("fu-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-space-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <body class="bg-[#f6fbf4] text-slate-800 dark:bg-space-950 dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-emerald-500/30 selection:text-emerald-900 dark:selection:text-emerald-200">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
