@@ -2,7 +2,13 @@ export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "https://api.farmersuniverse.com";
 
 export const WALLETCONNECT_PROJECT_ID =
-  import.meta.env.VITE_WALLETCONNECT_PROJECT_ID || "";
+  import.meta.env.VITE_WALLETCONNECT_PROJECT_ID ||
+  "bc6d2e6a558025a601c2c1a41216e1b3";
+
+export const OFFICIAL_V2_DID =
+  "did:chia1wajl7rpt2frjvkrvf4tcuqswa9tzlu4lfmk60akwakx9mtgjlkwqa27ke7";
+export const OFFICIAL_V2_DID_HEX =
+  "7765ff0c2b524726586c4d578e020ee9562ff2bf4eeda7f6ceed8c5dad12fd9c";
 
 export const IPFS_IMAGES_CID =
   "bafybeih76fyqqgjiyrlkyqyhedxzkwijq7aadh3wib53eu5brj2bjsdlfi";

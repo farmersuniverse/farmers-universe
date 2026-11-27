@@ -6,11 +6,16 @@ import QRCode from "qrcode";
 import { WALLETCONNECT_PROJECT_ID } from "./config.js";
 
 const CHIA_CHAIN = "chia:mainnet";
-const SAGE_METHODS = [
-  "chia_getNextAddress",
-  "chia_getNFTs",
+const REQUIRED_METHODS = ["chia_takeOffer"];
+const OPTIONAL_METHODS = [
+  "chia_takeOffer",
   "chia_createOfferForIds",
+  "chia_createOffer",
+  "chia_getAddress",
+  "chia_getNextAddress",
+  "chia_getCurrentAddress",
   "chia_send",
+  "chia_getNFTs",
   "chia_getSyncStatus",
 ];
 
@@ -21,7 +26,7 @@ export async function initSageWalletClient() {
   if (signClient) return signClient;
   if (!WALLETCONNECT_PROJECT_ID) {
     throw new Error(
-      "VITE_WALLETCONNECT_PROJECT_ID is not configured. Use read-only xch1 address lookup or set your WalletConnect Project ID in Cloudflare Pages."
+      "WalletConnect Project ID is not configured. You can still use Option 1 (Generate & Copy Offer) without WalletConnect."
     );
   }
   signClient = await SignClient.init({
@@ -43,7 +48,14 @@ export async function connectSageWallet(onPairingUri) {
   const { uri, approval } = await client.connect({
     requiredNamespaces: {
       chia: {
-        methods: SAGE_METHODS,
+        methods: REQUIRED_METHODS,
+        chains: [CHIA_CHAIN],
+        events: [],
+      },
+    },
+    optionalNamespaces: {
+      chia: {
+        methods: OPTIONAL_METHODS,
         chains: [CHIA_CHAIN],
         events: [],
       },
@@ -60,14 +72,21 @@ export async function connectSageWallet(onPairingUri) {
   const fingerprint = accounts[0]?.split(":")[2] || null;
 
   let address = null;
-  try {
-    const addrRes = await sageRequest("chia_getNextAddress", {
-      walletId: 1,
-      newAddress: false,
-    });
-    address = typeof addrRes === "string" ? addrRes : addrRes?.address || null;
-  } catch {
-    // Some Sage Wallet builds return address via separate call
+  for (const [method, params] of [
+    ["chia_getAddress", {}],
+    ["chia_getNextAddress", { walletId: 1, newAddress: false }],
+    ["chia_getCurrentAddress", { walletId: 1 }],
+  ]) {
+    try {
+      const addrRes = await sageRequest(method, params);
+      const candidate = typeof addrRes === "string" ? addrRes : addrRes?.address || null;
+      if (candidate && candidate.startsWith("xch1")) {
+        address = candidate;
+        break;
+      }
+    } catch {
+      // Try next CHIP-0002 address method variant
+    }
   }
 
   return { session: activeSession, fingerprint, address };
@@ -99,8 +118,21 @@ export async function sageRequest(method, params = {}) {
 }
 
 /**
- * Request Sage Wallet (CHIP-0002) to sign a partial Offer sending exact V1 NFT launcher_ids
- * in exchange for the atomically reserved V2 NFT launcher_id.
+ * Option 1 via WalletConnect: Ask Sage Wallet to accept the generated Burn-to-Mint Offer in 1 click.
+ */
+export async function takeOfferInSage({ offer, feeMojos = 0 }) {
+  if (!offer || !offer.startsWith("offer1")) {
+    throw new Error("Invalid Chia offer string.");
+  }
+  return sageRequest("chia_takeOffer", {
+    offer,
+    fee: Number(feeMojos) || 0,
+  });
+}
+
+/**
+ * Option 3 via WalletConnect: Request Sage Wallet (CHIP-0002) to sign a partial Offer sending
+ * exact V1 NFT launcher_ids in exchange for the atomically reserved V2 NFT launcher_id.
  */
 export async function createBurnToMintOffer({ v1LauncherIds, targetV2LauncherId }) {
   const walletIdsAndAmounts = {};

@@ -18,6 +18,7 @@ import {
   X,
   Sun,
   Moon,
+  Download,
 } from "lucide-react";
 import QRCode from "qrcode";
 import {
@@ -25,6 +26,8 @@ import {
   BURN_ADDRESS,
   DISTRIBUTOR_ADDRESS,
   MIGRATION_TRACKS,
+  OFFICIAL_V2_DID,
+  OFFICIAL_V2_DID_HEX,
   WHITELIST_CUTOFF,
 } from "./lib/config.js";
 import {
@@ -32,6 +35,7 @@ import {
   createBurnToMintOffer,
   disconnectSageWallet,
   sendXchDonation,
+  takeOfferInSage,
 } from "./lib/sageWallet.js";
 
 function formatCountdown(secondsLeft) {
@@ -112,6 +116,9 @@ export default function App() {
 
   // 2-step Burn-to-Mint reservation state
   const [reservation, setReservation] = useState(null);
+  const [generatedOffer, setGeneratedOffer] = useState(null);
+  const [offerCopied, setOfferCopied] = useState(false);
+  const [checkingSettlement, setCheckingSettlement] = useState(false);
   const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
   const [migrateStatus, setMigrateStatus] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -140,6 +147,43 @@ export default function App() {
     const id = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
     return () => clearInterval(id);
   }, []);
+
+  // Poll on-chain settlement every 10s while an Option 1 Offer is active
+  useEffect(() => {
+    if (!generatedOffer?.target_v2_launcher_id) return;
+    let cancelled = false;
+    const poll = async () => {
+      try {
+        const r = await fetch(`${API_BASE_URL}/api/offer/status`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ target_v2_launcher_id: generatedOffer.target_v2_launcher_id }),
+        });
+        if (!r.ok || cancelled) return;
+        const d = await r.json();
+        if (d.settled && !cancelled) {
+          setMigrateStatus({
+            type: "success",
+            text: `Burn-to-Mint confirmed on Chia Mainnet! (${generatedOffer.target_v2_name || "V2 NFT"} received & V1 burned)`,
+          });
+          setGeneratedOffer(null);
+          setReservation(null);
+          setSelectedIds([]);
+          fetch(`${API_BASE_URL}/api/stats`)
+            .then((sr) => (sr.ok ? sr.json() : null))
+            .then((sd) => sd && setStats(sd))
+            .catch(() => {});
+        }
+      } catch {
+        // ignore transient poll errors
+      }
+    };
+    const timer = setInterval(poll, 10000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [generatedOffer]);
 
   // Load read-only whitelist snapshot + live Worker stats & Season 0 weather
   useEffect(() => {
@@ -193,6 +237,7 @@ export default function App() {
       if (res.address) {
         setLookupAddress(res.address);
         setS0Address(res.address);
+        handleScanWallet(res.address);
       }
     } catch (err) {
       setPairingModal(null);
@@ -244,6 +289,20 @@ export default function App() {
               name: nft.name || match.name,
               thumbnail: nft.thumbnail_uri,
             });
+            continue;
+          }
+          // Step B: detect official V2 Escape Capsules minted under our verified V2 Minter DID
+          const minterDid = String(nft.minter_did || nft.minter_did_encoded_id || "").toLowerCase();
+          const isOfficialV2 =
+            minterDid === OFFICIAL_V2_DID.toLowerCase() ||
+            minterDid === OFFICIAL_V2_DID_HEX.toLowerCase();
+          if (isOfficialV2 && String(nft.name || "").toLowerCase().includes("capsule")) {
+            grouped.capsule.push({
+              launcher_id: lid,
+              encoded_id: nft.encoded_id || lid,
+              name: nft.name || "Escape Capsule V2",
+              thumbnail: nft.thumbnail_uri,
+            });
           }
         }
         if (!d.next) break;
@@ -266,11 +325,13 @@ export default function App() {
       .map((n) => n.launcher_id);
     setSelectedIds(batch);
     setReservation(null);
+    setGeneratedOffer(null);
     setMigrateStatus(null);
   }
 
   function toggleNft(id) {
     setReservation(null);
+    setGeneratedOffer(null);
     setMigrateStatus(null);
     setSelectedIds((prev) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id);
@@ -283,6 +344,7 @@ export default function App() {
   async function handleReserve() {
     setBusy(true);
     setMigrateStatus(null);
+    setGeneratedOffer(null);
     try {
       const resp = await fetch(`${API_BASE_URL}/api/reserve`, {
         method: "POST",
@@ -302,14 +364,111 @@ export default function App() {
     }
   }
 
-  // Step 2: Sage Wallet CHIP-0002 Offer Signature + Broadcast (POST /api/migrate)
+  // Option 1: Generate Distributor Maker Offer (POST /api/offer) — accept in 1 click in Sage Wallet (no WalletConnect required!)
+  async function handleGenerateOffer() {
+    if (!reservation) return;
+    setBusy(true);
+    setMigrateStatus(null);
+    try {
+      const resp = await fetch(`${API_BASE_URL}/api/offer`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target_v2_launcher_id: reservation.target_v2_launcher_id,
+          launcher_ids: selectedIds,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.offer) throw new Error(data.error || "Offer generation failed.");
+      setGeneratedOffer(data);
+    } catch (err) {
+      setMigrateStatus({ type: "error", text: err?.message || String(err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function handleCopyOffer() {
+    if (!generatedOffer?.offer) return;
+    navigator.clipboard?.writeText(generatedOffer.offer);
+    setOfferCopied(true);
+    setTimeout(() => setOfferCopied(false), 2000);
+  }
+
+  function handleDownloadOffer() {
+    if (!generatedOffer?.offer) return;
+    const blob = new Blob([generatedOffer.offer], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `farmers-universe-${track.key}-${(generatedOffer.target_v2_encoded_id || "v2").slice(0, 12)}.offer`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleTakeGeneratedOfferViaSage() {
+    if (!generatedOffer?.offer) return;
+    if (!wallet.connected) {
+      setWalletError("Connect Sage Wallet first, or use Copy / Download .offer to accept manually in Sage.");
+      return;
+    }
+    setBusy(true);
+    setMigrateStatus(null);
+    try {
+      await takeOfferInSage({ offer: generatedOffer.offer, feeMojos: 0 });
+      setMigrateStatus({
+        type: "success",
+        text: "Offer accepted in Sage Wallet! Waiting for Chia Mainnet block confirmation...",
+      });
+    } catch (err) {
+      setMigrateStatus({ type: "error", text: err?.message || String(err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleCheckOfferStatus() {
+    if (!generatedOffer?.target_v2_launcher_id) return;
+    setCheckingSettlement(true);
+    try {
+      const r = await fetch(`${API_BASE_URL}/api/offer/status`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target_v2_launcher_id: generatedOffer.target_v2_launcher_id }),
+      });
+      const d = await r.json();
+      if (d.settled) {
+        setMigrateStatus({
+          type: "success",
+          text: `Burn-to-Mint confirmed on Chia Mainnet! (${generatedOffer.target_v2_name || "V2 NFT"} received & V1 burned)`,
+        });
+        setGeneratedOffer(null);
+        setReservation(null);
+        setSelectedIds([]);
+        fetch(`${API_BASE_URL}/api/stats`)
+          .then((sr) => (sr.ok ? sr.json() : null))
+          .then((sd) => sd && setStats(sd))
+          .catch(() => {});
+      } else {
+        setMigrateStatus({
+          type: "info",
+          text: "Offer still pending on-chain. Accept it in Sage Wallet and wait ~30-60s for block confirmation.",
+        });
+      }
+    } catch (err) {
+      setMigrateStatus({ type: "error", text: err?.message || String(err) });
+    } finally {
+      setCheckingSettlement(false);
+    }
+  }
+
+  // Option 3: Sage Wallet CHIP-0002 Partial Offer Signature + Signer Broadcast (POST /api/migrate)
   async function handleSignAndMigrate() {
     if (!reservation) return;
     if (!wallet.connected) {
-      setMigrateStatus({
-        type: "error",
-        text: "Connect Sage Wallet via WalletConnect v2 first to sign the partial Offer.",
-      });
+      setWalletError("Connect Sage Wallet via WalletConnect v2 first — or use Option 1 (Generate Offer) without connecting.");
       return;
     }
     setBusy(true);
@@ -336,6 +495,7 @@ export default function App() {
         type: "success",
         text: `Burn-to-Mint broadcast on Chia Mainnet! TX: ${data.tx_id}`,
       });
+      setGeneratedOffer(null);
       setReservation(null);
       setSelectedIds([]);
     } catch (err) {
@@ -531,6 +691,23 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-8 space-y-5 sm:space-y-8">
+        {/* Global Alert Banner (always visible at top on mobile!) */}
+        {walletError && (
+          <div className="rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200 px-4 py-3 text-sm flex items-start sm:items-center justify-between gap-2 shadow-sm">
+            <div className="flex items-start sm:items-center gap-2 min-w-0">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0 text-amber-600 dark:text-amber-300" />
+              <span className="break-words min-w-0">{walletError}</span>
+            </div>
+            <button
+              onClick={() => setWalletError("")}
+              className="p-1 rounded-lg hover:bg-amber-200/60 dark:hover:bg-white/10 shrink-0"
+              aria-label="Dismiss alert"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
         {/* Hero */}
         <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-white via-emerald-50/70 to-amber-50/80 shadow-xl shadow-emerald-900/5 dark:border-white/10 dark:bg-gradient-to-br dark:from-space-900 dark:via-space-900 dark:to-space-800 dark:shadow-none p-4 sm:p-6 md:p-10 transition-colors">
           <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
@@ -636,13 +813,6 @@ export default function App() {
           </button>
         </div>
 
-        {walletError && (
-          <div className="rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200 px-4 py-3 text-sm flex items-start sm:items-center gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0 text-amber-600 dark:text-amber-300" />
-            <span className="break-words min-w-0">{walletError}</span>
-          </div>
-        )}
-
         {/* TAB 1: BURN-TO-MINT MIGRATION */}
         {activeTab === "migrate" && (
           <section className="space-y-5 sm:space-y-6">
@@ -659,6 +829,7 @@ export default function App() {
                       setSelectedTrack(t.key);
                       setSelectedIds([]);
                       setReservation(null);
+                      setGeneratedOffer(null);
                       setMigrateStatus(null);
                     }}
                     className={`text-left p-3 sm:p-4 rounded-2xl border transition touch-manipulation min-w-0 ${
@@ -850,14 +1021,80 @@ export default function App() {
                       <div className="text-[11px] font-mono text-slate-700 dark:text-slate-300 break-all">
                         Target V2: {reservation.target_v2_encoded_id}
                       </div>
-                      <button
-                        onClick={handleSignAndMigrate}
-                        disabled={busy || reservationSecondsLeft === 0}
-                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 transition flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 touch-manipulation"
-                      >
-                        <Rocket className="w-4 h-4" />
-                        {busy ? "Broadcasting..." : "Sign Offer in Sage & Burn"}
-                      </button>
+
+                      {/* Option 1: One-Click Generated Offer (works with OR without WalletConnect!) */}
+                      {!generatedOffer ? (
+                        <div className="space-y-2 pt-1">
+                          <button
+                            onClick={handleGenerateOffer}
+                            disabled={busy || reservationSecondsLeft === 0}
+                            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 transition flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 touch-manipulation"
+                          >
+                            <Rocket className="w-4 h-4" />
+                            {busy ? "Generating Offer..." : "Generate Burn-to-Mint Offer"}
+                          </button>
+
+                          {wallet.connected && (
+                            <button
+                              onClick={handleSignAndMigrate}
+                              disabled={busy || reservationSecondsLeft === 0}
+                              className="w-full py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/15 dark:text-emerald-200 font-semibold text-xs disabled:opacity-40 transition flex items-center justify-center gap-1.5 touch-manipulation"
+                            >
+                              <Wallet className="w-3.5 h-3.5" />
+                              Or Sign Partial Offer via WalletConnect
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="space-y-2.5 pt-1 border-t border-emerald-200 dark:border-white/10">
+                          <div className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+                            Offer ready! Accept in Sage Wallet:
+                          </div>
+
+                          {wallet.connected && (
+                            <button
+                              onClick={handleTakeGeneratedOfferViaSage}
+                              disabled={busy || reservationSecondsLeft === 0}
+                              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 transition flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 touch-manipulation"
+                            >
+                              <Wallet className="w-4 h-4" />
+                              {busy ? "Waiting for Sage..." : "Accept in Sage (1-Click)"}
+                            </button>
+                          )}
+
+                          <div className="grid grid-cols-2 gap-2">
+                            <button
+                              onClick={handleCopyOffer}
+                              className="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 dark:text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
+                            >
+                              <Copy className="w-3.5 h-3.5" />
+                              {offerCopied ? "Copied!" : "Copy offer1..."}
+                            </button>
+                            <button
+                              onClick={handleDownloadOffer}
+                              className="py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/10 dark:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                              .offer File
+                            </button>
+                          </div>
+
+                          <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                            Open <strong>Sage Wallet → Offers → Import</strong>, paste the offer,
+                            and tap <strong>Accept</strong>. Your V1 NFTs burn atomically as you
+                            receive your V2 NFT.
+                          </p>
+
+                          <button
+                            onClick={handleCheckOfferStatus}
+                            disabled={checkingSettlement}
+                            className="w-full py-1.5 rounded-xl bg-white/80 hover:bg-white border border-emerald-200 text-emerald-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-slate-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
+                          >
+                            <RefreshCw className={`w-3 h-3 ${checkingSettlement ? "animate-spin" : ""}`} />
+                            {checkingSettlement ? "Checking Coinset..." : "Check On-Chain Status"}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -866,6 +1103,8 @@ export default function App() {
                       className={`rounded-2xl p-3.5 text-xs border font-medium break-words ${
                         migrateStatus.type === "success"
                           ? "bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-200"
+                          : migrateStatus.type === "info"
+                          ? "bg-sky-50 border-sky-300 text-sky-800 dark:bg-cyan-500/15 dark:border-cyan-500/40 dark:text-cyan-200"
                           : "bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/40 dark:text-rose-200"
                       }`}
                     >
