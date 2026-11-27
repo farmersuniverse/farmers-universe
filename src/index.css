@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background-color: #f6fbf4;
   background-image:
@@ -9,7 +14,8 @@ body {
     radial-gradient(circle at 88% 14%, rgba(52, 211, 153, 0.22), transparent 44%),
     radial-gradient(circle at 52% 92%, rgba(56, 189, 248, 0.18), transparent 48%),
     radial-gradient(circle at 82% 72%, rgba(251, 146, 60, 0.12), transparent 40%);
-  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100dvh;
 }
 
 html.dark body {
@@ -18,5 +24,12 @@ html.dark body {
     radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12), transparent 40%),
     radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
     radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.08), transparent 45%);
-  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  body,
+  html.dark body {
+    background-attachment: fixed;
+  }
 }
