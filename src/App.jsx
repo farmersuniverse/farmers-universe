@@ -19,8 +19,10 @@ import {
   Sun,
   Moon,
   Download,
+  Activity,
 } from "lucide-react";
 import QRCode from "qrcode";
+import ExplorerTab from "./components/ExplorerTab.jsx";
 import {
   API_BASE_URL,
   BURN_ADDRESS,
@@ -572,11 +574,16 @@ export default function App() {
 
       setMigrateStatus({
         type: "success",
-        text: `Burn-to-Mint broadcast on Chia Mainnet! TX: ${data.tx_id}`,
+        text: `Burn-to-Mint broadcast on Chia Mainnet! TX: ${data.tx_id} — track confirmation live in the Explorer tab.`,
+        showExplorerLink: true,
       });
       setGeneratedOffer(null);
       setReservation(null);
       setSelectedIds([]);
+      fetch(`${API_BASE_URL}/api/stats`)
+        .then((sr) => (sr.ok ? sr.json() : null))
+        .then((sd) => sd && setStats(sd))
+        .catch(() => {});
     } catch (err) {
       setMigrateStatus({ type: "error", text: err?.message || String(err) });
     } finally {
@@ -712,6 +719,22 @@ export default function App() {
               }`}
             >
               Burn-to-Mint V2
+            </button>
+            <button
+              onClick={() => setActiveTab("explorer")}
+              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition inline-flex items-center gap-1.5 ${
+                activeTab === "explorer"
+                  ? "bg-white text-sky-700 border border-sky-200 shadow-sm dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/30 dark:shadow-none"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              <Activity className="w-3.5 h-3.5" />
+              <span>Explorer</span>
+              {(stats?.pending_confirmation || 0) > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500 text-white">
+                  {stats.pending_confirmation}
+                </span>
+              )}
             </button>
             <button
               onClick={() => setActiveTab("season0")}
@@ -871,20 +894,35 @@ export default function App() {
         </section>
 
         {/* Mobile Tab Switcher */}
-        <div className="flex md:hidden gap-2">
+        <div className="grid grid-cols-3 md:hidden gap-1.5">
           <button
             onClick={() => setActiveTab("migrate")}
-            className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border transition touch-manipulation ${
+            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
               activeTab === "migrate"
                 ? "bg-emerald-100 border-emerald-400 text-emerald-800 dark:bg-emerald-500/20 dark:border-emerald-500/40 dark:text-emerald-300"
                 : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
             }`}
           >
-            Burn-to-Mint V2
+            Burn-to-Mint
+          </button>
+          <button
+            onClick={() => setActiveTab("explorer")}
+            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation flex items-center justify-center gap-1 truncate ${
+              activeTab === "explorer"
+                ? "bg-sky-100 border-sky-400 text-sky-800 dark:bg-sky-500/20 dark:border-sky-500/40 dark:text-sky-300"
+                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
+            }`}
+          >
+            <span>Explorer</span>
+            {(stats?.pending_confirmation || 0) > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500 text-white">
+                {stats.pending_confirmation}
+              </span>
+            )}
           </button>
           <button
             onClick={() => setActiveTab("season0")}
-            className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border transition touch-manipulation ${
+            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
               activeTab === "season0"
                 ? "bg-amber-100 border-amber-400 text-amber-800 dark:bg-amber-500/20 dark:border-amber-500/40 dark:text-amber-300"
                 : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
@@ -1181,7 +1219,7 @@ export default function App() {
 
                   {migrateStatus && (
                     <div
-                      className={`rounded-2xl p-3.5 text-xs border font-medium break-words ${
+                      className={`rounded-2xl p-3.5 text-xs border font-medium break-words space-y-2 ${
                         migrateStatus.type === "success"
                           ? "bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-200"
                           : migrateStatus.type === "info"
@@ -1189,7 +1227,16 @@ export default function App() {
                           : "bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/40 dark:text-rose-200"
                       }`}
                     >
-                      {migrateStatus.text}
+                      <div>{migrateStatus.text}</div>
+                      {migrateStatus.showExplorerLink && (
+                        <button
+                          onClick={() => setActiveTab("explorer")}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition"
+                        >
+                          <Activity className="w-3 h-3" />
+                          Open Live Explorer →
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1218,7 +1265,12 @@ export default function App() {
           </section>
         )}
 
-        {/* TAB 2: SEASON 0 */}
+        {/* TAB 2: LIVE V1/V2 EXPLORER */}
+        {activeTab === "explorer" && (
+          <ExplorerTab nowSec={nowSec} onCopy={copyTextToClipboard} />
+        )}
+
+        {/* TAB 3: SEASON 0 */}
         {activeTab === "season0" && (
           <section className="grid lg:grid-cols-2 gap-5 sm:gap-6">
             {/* Live On-Chain Weather & Free Registration */}
