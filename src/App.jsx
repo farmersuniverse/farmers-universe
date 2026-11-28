@@ -1064,12 +1064,12 @@ export default function App() {
                   {/* Step 1: Reserve */}
                   <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 dark:bg-space-950 dark:border-white/10 p-4 space-y-3">
                     <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
-                      Step 1 · Atomic D1 Reservation (5 min)
+                      Step 1 · Atomic Reservation (5 min)
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-400">
                       Locks 1 exact{" "}
-                      <strong className="text-slate-900 dark:text-white">{track.title}</strong> in
-                      Cloudflare D1 so no other wallet can collide during signing.
+                      <strong className="text-slate-900 dark:text-white">{track.title}</strong>{" "}
+                      exclusively for your wallet so no other player can claim it during signing.
                     </p>
                     <button
                       onClick={handleReserve}
@@ -1172,7 +1172,7 @@ export default function App() {
                             className="w-full py-1.5 rounded-xl bg-white/80 hover:bg-white border border-emerald-200 text-emerald-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-slate-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
                           >
                             <RefreshCw className={`w-3 h-3 ${checkingSettlement ? "animate-spin" : ""}`} />
-                            {checkingSettlement ? "Checking Coinset..." : "Check On-Chain Status"}
+                            {checkingSettlement ? "Checking Chia Mainnet..." : "Check On-Chain Status"}
                           </button>
                         </div>
                       )}
@@ -1252,7 +1252,7 @@ export default function App() {
                   <span className="text-3xl shrink-0">{weather?.weather?.icon || "🌌"}</span>
                   <div className="min-w-0">
                     <div className="font-bold text-slate-900 dark:text-white">
-                      {weather?.weather?.name || "Loading Coinset peak..."}
+                      {weather?.weather?.name || "Loading Chia peak..."}
                     </div>
                     <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                       Multiplier: ×{weather?.weather?.multiplier || "1.25"} · Category:{" "}
