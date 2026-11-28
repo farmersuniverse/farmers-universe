@@ -544,8 +544,17 @@ export default function App() {
     setBusy(true);
     setMigrateStatus(null);
     try {
+      const encodedByLauncher = new Map(
+        eligibleForCurrentTrack.map((nft) => [nft.launcher_id, nft.encoded_id])
+      );
+      const v1EncodedIds = selectedIds.map(
+        (id) => encodedByLauncher.get(id) || whitelistIndex?.byId?.get(id)?.encoded_id || id
+      );
+
       const offer = await createBurnToMintOffer({
+        v1EncodedIds,
         v1LauncherIds: selectedIds,
+        targetV2EncodedId: reservation.target_v2_encoded_id,
         targetV2LauncherId: reservation.target_v2_launcher_id,
       });
 

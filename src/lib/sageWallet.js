@@ -9,15 +9,78 @@ const CHIA_CHAIN = "chia:mainnet";
 const REQUIRED_METHODS = ["chia_takeOffer"];
 const OPTIONAL_METHODS = [
   "chia_takeOffer",
-  "chia_createOfferForIds",
   "chia_createOffer",
   "chia_getAddress",
-  "chia_getNextAddress",
-  "chia_getCurrentAddress",
   "chia_send",
-  "chia_getNFTs",
-  "chia_getSyncStatus",
+  "chia_getNfts",
 ];
+
+// Minimal Bech32m encoder (BIP-350) so 64-hex NFT launcher IDs can always be encoded to nft1...
+// Sage Wallet's `chia_createOffer` treats 64-hex as a CAT assetId and requires `nft1...` for NFTs.
+const BECH32M_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+const BECH32M_CONST = 0x2bc830a3;
+
+function bech32Polymod(values) {
+  const GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
+  let chk = 1;
+  for (const v of values) {
+    const b = chk >>> 25;
+    chk = ((chk & 0x1ffffff) << 5) ^ v;
+    for (let i = 0; i < 5; i++) {
+      if ((b >>> i) & 1) chk ^= GEN[i];
+    }
+  }
+  return chk >>> 0;
+}
+
+function bech32HrpExpand(hrp) {
+  const out = [];
+  for (let i = 0; i < hrp.length; i++) out.push(hrp.charCodeAt(i) >> 5);
+  out.push(0);
+  for (let i = 0; i < hrp.length; i++) out.push(hrp.charCodeAt(i) & 31);
+  return out;
+}
+
+export function toNftEncodedId(id) {
+  const clean = String(id || "").trim().toLowerCase();
+  if (clean.startsWith("nft1")) return clean;
+  const hex = clean.replace(/^0x/, "");
+  if (!/^[0-9a-f]{64}$/.test(hex)) {
+    throw new Error(`Invalid NFT identifier: ${id}`);
+  }
+  const bytes = new Uint8Array(32);
+  for (let i = 0; i < 32; i++) {
+    bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  // Convert 8-bit bytes to 5-bit words with zero padding
+  const words = [];
+  let acc = 0;
+  let bits = 0;
+  for (const b of bytes) {
+    acc = (acc << 8) | b;
+    bits += 8;
+    while (bits >= 5) {
+      bits -= 5;
+      words.push((acc >>> bits) & 31);
+    }
+  }
+  if (bits > 0) {
+    words.push((acc << (5 - bits)) & 31);
+  }
+  const hrp = "nft";
+  const polymod = bech32Polymod([...bech32HrpExpand(hrp), ...words, 0, 0, 0, 0, 0, 0]) ^ BECH32M_CONST;
+  const checksum = [];
+  for (let i = 0; i < 6; i++) {
+    checksum.push((polymod >>> (5 * (5 - i))) & 31);
+  }
+  return `${hrp}1${[...words, ...checksum].map((v) => BECH32M_CHARSET[v]).join("")}`;
+}
+
+function utf8ToHex(str) {
+  return Array.from(new TextEncoder().encode(str))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
 
 let signClient = null;
 let activeSession = null;
@@ -275,21 +338,39 @@ export async function takeOfferInSage({ offer, feeMojos = 0 }) {
 }
 
 /**
- * Option 3 via WalletConnect: Request Sage Wallet (CHIP-0002) to sign a partial Offer sending
- * exact V1 NFT launcher_ids in exchange for the atomically reserved V2 NFT launcher_id.
+ * Option 3 via WalletConnect: Request Sage Wallet (`chia_createOffer`) to sign a partial Offer
+ * sending exact V1 NFTs (`nft1...`) in exchange for the atomically reserved V2 NFT (`nft1...`).
+ * Note: Sage Wallet's WalletConnect API uses `chia_createOffer` (NOT `chia_createOfferForIds`)
+ * and requires bech32m `nft1...` IDs (64-char hex is parsed as a CAT assetId by Sage).
  */
-export async function createBurnToMintOffer({ v1LauncherIds, targetV2LauncherId }) {
-  const walletIdsAndAmounts = {};
-  for (const id of v1LauncherIds) {
-    walletIdsAndAmounts[id] = -1; // Offer V1 NFT(s) out
-  }
-  walletIdsAndAmounts[targetV2LauncherId] = 1; // Request exact reserved V2 NFT in
+export async function createBurnToMintOffer({
+  v1EncodedIds,
+  v1LauncherIds,
+  targetV2EncodedId,
+  targetV2LauncherId,
+}) {
+  const offeredSource = v1EncodedIds?.length ? v1EncodedIds : v1LauncherIds || [];
+  const requestedSource = targetV2EncodedId || targetV2LauncherId;
 
-  const res = await sageRequest("chia_createOfferForIds", {
-    walletIdsAndAmounts,
-    driverDict: {},
+  if (!offeredSource.length || !requestedSource) {
+    throw new Error("Missing V1 or target V2 NFT IDs for Sage Wallet offer creation.");
+  }
+
+  const offerAssets = offeredSource.map((id) => ({
+    assetId: toNftEncodedId(id),
+    amount: 1,
+  }));
+  const requestAssets = [
+    {
+      assetId: toNftEncodedId(requestedSource),
+      amount: 1,
+    },
+  ];
+
+  const res = await sageRequest("chia_createOffer", {
+    offerAssets,
+    requestAssets,
     fee: 0,
-    validateOnly: false,
   });
 
   const offer = typeof res === "string" ? res : res?.offer;
@@ -300,7 +381,8 @@ export async function createBurnToMintOffer({ v1LauncherIds, targetV2LauncherId 
 }
 
 /**
- * Send an XCH donation directly to the V2 distributor wallet via Sage Wallet (CHIP-0002 chia_send).
+ * Send an XCH donation directly to the V2 distributor wallet via Sage Wallet (`chia_send`).
+ * Note: Sage Wallet expects hex-encoded memos and omits `assetId` for XCH transfers.
  */
 export async function sendXchDonation({ address, amountXch }) {
   const num = Number(amountXch);
@@ -309,10 +391,9 @@ export async function sendXchDonation({ address, amountXch }) {
   }
   const amountMojos = Math.round(num * 1e12);
   return sageRequest("chia_send", {
-    walletId: 1,
     address,
     amount: amountMojos,
     fee: 0,
-    memos: ["Farmers Universe V2 XCH Support"],
+    memos: [utf8ToHex("Farmers Universe V2 XCH Support")],
   });
 }
