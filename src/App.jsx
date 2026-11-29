@@ -879,7 +879,7 @@ export default function App() {
                   <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                     {whitelistLoading
                       ? "..."
-                      : (whitelistIndex?.total || 14797).toLocaleString()}
+                      : (whitelistIndex?.total || 14204).toLocaleString()}
                   </div>
                 </div>
                 <div className="rounded-xl sm:rounded-2xl bg-white/90 border border-amber-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-2.5 sm:p-3 min-w-0">

@@ -1,12 +1,6 @@
 {
   "Plots": [
     {
-      "launcher_id": "40b4e2a25932ae9224c4640a8000cfeb2c8f8e7c1ae737be0b591e14ca6cc5d8",
-      "encoded_id": "nft1gz6w9gjex2hfyfxyvs9gqqx0avkglrnurtnn00stty0pfjnvchvqjgxdw5",
-      "name": "Plot #0101",
-      "minted_at": 1686899665
-    },
-    {
       "launcher_id": "0c8b40fa982f4ff9ac4449ab60240bcd87c8666c2cafcd366ce210ab957d108b",
       "encoded_id": "nft1pj95p75c9a8lntzyfx4kqfqtekrusenv9jhu6dnvugg2h9tazz9suc5ma5",
       "name": "Plot #0156",
@@ -19,46 +13,10 @@
       "minted_at": 1686900177
     },
     {
-      "launcher_id": "7092e82bdbc2ddd6c904c22fe51054b776759ecc0a812ebacb150259aac3603d",
-      "encoded_id": "nft1wzfws27mctwadjgycgh72yz5kam8t8kvp2qjawktz5p9n2krvq7s4hueg8",
-      "name": "Plot #0314",
-      "minted_at": 1686901037
-    },
-    {
       "launcher_id": "508d35df3c3cccd7a26c7e4fe8258326d0f2910276525c636a9fa983d3a6e0a1",
       "encoded_id": "nft12zxntheu8nxd0gnv0e87sfvrymg09ygzwef9ccm2n75c85axuzssu3erhd",
       "name": "Plot #0359",
       "minted_at": 1686901353
-    },
-    {
-      "launcher_id": "637b99837827e234d1c56ecd3bc35f552af4ca333bf152c853fd4dd6a1766eb4",
-      "encoded_id": "nft1vdaenqmcyl3rf5w9dmxnhs6l2540fj3n80c49jznl4xadgtkd66qy7p037",
-      "name": "Plot #0360",
-      "minted_at": 1686901353
-    },
-    {
-      "launcher_id": "43abd48bb68675a82726ed3269fa18c77954193ed252396bddc573e52b55c8ea",
-      "encoded_id": "nft1gw4afzakse66sfexa5exn7sccau4gxf76ffrj67ac4e72264er4qxvaxh3",
-      "name": "Plot #0500",
-      "minted_at": 1686902236
-    },
-    {
-      "launcher_id": "b9126dcd58383668d58c27cdd1054265e181998ef79107b5580ecf233e2bf5cd",
-      "encoded_id": "nft1hyfxmn2c8qmx34vvylxazp2zvhscrxvw77gs0d2cpm8jx03t7hxsrneaas",
-      "name": "Plot #0521",
-      "minted_at": 1686902397
-    },
-    {
-      "launcher_id": "d755b84c888b215e8f87499b5f6be6b43a42cf42a62ca9149d0c4b75fe90cc76",
-      "encoded_id": "nft16a2msnyg3vs4aru8fxd476lxksay9n6z5ck2j9yap39htl5se3mqyuc3p8",
-      "name": "Plot #0526",
-      "minted_at": 1686902530
-    },
-    {
-      "launcher_id": "2367b1c2e71f7789bdff8982818cf62c9da368dbd3e4ffa2af9168e5ab2edbd8",
-      "encoded_id": "nft1ydnmrsh8ramcn00l3xpgrr8k9jw6x6xm60j0lg40j95wt2ewm0vqapxmfs",
-      "name": "Plot #0770",
-      "minted_at": 1686903978
     },
     {
       "launcher_id": "b26db3bceb4fc364b0e4d48da1ef056e218c9191782ff7253d7f6f7606f4d0cc",
@@ -67,33 +25,9 @@
       "minted_at": 1686905140
     },
     {
-      "launcher_id": "dae49aa58c0d68f262efe68fd5ae13e69e4f12287eb5cbc54060af248eb08072",
-      "encoded_id": "nft1mtjf4fvvp450ych0u68attsnu60y7y3g066uh32qvzhjfr4sspeqxfnyq0",
-      "name": "Plot #0977",
-      "minted_at": 1686905456
-    },
-    {
-      "launcher_id": "1a7dcb3f596fe68d9187984c0dbf67280e399ec50a91e62d59e8baca00711810",
-      "encoded_id": "nft1rf7uk06edlngmyv8npxqm0m89q8rn8k9p2g7vt2eazav5qr3rqgq99c75x",
-      "name": "Plot #0011",
-      "minted_at": 1686905610
-    },
-    {
-      "launcher_id": "1cb44a58303f739e4b3245328b7388b20285d00f8ae14b741e62bf94341ed786",
-      "encoded_id": "nft1rj6y5kps8aeeujejg5egkuugkgpgt5q03ts5kaq7v2legdq767rqfv4df3",
-      "name": "Plot #0024",
-      "minted_at": 1686905610
-    },
-    {
       "launcher_id": "2f5cc67883107f35fc16b93e22e140bb13c8a2b0da7afe4ff273fd1941a658e9",
       "encoded_id": "nft19awvv7yrzplntlqkhylz9c2qhvfu3g4smfa0unljw073jsdxtr5sjxrdna",
       "name": "Plot #0075",
-      "minted_at": 1686905899
-    },
-    {
-      "launcher_id": "4b67ec78395e005104880403b89912a6fb7d44a35588937da2bd702196ab7718",
-      "encoded_id": "nft1fdn7c7petcq9zpygqspm3xgj5mah639r2kyfxldzh4czr94twuvqjv40s0",
-      "name": "Plot #0063",
       "minted_at": 1686905899
     },
     {
@@ -103,40 +37,10 @@
       "minted_at": 1686905899
     },
     {
-      "launcher_id": "934500268423e1f95a6e838ded27ec37d2c927fb4fd53bd74a11eeb01606a0e2",
-      "encoded_id": "nft1jdzsqf5yy0sljknwswx76flvxlfvjflmfl2nh462z8htq9sx5r3qswmw5k",
-      "name": "Plot #0069",
-      "minted_at": 1686905899
-    },
-    {
       "launcher_id": "ef66ca485e73decaa404e50cb732440c2f936b071e9e8dbe1ad9f1ea53f26ed7",
       "encoded_id": "nft1aanv5jz7w00v4fqyu5xtwvjypshex6c8r60gm0s6m8c755ljdmtsrdj8nt",
       "name": "Plot #0053",
       "minted_at": 1686905899
-    },
-    {
-      "launcher_id": "34ee04d639a68d4eddb2f7c32b1e97f377fc8c479303b7032fe9c43ebb97a060",
-      "encoded_id": "nft1xnhqf43e56x5ahdj7lpjk85h7dmlerz8jvpmwqe0a8zrawuh5psqudj355",
-      "name": "Plot #0091",
-      "minted_at": 1686906077
-    },
-    {
-      "launcher_id": "5ec346685037ad4be01c3d0eda1eb9745beed6db9a730bb0ae5d2743f683a849",
-      "encoded_id": "nft1tmp5v6zsx7k5hcqu858d584ew3d7a4kmnfeshv9wt5n58a5r4pysw7w9ul",
-      "name": "Plot #0082",
-      "minted_at": 1686906077
-    },
-    {
-      "launcher_id": "b7b5e48a2ff1c3d438fe22618ddc0199c778d1a78e7739fb54b8deaa0bbf4781",
-      "encoded_id": "nft1k767fz3078pagw87yfscmhqpn8rh35d83emnn765hr025zalg7qs3vwdl4",
-      "name": "Plot #0092",
-      "minted_at": 1686906077
-    },
-    {
-      "launcher_id": "bee7406d4d9f79594db388db8d488490721670f28679cd2150382272c6d8eeeb",
-      "encoded_id": "nft1hmn5qm2dnau4jndn3rdc6jyyjpepvu8jseuu6g2s8q3893kcam4shjvu3v",
-      "name": "Plot #0095",
-      "minted_at": 1686906077
     },
     {
       "launcher_id": "8b0f7c85eda4196f62e3ea4f23ef996ea61cf34655ee77d9412e8178389aa304",
@@ -145,21 +49,9 @@
       "minted_at": 1686906224
     },
     {
-      "launcher_id": "87779f6849d47aceaf4a471e1ed18866e816e70521c1e88d6678fbc67c0bba39",
-      "encoded_id": "nft1same76zf63avat62gu0pa5vgvm5pdec9y8q73rtx0rauvlqthguse67fvc",
-      "name": "Plot #0134",
-      "minted_at": 1686906379
-    },
-    {
       "launcher_id": "3d3ffdaa6a2483ddd1e8597538489cd6a6867797246c05dca61c16a812974382",
       "encoded_id": "nft185llm2n2yjpam50gt96nsjyu66ngvauhy3kqth9xrst2sy5hgwpqfx3xjx",
       "name": "Plot #0154",
-      "minted_at": 1686906602
-    },
-    {
-      "launcher_id": "6ea156c3abd77a6d327bec8484d005b394a5867db6a01b25ec64b9b3a4fb9498",
-      "encoded_id": "nft1d6s4dsat6aax6vnmajzgf5q9kw22tpnak6spkf0vvjum8f8mjjvqp49au2",
-      "name": "Plot #0172",
       "minted_at": 1686906602
     },
     {
@@ -169,148 +61,10 @@
       "minted_at": 1686906602
     },
     {
-      "launcher_id": "982504baab0d127ed14c063d17734c66a986c88b32cca372e2bb9c04784446e3",
-      "encoded_id": "nft1nqjsfw4tp5f8a52vqc73wu6vv65cdjytxtx2xuhzhwwqg7zygm3sdhcsd3",
-      "name": "Plot #0164",
-      "minted_at": 1686906602
-    },
-    {
       "launcher_id": "2343ea02a0355380be7cedc57b20abfb2eb0bc0c067f68fc427c5c54a6bbb4dd",
       "encoded_id": "nft1ydp75q4qx4fcp0nuahzhkg9tlvhtp0qvqelk3lzz03w9ff4mknwsjsh9m4",
       "name": "Plot #0176",
       "minted_at": 1686906749
-    },
-    {
-      "launcher_id": "a71e9935cd7bdfe4e0012f89bc3d21af2f1c9b4649e3a183314f9ee6db1f7e78",
-      "encoded_id": "nft15u0fjdwd0007fcqp97ymc0fp4uh3ex6xf836rqe3f70wdkcl0euqvty482",
-      "name": "Plot #0182",
-      "minted_at": 1686906749
-    },
-    {
-      "launcher_id": "ad6ab32c66d6097d05ac31b450e174440f5d1d16e86b9b40b1b1fa3a0ee3db05",
-      "encoded_id": "nft1444txtrx6cyh6pdvxx69pct5gs8468gkap4eks93k8ar5rhrmvzse7xvh4",
-      "name": "Plot #0189",
-      "minted_at": 1686906749
-    },
-    {
-      "launcher_id": "c6a6aba4a5f8cfd8f85af016429060e8366bdccb7e3cb381ca4f7147bb7651f5",
-      "encoded_id": "nft1c6n2hf99lr8a37z67qty9yrqaqmxhhxt0c7t8qw2fac50wmk286s037wx7",
-      "name": "Plot #0194",
-      "minted_at": 1686906749
-    },
-    {
-      "launcher_id": "f8259a9f4b0f6890a1d2d428c4fbab308199bd02d620ea9fb2bdf6adba3b3e6b",
-      "encoded_id": "nft1lqje486tpa5fpgwj6s5vf7atxzqen0gz6csw48ajhhm2mw3m8e4sl2kxl2",
-      "name": "Plot #0200",
-      "minted_at": 1686906749
-    },
-    {
-      "launcher_id": "04aa2ef3bcca7326d44cc3d787f296d6c27f29806fbcf0271b261a1b7fda08df",
-      "encoded_id": "nft1qj4zauauefejd4zvc0tc0u5k6mp872vqd770qfcmycdpkl76pr0styngea",
-      "name": "Plot #0208",
-      "minted_at": 1686906923
-    },
-    {
-      "launcher_id": "672240de5f140aca630cb60e7205209ed0798661471da4e6e1b4f309f3c14ca4",
-      "encoded_id": "nft1vu3yphjlzs9v5ccvkc88ypfqnmg8npnpguw6fehpknesnu7pfjjq8tqgd0",
-      "name": "Plot #0220",
-      "minted_at": 1686906923
-    },
-    {
-      "launcher_id": "90d0facf5a12556b2be4aad6e4d9137d846a1eca1eb463dc85b6655bd2eb6fee",
-      "encoded_id": "nft1jrg04n66zf2kk2ly4ttwfkgn0kzx58k2r66x8hy9kej4h5htdlhq3tagdx",
-      "name": "Plot #0216",
-      "minted_at": 1686906923
-    },
-    {
-      "launcher_id": "fead76769b532c987d49d3c9ad5f03b4ae3454634cb552d0367e0dd2be9363d5",
-      "encoded_id": "nft1l6khva5m2vkfsl2f60y66hcrkjhrg4rrfj6495pk0cxa905nv02s7cv9sv",
-      "name": "Plot #0201",
-      "minted_at": 1686906923
-    },
-    {
-      "launcher_id": "8bdb56dfc643fe7efae526058d29ed5a7c63dd4eb3400c7921daf0ddf02b0c52",
-      "encoded_id": "nft130d4dh7xg0l8a7h9yczc620dtf7x8h2wkdqqc7fpmtcdmuptp3fqnv89yy",
-      "name": "Plot #0238",
-      "minted_at": 1686907055
-    },
-    {
-      "launcher_id": "dc6ebbc577f29840f8d2dc0c9130ca3d0e979962e2cb42c586953d20f99c962f",
-      "encoded_id": "nft1m3hth3th72vyp7xjmsxfzvx2858f0xtzut9593vxj57jp7vujchsweqvrz",
-      "name": "Plot #0247",
-      "minted_at": 1686907055
-    },
-    {
-      "launcher_id": "de8b2e24bdbb49a28d8bc814479406ef6c220430bca256015141dfaf0f6e76d3",
-      "encoded_id": "nft1m69juf9ahdy69rvteq2y09qxaakzyppshj39vq23g8067rmwwmfs96ez5t",
-      "name": "Plot #0246",
-      "minted_at": 1686907055
-    },
-    {
-      "launcher_id": "02a1dcc5b23641cc5968316090522a5d9170df5c720ad57f58d8d4f0faebef08",
-      "encoded_id": "nft1q2sae3djxequcktgx9sfq532tkghph6uwg9d2l6cmr20p7htauyq7ee4m8",
-      "name": "Plot #0261",
-      "minted_at": 1686907229
-    },
-    {
-      "launcher_id": "85e9f9cc90158610fedf325e841ee6cba3cd2ada64852bc94472dde8f8c12bdc",
-      "encoded_id": "nft1sh5lnnyszkrpplklxf0gg8hxew3u62k6vjzjhj2ywtw737xp90wqt0w0ml",
-      "name": "Plot #0255",
-      "minted_at": 1686907229
-    },
-    {
-      "launcher_id": "8e2d48dc2dbc6adcde83561b691fe85e9aec6502683b6caa5be667ec51df51f6",
-      "encoded_id": "nft13ck53hpdh34deh5r2cdkj8lgt6dwcegzdqake2jmuen7c5wl28mqcwvw4a",
-      "name": "Plot #0263",
-      "minted_at": 1686907229
-    },
-    {
-      "launcher_id": "fef76eb942956573ec41328e66d923ef34d007f2c84195e4493a639a6c42ca25",
-      "encoded_id": "nft1lmmkaw2zj4jh8mzpx28xdkfrau6dqpljepqetezf8f3e5mzzegjs3vzqew",
-      "name": "Plot #0273",
-      "minted_at": 1686907229
-    },
-    {
-      "launcher_id": "45721083665638530d4e89de9ed18996414cd2a82df25555db4f8db697431ffc",
-      "encoded_id": "nft1g4eppqmx2cu9xr2w380fa5vfjeq5e54g9he924wmf7xmd96rrl7qhjj3aq",
-      "name": "Plot #0286",
-      "minted_at": 1686907369
-    },
-    {
-      "launcher_id": "633322f6b74c0d3e25b5d2ba17dfa10bf84c380e596e83bb391691978be7a168",
-      "encoded_id": "nft1vvej9a4hfsxnufd462ap0happ0uycwqwt9hg8weez6ge0zl8595qgg4cg2",
-      "name": "Plot #0296",
-      "minted_at": 1686907369
-    },
-    {
-      "launcher_id": "9521ab13d24ec97bda7237a8ee5cbe2b6ac6ec4caa157ee6fd8b48e7b9a37f24",
-      "encoded_id": "nft1j5s6ky7jfmyhhknjx75wuh979d4vdmzv4g2haeha3dyw0wdr0ujq6w4mtd",
-      "name": "Plot #0290",
-      "minted_at": 1686907369
-    },
-    {
-      "launcher_id": "fe40cddb04d905e2a2afca3dddfe8faced225826f044ecc16e5b6c8205f8f02f",
-      "encoded_id": "nft1leqvmkcymyz79g40eg7aml504nkjykpx7pzwestwtdkgyp0c7qhsyjq569",
-      "name": "Plot #0294",
-      "minted_at": 1686907369
-    },
-    {
-      "launcher_id": "38b685cbe959bf8fc7a0555f09bd587702845c413f0e35b7ccbc025170fa568a",
-      "encoded_id": "nft18zmgtjlftxlcl3aq240sn02cwupgghzp8u8rtd7vhsp9zu86269qm420xh",
-      "name": "Plot #0325",
-      "minted_at": 1686907520
-    },
-    {
-      "launcher_id": "91cd944fc90bfeb85b2c2431224f7f1c2abd7b731142deb633d924a1c8ecf460",
-      "encoded_id": "nft1j8xegn7fp0ltskevyscjynmlrs4t67mnz9pdad3nmyj2rj8v73sq9yvuy4",
-      "name": "Plot #0309",
-      "minted_at": 1686907520
-    },
-    {
-      "launcher_id": "9edf3db05e454640c41b541a3b89e48c1f9eedce867f66899576031999dfb773",
-      "encoded_id": "nft1nm0nmvz7g4ryp3qm2sdrhz0y3s0eamwwselkdzv4wcp3nxwlkaesum5vcq",
-      "name": "Plot #0334",
-      "minted_at": 1686907675
     },
     {
       "launcher_id": "a0abab6de8ccb5729032f70f193322c436585e185876fadd85658001ab2da45f",
@@ -319,51 +73,9 @@
       "minted_at": 1686907675
     },
     {
-      "launcher_id": "6db764be2a89179925486f91333f16408780f83a230f6405d951723fb65c46a5",
-      "encoded_id": "nft1dkmkf0323ytejf2gd7gnx0ckgzrcp7p6yv8kgpwe29erldjug6jsqvdy9c",
-      "name": "Plot #0369",
-      "minted_at": 1686907838
-    },
-    {
-      "launcher_id": "eb1865bb120b7216389e06a0fb3f7546b04eebf68719bf027729eb9cdae5bb9c",
-      "encoded_id": "nft1avvxtwcjpdepvwy7q6s0k0m4g6cya6lksuvm7qnh984eekh9hwwq5lhphp",
-      "name": "Plot #0375",
-      "minted_at": 1686907838
-    },
-    {
-      "launcher_id": "0d256579aa492e57cf5364308e06d7dc416d9051eb28b2aa8ff0c8c0f2e84ca0",
-      "encoded_id": "nft1p5jk27d2fyh90n6nvscgupkhm3qkmyz3av5t92507ryvpuhgfjsqk3dwue",
-      "name": "Plot #0389",
-      "minted_at": 1686908006
-    },
-    {
-      "launcher_id": "258b61b22eea814a97d0eebd9f9d96dbbcb332e871f647cda0f44d76db21a167",
-      "encoded_id": "nft1yk9krv3wa2q5497sa67el8vkmw7txvhgw8my0ndq73xhdkep59ns7lsnf6",
-      "name": "Plot #0386",
-      "minted_at": 1686908006
-    },
-    {
       "launcher_id": "709f9b892a489cc51409126f515bbd672c35d0c2a05ce14585c4aae5effdd454",
       "encoded_id": "nft1wz0ehzf2fzwv29qfzfh4zkaavukrt5xz5pwwz3v9cj4wtmla632q2n3w7y",
       "name": "Plot #0395",
-      "minted_at": 1686908006
-    },
-    {
-      "launcher_id": "9ca8b522e7c287ac3630296a8de3532ca80cbdd1f69aa99841cbac508c4fc6ba",
-      "encoded_id": "nft1nj5t2gh8c2r6cd3s994gmc6n9j5qe0w376d2nxzpewk9prz0c6aq6609nr",
-      "name": "Plot #0391",
-      "minted_at": 1686908006
-    },
-    {
-      "launcher_id": "af7114c13c9ff3c8d1f2589616e6e3f93320d9abe49b529449f7237fe4f5e0dd",
-      "encoded_id": "nft14ac3fsfunleu350jtztpdehrlyejpkdtujd499zf7u3hle84urwshtj07r",
-      "name": "Plot #0390",
-      "minted_at": 1686908006
-    },
-    {
-      "launcher_id": "f0f6c05ceb4ef6412ecf4ec126c56e8494603c7a2c7cbf8e0757c3c7f9e8cab6",
-      "encoded_id": "nft17rmvqh8tfmmyztk0fmqjd3twsj2xq0r6937tlrs82lpu070ge2mq295ts3",
-      "name": "Plot #0398",
       "minted_at": 1686908006
     },
     {
@@ -373,63 +85,9 @@
       "minted_at": 1686908006
     },
     {
-      "launcher_id": "1ccc5f8452b864855cdcf5e865c951187f6fa86efb08eec1322f2e13b39943ee",
-      "encoded_id": "nft1rnx9lpzjhpjg2hxu7h5xtj23rplkl2rwlvywasfj9uhp8vueg0hqr73ggq",
-      "name": "Plot #0424",
-      "minted_at": 1686908188
-    },
-    {
-      "launcher_id": "eebb4a7a2193a3f4279b3c2ee9ecf4aac5582c9fb718d06723993b5d0fc4978f",
-      "encoded_id": "nft1a6a5573pjw3lgfum8shwnm854tz4stylkuvdqeernya46r7yj78sg6jfml",
-      "name": "Plot #0416",
-      "minted_at": 1686908188
-    },
-    {
-      "launcher_id": "2483584003ccb98224c88481726f4fd886a9f8ba678169be7661d2003931396b",
-      "encoded_id": "nft1yjp4ssqrejucyfxgsjqhym60mzr2n796v7qkn0nkv8fqqwf3894sgrwq9g",
-      "name": "Plot #0433",
-      "minted_at": 1686908370
-    },
-    {
-      "launcher_id": "29d316df47f46e59b083c4618eb640e2d813dea796a1318902246b61a0ab152c",
-      "encoded_id": "nft198f3dh6873h9nvyrc3scadjqutvp8h48j6snrzgzy34krg9tz5kqlk487q",
-      "name": "Plot #0440",
-      "minted_at": 1686908370
-    },
-    {
-      "launcher_id": "4c9c7acc9c7323573007ca2b6b3779644e3c0731db5a4cc5dbcdcd4eebc16d09",
-      "encoded_id": "nft1fjw84nyuwv34wvq8eg4kkdmev38rcpe3mddye3wmehx5a67pd5ysya503x",
-      "name": "Plot #0428",
-      "minted_at": 1686908370
-    },
-    {
-      "launcher_id": "73e0ed2a04040eb50742df2ae4e53503a967c0bf66331b6e13725c166ea0c241",
-      "encoded_id": "nft1w0sw62syqs8t2p6zmu4wfef4qw5k0s9lvce3kmsnwfwpvm4qcfqs4pvuqa",
-      "name": "Plot #0437",
-      "minted_at": 1686908370
-    },
-    {
-      "launcher_id": "a696f09881e00de60892f41736b96deab36615d6e667b320449c150f00dc8aee",
-      "encoded_id": "nft156t0pxypuqx7vzyj7stndwtda2ekv9wkuenmxgzyns2s7qxu3thqkq809n",
-      "name": "Plot #0442",
-      "minted_at": 1686908370
-    },
-    {
       "launcher_id": "49e9dc0fc10bd01b21894c11a2e13be37dfb6da49451dce0aaee8e6da49008ca",
       "encoded_id": "nft1f85acr7pp0gpkgvffsg69cfmud7lkmdyj3gaec92a68xmfyspr9qm60rcw",
       "name": "Plot #0456",
-      "minted_at": 1686908540
-    },
-    {
-      "launcher_id": "7337a57b5b15edc5ac2a9680ccc0232756da8b443e8c8ecdbb64ac0517a3ac40",
-      "encoded_id": "nft1wvm6276mzhkuttp2j6qvespryatd4z6y86xgandmvjkq29ar43qqg5xvfu",
-      "name": "Plot #0460",
-      "minted_at": 1686908540
-    },
-    {
-      "launcher_id": "9aa02b00ee9ecedd6d74e1f642756f6727aea677befb361bde67cc962bb3a360",
-      "encoded_id": "nft1n2szkq8wnm8d6mt5u8myyat0vun6afnhhmanvx77vlxfv2an5dsqm54w9h",
-      "name": "Plot #0475",
       "minted_at": 1686908540
     },
     {
@@ -439,136 +97,10 @@
       "minted_at": 1686908540
     },
     {
-      "launcher_id": "921bda73141bd6bee4ad99ca1a154c48c8f69f80a55337fba9cf24451ca3f0e1",
-      "encoded_id": "nft1jgda5uc5r0ttae9dn89p592vfry0d8uq54fn07afeujy289r7rss9kl7cw",
-      "name": "Plot #0481",
-      "minted_at": 1686908698
-    },
-    {
-      "launcher_id": "a863efa0a12f1a2527e311c8d7ede640f459c10bcb6f6ff31d0c4f3599197cca",
-      "encoded_id": "nft14p37lg9p9udz2flrz8yd0m0xgr69nsgtedhklucap38ntxge0n9qla9fy5",
-      "name": "Plot #0487",
-      "minted_at": 1686908698
-    },
-    {
-      "launcher_id": "aafa64133d3e61d9ecca30057dfc650b7eea77d5a608b4ee71a225e9c6ccb633",
-      "encoded_id": "nft14taxgyea8esanmx2xqzhmlr9pdlw5a745cytfmn35gj7n3kvkceslsqyqg",
-      "name": "Plot #0498",
-      "minted_at": 1686908698
-    },
-    {
-      "launcher_id": "b11198b63a8a55dc77aca1c3abcbdf68f7966d8f4d752414bfff6af2b39cd4ee",
-      "encoded_id": "nft1kyge3d363f2acaav58p6hj7ldrmevmv0f46jg99lla409vuu6nhq774gks",
-      "name": "Plot #0497",
-      "minted_at": 1686908698
-    },
-    {
-      "launcher_id": "6fde8bac46e984ecbd84f3877f04fb9b06eb40b9a1e87b7f9e79d2998ede11ec",
-      "encoded_id": "nft1dl0ghtzxaxzwe0vy7wrh7p8mnvrwks9e5858klu708ffnrk7z8kq6t2c0x",
-      "name": "Plot #0529",
-      "minted_at": 1686909003
-    },
-    {
-      "launcher_id": "e20e328091464505da76169f8552dec14f74f7a088eedd93cbdb8eed6d11a0b2",
-      "encoded_id": "nft1ug8r9qy3gezstknkz60c25k7c98hfaaq3rhdmy7tmw8w6mg35zeqaq40qk",
-      "name": "Plot #0546",
-      "minted_at": 1686909003
-    },
-    {
-      "launcher_id": "a74456923de712557f099e902a0ad475cf47a3bbac63ea0dc25722e30b59c8d4",
-      "encoded_id": "nft15az9dy3auuf92lcfn6gz5zk5wh850gam43375rwz2u3wxz6eer2qjmmmy7",
-      "name": "Plot #0574",
-      "minted_at": 1686909215
-    },
-    {
-      "launcher_id": "7f9e5ada1ad5f34bda6047ee5b9e20c8b8ed0fde999c3f169f602692cdb9e7cc",
-      "encoded_id": "nft107094ks66he5hknqglh9h83qezuw6r77nxwr795lvqnf9ndeulxq0k7ua7",
-      "name": "Plot #0587",
-      "minted_at": 1686909382
-    },
-    {
-      "launcher_id": "aa1c0a3fb895a821efcb10e7818b0e4743c40ffcf01d21e5a9095353b4b078f4",
-      "encoded_id": "nft14gwq50acjk5zrm7tzrncrzcwgapugrlu7qwjredfp9f48d9s0r6qdq0gem",
-      "name": "Plot #0598",
-      "minted_at": 1686909382
-    },
-    {
       "launcher_id": "20542777cd7c4dd593bbaa6ec82f0101f6b4f6dd92221e1e1ebcfde41ba002eb",
       "encoded_id": "nft1yp2zwa7d03xatyam4fhvstcpq8mtfakajg3pu8s7hn77gxaqqt4sxz60nv",
       "name": "Plot #0623",
       "minted_at": 1686909559
-    },
-    {
-      "launcher_id": "76bd19e2eb58bf86f2f31887375bd28d76154ed399ece7effe2d30c15580d95c",
-      "encoded_id": "nft1w673nchttzlcduhnrzrnwk7j34mp2nknn8kw0ml795cvz4vqm9wq4f9d2c",
-      "name": "Plot #0611",
-      "minted_at": 1686909559
-    },
-    {
-      "launcher_id": "d4d2494ceea6dcc4db0815b5ad0b4b41135de0a6db311db0ef31396c6ceae188",
-      "encoded_id": "nft16nfyjn8w5mwvfkcgzk666z6tgyf4mc9xmvc3mv80xyukcm82uxyqymgkjq",
-      "name": "Plot #0640",
-      "minted_at": 1686909732
-    },
-    {
-      "launcher_id": "2c8210e940aa1eb41c10ffb42baab24ea891661281740b560f49d31a495688f9",
-      "encoded_id": "nft19jppp62q4g0tg8qsl76zh24jf65fzesjs96qk4s0f8f35j2k3ruskzm70c",
-      "name": "Plot #0655",
-      "minted_at": 1686909921
-    },
-    {
-      "launcher_id": "7e3f04ed6f22017a14bfde80af0ffd3999138c0eabbeba8d27b1d61d1e8c37a9",
-      "encoded_id": "nft10clsfmt0ygqh599lm6q27rla8xv38rqw4wlt4rf8k8tp685vx75skqg6gx",
-      "name": "Plot #0666",
-      "minted_at": 1686909921
-    },
-    {
-      "launcher_id": "f68f027bdae320ff8e531cde4dfb9cba9d7ee0cb34f529ea6f04bde788d732b5",
-      "encoded_id": "nft1768sy776uvs0lrjnrn0ym7uuh2whacxtxn6jn6n0qj770zxhx26sderwwh",
-      "name": "Plot #0663",
-      "minted_at": 1686909921
-    },
-    {
-      "launcher_id": "d18b0d2985f2d141a5b94fa45553c0b832533de84aea6f3db792d153ad3a48f7",
-      "encoded_id": "nft16x9s62v97tg5rfdef7j9257qhqe9x00gft4x70dhjtg48tf6frms7t5n7q",
-      "name": "Plot #0684",
-      "minted_at": 1686910068
-    },
-    {
-      "launcher_id": "0e32fa197105eb768d992a9f8b5b3d244ea3c75019c07ea803aa7527e1ac83c0",
-      "encoded_id": "nft1pce05xt3qh4hdrve920ckkeay382836sr8q8a2qr4f6j0cdvs0qqyts6gr",
-      "name": "Plot #0715",
-      "minted_at": 1686910243
-    },
-    {
-      "launcher_id": "914dc58691e3819e4e0846e4d25223b99db7e1349ca42ed7210776b26056b12b",
-      "encoded_id": "nft1j9xutp53uwqeunsggmjdy53rhxwm0cf5njjza4epqamtyczkky4s0tp5p7",
-      "name": "Plot #0720",
-      "minted_at": 1686910243
-    },
-    {
-      "launcher_id": "dde056ed295e09fb2f322f26638e66271bde95b8c6dc801295bef72dcbf3a15a",
-      "encoded_id": "nft1mhs9dmfftcylktej9unx8rnxyudaa9dccmwgqy54hmmjmjln59dq73wgvn",
-      "name": "Plot #0711",
-      "minted_at": 1686910243
-    },
-    {
-      "launcher_id": "f08fce8a85bb6735b1aa254650b37febf14e89f4f7a960b4333688092d588836",
-      "encoded_id": "nft17z8uaz59hdnntvd2y4r9pvmla0c5az05775kpdpnx6yqjt2c3qmq9cr6ce",
-      "name": "Plot #0704",
-      "minted_at": 1686910243
-    },
-    {
-      "launcher_id": "1c536c96ebcc0c62518fb83b9a3b3e8a9a340ab9b621b9042e32b614288ad94d",
-      "encoded_id": "nft1r3fke9htesxxy5v0hqae5we732drgz4ekcsmjppwx2mpg2y2m9xs4zeelx",
-      "name": "Plot #0735",
-      "minted_at": 1686910441
-    },
-    {
-      "launcher_id": "d5539f9648b4f4e803569cf933a290b3742c3656882670aba17933c37a338312",
-      "encoded_id": "nft164fel9jgkn6wsq6knnun8g5skd6zcdjk3qn8p2ap0yeux73nsvfqv27dkk",
-      "name": "Plot #0731",
-      "minted_at": 1686910441
     },
     {
       "launcher_id": "fbb1ef6b0562eafbaae2542a8a628310503fe4b29e25c93c928f759a1cd3f3e6",
@@ -583,33 +115,15 @@
       "minted_at": 1686910601
     },
     {
-      "launcher_id": "b099c1979c47601816e05aa6884f40a8d834a504c20f2300aa409cef421db4ef",
-      "encoded_id": "nft1kzvur9uugasps9hqt2ngsn6q4rvrffgycg8jxq92gzww7ssaknhs33apn7",
-      "name": "Plot #0765",
-      "minted_at": 1686910601
-    },
-    {
       "launcher_id": "dfa24f83be162e7f4f87c71e98ae208ff05ef715ff18391258e36043f39648fb",
       "encoded_id": "nft1m73ylqa7zch87nu8cu0f3t3q3lc9aac4luvrjyjcudsy8uukfrast0y6dk",
       "name": "Plot #0752",
       "minted_at": 1686910601
     },
     {
-      "launcher_id": "04cd8f8f963bbb4a0bfd5827b76b15494b06ed1d6e1984b198b6f16177583a26",
-      "encoded_id": "nft1qnxclruk8wa55zlatqnmw6c4f99sdmgadcvcfvvckmckza6c8gnq0gn2m2",
-      "name": "Plot #0787",
-      "minted_at": 1686910701
-    },
-    {
       "launcher_id": "1279a40c8a59c08b804aec2e2ec3b6e48cc4c0802137a2128d962b4542ec2f02",
       "encoded_id": "nft1zfu6gry2t8qghqz2ashzasakujxvfsyqyym6yy5djc452shv9upqx4raft",
       "name": "Plot #0779",
-      "minted_at": 1686910701
-    },
-    {
-      "launcher_id": "6c87ef2fc418a2994af11d54c9903babd5b1d7cbc73c170714aeac240923ec36",
-      "encoded_id": "nft1djr77t7yrz3fjjh3r42vnypm402mr47tcu7pwpc546kzgzfrasmq2xhu6h",
-      "name": "Plot #0791",
       "minted_at": 1686910701
     },
     {
@@ -625,28 +139,10 @@
       "minted_at": 1686910701
     },
     {
-      "launcher_id": "e2d9d3d621073a1ee10d9daf2bc1affd580bc7329d16be6fd3500730d2176c2d",
-      "encoded_id": "nft1utva843pquapacgdnkhjhsd0l4vqh3ejn5ttum7n2qrnp5shdskslw3xym",
-      "name": "Plot #0784",
-      "minted_at": 1686910701
-    },
-    {
       "launcher_id": "de2d6bc683d43ff204ca43f6b4fa4509977b20d628c9bed0527f28ca9c62df02",
       "encoded_id": "nft1mckkh35r6sllypx2g0mtf7j9pxthkgxk9ryma5zj0u5v48rzmupqa0j9lx",
       "name": "Plot #0801",
       "minted_at": 1686910877
-    },
-    {
-      "launcher_id": "022d6703bbe477ddd3b7c8e25b6ab80529e2811ffc47c1066795b051072ab606",
-      "encoded_id": "nft1qgkkwqamu3mam5aher39k64cq5579qgll3ruzpn8jkc9zpe2kcrq5ltlam",
-      "name": "Plot #0828",
-      "minted_at": 1686911024
-    },
-    {
-      "launcher_id": "2d6ddea67462fe1eda1ff6b2534250e4f9d058415e6caa700592cc3aac121914",
-      "encoded_id": "nft194kaafn5vtlpaksl76e9xsjsunuaqkzptek25uq9jtxr4tqjry2q3ah2ta",
-      "name": "Plot #0843",
-      "minted_at": 1686911024
     },
     {
       "launcher_id": "46c3a6b14121dccd5adf0f2ae42eb47e6ef9099572182d601a9f25f71d590810",
@@ -655,28 +151,10 @@
       "minted_at": 1686911175
     },
     {
-      "launcher_id": "c90bdeee1e5e44dd56e7e212b3545c6d93b312b90238a6bc34c99d6b5cb77f65",
-      "encoded_id": "nft1ey9aams7tezd64h8ugftx4zudkfmxy4eqgu2d0p5exwkkh9h0ajsuc293g",
-      "name": "Plot #0887",
-      "minted_at": 1686911317
-    },
-    {
       "launcher_id": "ed5cff0a5ee54a3217ff6f4d3de6d54cbbc9fc9241b08cf49779da7d8c791438",
       "encoded_id": "nft1a4w07zj7u49ry9lldaxnmek4fjaunlyjgxcgeayh08d8mrrezsuqsvsurt",
       "name": "Plot #0889",
       "minted_at": 1686911317
-    },
-    {
-      "launcher_id": "1f7e3a0244457f4dcae86a23f78b4b1413bcfb3b3e2e05d7a5bd41c1708c50b7",
-      "encoded_id": "nft1ralr5qjyg4l5mjhgdg3l0z6tzsfme7em8chqt4a9h4quzuyv2zmspd0pj8",
-      "name": "Plot #0910",
-      "minted_at": 1686911476
-    },
-    {
-      "launcher_id": "2949e5306a273acd984209c314ce8a9ad384398f625e167034fda1d4365c8b82",
-      "encoded_id": "nft199y72vr2yuavmxzzp8p3fn52ntfcgwv0vf0pvup5lksagdju3wpqqq4kmx",
-      "name": "Plot #0920",
-      "minted_at": 1686911476
     },
     {
       "launcher_id": "314bb365a92d841ea620412032668ca36efc3e5310d06bf659192d5fd4e2e56c",
@@ -697,40 +175,16 @@
       "minted_at": 1686911794
     },
     {
-      "launcher_id": "66d33e9761a08327133d02c6dfe6dfe9e59a1301c212da6228d0b472d0cf8e2a",
-      "encoded_id": "nft1vmfna9mp5zpjwyeaqtrdlekla8je5ycpcgfd5c3g6z6895x03c4q0lpnkm",
-      "name": "Plot #0968",
-      "minted_at": 1686911794
-    },
-    {
       "launcher_id": "a05d3b30e8d78226ecbfb294dee572dd80b197926eff22603c65d3ed195029d9",
       "encoded_id": "nft15pwnkv8g67pzdm9lk22daetjmkqtr9ujdmljycpuvhf76x2s98vsgq0uyk",
       "name": "Plot #0956",
       "minted_at": 1686911794
     },
     {
-      "launcher_id": "2412e535cb0c2b0863d121ddaa453b2c93644360c48618f3c4d9dd2bc485d417",
-      "encoded_id": "nft1ysfw2dwtps4ssc73y8w653fm9jfkgsmqcjrp3u7ym8wjh3y96stsysa774",
-      "name": "Plot #0981",
-      "minted_at": 1686911932
-    },
-    {
-      "launcher_id": "ee58c11d65c98b7616c8037d9cfdb871d131797129adaf6284ab9fb93a69762b",
-      "encoded_id": "nft1aevvz8t9ex9hv9kgqd7eeldcw8gnz7t39xk67c5y4w0mjwnfwc4s6rqne0",
-      "name": "Plot #0013",
-      "minted_at": 1686912089
-    },
-    {
       "launcher_id": "377a5ebac99aa50c70decf41d404daef0aeef3a12be79dd7ce4b1873d76499d1",
       "encoded_id": "nft1xaa9awkfn2jscux7eaqagpx6au9wauap90nem47wfvv884myn8gsu504us",
       "name": "Plot #0026",
       "minted_at": 1686912251
-    },
-    {
-      "launcher_id": "a580ab0cab5207ef6d2d70a2db1c0755c093d9f9416677b44674b59e7085ea2d",
-      "encoded_id": "nft15kq2kr9t2gr77mfdwz3dk8q82hqf8k0eg9n80dzxwj6euuy9agksfhg4d4",
-      "name": "Plot #0066",
-      "minted_at": 1686912392
     },
     {
       "launcher_id": "3b739917254ba9b91f21e7c8ad72ab57953e4065931829a003e2950c2cb1d39a",
@@ -751,40 +205,10 @@
       "minted_at": 1686913201
     },
     {
-      "launcher_id": "9b5842d6adeff75ddaa53208b04a7d24b2bd665f9fd5616179c0a71e7ebca3cd",
-      "encoded_id": "nft1ndvy944dalm4mk49xgytqjnayjet6ejlnl2kzcteczn3ul4u50xs9pr37e",
-      "name": "Plot #0315",
-      "minted_at": 1686914097
-    },
-    {
-      "launcher_id": "aa6f63ce9ee86b4b516669455e446e59ff72bbe9cfb72effc4dda495b4ecea01",
-      "encoded_id": "nft14fhk8n57ap45k5txd9z4u3rwt8lh9wlfe7mjal7ymkjftd8vagqsj63puz",
-      "name": "Plot #0394",
-      "minted_at": 1686914564
-    },
-    {
-      "launcher_id": "991d4d71a7253630ec259f54f1a535015211bfd238fd71fbb6305cba35d73921",
-      "encoded_id": "nft1nyw56ud8y5mrpmp9na20rff4q9fpr07j8r7hr7akxpwt5dwh8yssrdg7mz",
-      "name": "Plot #0426",
-      "minted_at": 1686914907
-    },
-    {
       "launcher_id": "cae52d228a14f67899d67cbdc8cce695accea1d40e942d88219a11dbf40c66ac",
       "encoded_id": "nft1etjj6g52znm83xwk0j7u3n8xjkkvagw5p62zmzppnggahaqvv6kqwxk6gw",
       "name": "Plot #0496",
       "minted_at": 1686915215
-    },
-    {
-      "launcher_id": "5f26603d34d8a685e1ba6e88fdeb9b99e4b74b024fdc5aed820e566274e6fbf3",
-      "encoded_id": "nft1tunxq0f5mzngtcd6d6y0m6umn8jtwjczflw94mvzpetxya8xl0esh2vgk6",
-      "name": "Plot #0565",
-      "minted_at": 1686915705
-    },
-    {
-      "launcher_id": "bbf693d881fec5d0dacb29b05ab8fb8ac467f9c1056ca9f9769e0762cfe16d01",
-      "encoded_id": "nft1h0mf8kyplmzapkkt9xc94w8m3tzx07wpq4k2n7tkncrk9nlpd5qsgmqya4",
-      "name": "Plot #0609",
-      "minted_at": 1686916017
     },
     {
       "launcher_id": "e702cdd035052876ed62370cd07ad72e6e6e8a92240916170f6cc9b9d5159a53",
@@ -793,82 +217,10 @@
       "minted_at": 1686916017
     },
     {
-      "launcher_id": "d04e2aee711d7241e5bbce473198196c2f4b5d1e9e187d5b1b0db09df658e5e2",
-      "encoded_id": "nft16p8z4mn3r4eyredmeernrxqedsh5khg7ncv86kcmpkcfmajcuh3qz4fu2w",
-      "name": "Plot #0654",
-      "minted_at": 1686916309
-    },
-    {
-      "launcher_id": "4f2cc642ad581d1d8cd35f3f0bc9b55330ad9c8d77106d89c9d806510290ac02",
-      "encoded_id": "nft1fukvvs4dtqw3mrxntulshjd42vc2m8ydwugxmzwfmqr9zq5s4spq5pj9t5",
-      "name": "Plot #0693",
-      "minted_at": 1686916495
-    },
-    {
-      "launcher_id": "098ec8e2b3130e03919def905a6c7f41a4acfea6eeb3e9e7e62a3aea4df7f36e",
-      "encoded_id": "nft1px8v3c4nzv8q8yvaa7g95mrlgxj2el4xa6e7nelx9gaw5n0h7dhqplh2ye",
-      "name": "Plot #0754",
-      "minted_at": 1686916968
-    },
-    {
-      "launcher_id": "33ad62e56b430861b15ddc98dc12d0ca472aab304e3edc4db8dfd5ffd28f3ff6",
-      "encoded_id": "nft1xwkk9ettgvyxrv2amjvdcyksefrj42esfcldcndcml2ll5508lmqceuqze",
-      "name": "Plot #0970",
-      "minted_at": 1686918178
-    },
-    {
       "launcher_id": "2377bf3d693a0a982cd695edd56824fe577c25559138c7ff31dd2166e8d0129b",
       "encoded_id": "nft1ydmm70tf8g9fstxkjhka26pylethcf24jyuv0le3m5skd6xsz2dskkcwa3",
       "name": "Plot #0009",
       "minted_at": 1686918522
-    },
-    {
-      "launcher_id": "5226db44684431209e5c213836c38ab545d154ca8b58f407b45e604defe08b15",
-      "encoded_id": "nft12gndk3rggscjp8juyyurdsu2k4zaz4x23dv0gpa5tesymmlq3v2swyxgxg",
-      "name": "Plot #0014",
-      "minted_at": 1686918522
-    },
-    {
-      "launcher_id": "9f9d0eb4f841ad818ea59004153762dd5ff44306de0b9213855417867dd2c592",
-      "encoded_id": "nft1n7wsad8cgxkcrr49jqzp2dmzm40lgscxmc9eyyu92stcvlwjckfqx6pdhd",
-      "name": "Plot #0010",
-      "minted_at": 1686918522
-    },
-    {
-      "launcher_id": "c8c942acb191b8fb16f3492d74928eb66f33f53f1fd3f6a675491e8ade7e9ab7",
-      "encoded_id": "nft1ery59t93jxu0k9hnfykhfy5wkehn8aflrlfldfn4fy0g4hn7n2msmd2m00",
-      "name": "Plot #0012",
-      "minted_at": 1686918522
-    },
-    {
-      "launcher_id": "e1bf95e85141286b80f7587bbd22322041e61986633c3725353696a70b88311d",
-      "encoded_id": "nft1uxlet6z3gy5xhq8htpam6g3jypq7vxvxvv7rwff4x6t2wzugxywsvd02sz",
-      "name": "Plot #0023",
-      "minted_at": 1686918522
-    },
-    {
-      "launcher_id": "1a2a57da251ce63d7306dbfb837e827cc2f5437acd4c145b0a3c3c7b8668be68",
-      "encoded_id": "nft1rg490k39rnnr6ucxm0acxl5z0np02sm6e4xpgkc28s78hpnghe5qlrt9cz",
-      "name": "Plot #0047",
-      "minted_at": 1686918676
-    },
-    {
-      "launcher_id": "313e0cf4cebf72116f54f748967746d5b773ae7e0c1ae70ace369a6aee09eac3",
-      "encoded_id": "nft1xylqeaxwhaepzm657ayfva6x6kmh8tn7psdwwzkwx6dx4msfatps7rf2wh",
-      "name": "Plot #0029",
-      "minted_at": 1686918676
-    },
-    {
-      "launcher_id": "3ccd55558f0594e963ae3456c4501f49619ceaa194f1545064fc37d279eea772",
-      "encoded_id": "nft18nx424v0qk2wjcawx3tvg5qlf9see64pjnc4g5rylsmay70w5aeqmetah4",
-      "name": "Plot #0037",
-      "minted_at": 1686918676
-    },
-    {
-      "launcher_id": "49c7a472be8376c0f7daf8566266e38761321c56a27a7e82ccd2481913f6e074",
-      "encoded_id": "nft1f8r6gu47sdmvpa76lptxyehrsasny8zk5fa8aqkv6fypjylkup6qcypwpr",
-      "name": "Plot #0035",
-      "minted_at": 1686918676
     },
     {
       "launcher_id": "6e5c1efe15a45ea580e27f2e86d0dd86ad07821a52598afd16c6e9006a46b578",
@@ -883,75 +235,9 @@
       "minted_at": 1686918676
     },
     {
-      "launcher_id": "b399b9b489500cc4476f2b1fe0e6e3b9c35183250491392d586437498392999d",
-      "encoded_id": "nft1kwvmndyf2qxvg3m09v07pehrh8p4rqe9qjgnjt2cvsm5nqujnxws640azu",
-      "name": "Plot #0027",
-      "minted_at": 1686918676
-    },
-    {
-      "launcher_id": "3bdb99d8eb97d1dd3ab1c733fff032fbbc870f8820e9c168705f620178b976f2",
-      "encoded_id": "nft180denk8tjlga6w43cuellupjlw7gwrugyr5uz6rsta3qz79ewmeqxjupm2",
-      "name": "Plot #0098",
-      "minted_at": 1686919008
-    },
-    {
-      "launcher_id": "911701a353aeba35807b950278b709ca6a0566f9911280bd57ef74441a1a4815",
-      "encoded_id": "nft1jytsrg6n46artqrmj5p83dcfef4q2ehejyfgp02haa6ygxs6fq2sx4k287",
-      "name": "Plot #0077",
-      "minted_at": 1686919008
-    },
-    {
-      "launcher_id": "c9c891eac05d74398904e3c670b49770c7cd42a028249932fa06e52532798e25",
-      "encoded_id": "nft1e8yfr6kqt46rnzgyu0r8pdyhwrru6s4q9qjfjvh6qmjj2vne3cjsextcer",
-      "name": "Plot #0097",
-      "minted_at": 1686919008
-    },
-    {
-      "launcher_id": "dd1db6eac24c5f7f1e4fbf5ead582e9e5aa32c266ad20bc9c1a97f26d3026097",
-      "encoded_id": "nft1m5wmd6kzf30h78j0ha026kpwned2xtpxdtfqhjwp49ljd5czvztsugly4d",
-      "name": "Plot #0076",
-      "minted_at": 1686919008
-    },
-    {
-      "launcher_id": "b6cfdcabaff9ea9afd18bdc0f8337fc5fb0cb855b577812d7b762dfea4dad12d",
-      "encoded_id": "nft1km8ae2a0l84f4lgchhq0svmlchasewz4k4mczttmwcklafx66yks0gtfrl",
-      "name": "Plot #0114",
-      "minted_at": 1686919190
-    },
-    {
-      "launcher_id": "d49543109d40bf08f3e2e41e8329345bf49288f5937042bb01c838613e75ee44",
-      "encoded_id": "nft16j25xyyagzls3ulzus0gx2f5t06f9z84jdcy9wcpequxz0n4aezqyknyg0",
-      "name": "Plot #0111",
-      "minted_at": 1686919190
-    },
-    {
-      "launcher_id": "e3065d2acaccd83046c0f3c753e890a2e56215596526cfb0857b2f9fee78dfd7",
-      "encoded_id": "nft1uvr962k2envrq3kq70r486ys5tjky92ev5nvlvy90vhelmncmltsd46hnw",
-      "name": "Plot #0113",
-      "minted_at": 1686919190
-    },
-    {
-      "launcher_id": "32e70694783fb1ae462c5f8610558727005c529dc766e99c9cb00a7102909796",
-      "encoded_id": "nft1xtnsd9rc87c6u33vt7rpq4v8yuq9c55acanwn8yukq98zq5sj7tq67dj27",
-      "name": "Plot #0146",
-      "minted_at": 1686919337
-    },
-    {
-      "launcher_id": "3e22e556dcd63bbe76b21d2d2c126b9547b12f2430208cf8635faaef2ef3319c",
-      "encoded_id": "nft18c3w24ku6camua4jr5kjcyntj4rmzteyxqsge7rrt74w7thnxxwq3f3sek",
-      "name": "Plot #0141",
-      "minted_at": 1686919337
-    },
-    {
       "launcher_id": "8d388fb4f024adcb42976916a112429852b67ad7cea053922ad991803077386e",
       "encoded_id": "nft135ugld8syjkuks5hdyt2zyjznpftv7khe6s98y32mxgcqvrh8phqelwmeu",
       "name": "Plot #0144",
-      "minted_at": 1686919337
-    },
-    {
-      "launcher_id": "a68e08ba32cf5d293ec2bed1b52dfbccc3c6d86476f30999613db487aa61417c",
-      "encoded_id": "nft1568q3w3jeawjj0kzhmgm2t0menpudkrywmesnxtp8k6g02npg97q94nw7u",
-      "name": "Plot #0149",
       "minted_at": 1686919337
     },
     {
@@ -961,39 +247,9 @@
       "minted_at": 1686919337
     },
     {
-      "launcher_id": "dbc8064f7161a1b32be546c8be8e79ad647da3dfa28c0a5ac5843cb080dae675",
-      "encoded_id": "nft1m0yqvnm3vxsmx2l9gmytarne44j8mg7l52xq5kk9ss7tpqx6ue6sll3pv9",
-      "name": "Plot #0136",
-      "minted_at": 1686919337
-    },
-    {
-      "launcher_id": "f8ce1e48fa865f3fa91bf5df82e28e817e10b9e1e02d6320e791213ec3bb37df",
-      "encoded_id": "nft1lr8puj86se0nl2gm7h0c9c5ws9lppw0puqkkxg88jysnasamxl0sgsh75k",
-      "name": "Plot #0140",
-      "minted_at": 1686919337
-    },
-    {
       "launcher_id": "7be86b16a29e09d7f2f31326afe30e8f02b39c71bd5de2f0ba29ec66ad5f451c",
       "encoded_id": "nft1005xk94zncya0uhnzvn2lccw3upt88r3h4w79u9698kxdt2lg5wq58gnl3",
       "name": "Plot #0159",
-      "minted_at": 1686919482
-    },
-    {
-      "launcher_id": "c5bf1da19d6268d610109fd6df7e2eb86695217adcc4aa951b56d3be8275cbe4",
-      "encoded_id": "nft1ckl3mgvavf5dvyqsnltd7l3whpnf2gt6mnz249gm2mfmaqn4e0jq32knee",
-      "name": "Plot #0171",
-      "minted_at": 1686919482
-    },
-    {
-      "launcher_id": "e640e32c263808184c41652b2904478d1a4e0e375c6ab84e5f042ea57802a8ad",
-      "encoded_id": "nft1ueqwxtpx8qypsnzpv54jjpz835dyur3ht34tsnjlqsh227qz4zksk9pru5",
-      "name": "Plot #0162",
-      "minted_at": 1686919482
-    },
-    {
-      "launcher_id": "fbe335439c723aa9d9428af645df7b2570f9fee546681c38a1ad0168fac0cd0d",
-      "encoded_id": "nft1l03n2suuwga2nk2z3tmythmmy4c0nlh9ge5pcw9p45qk37kqe5xs5e668u",
-      "name": "Plot #0160",
       "minted_at": 1686919482
     },
     {
@@ -1001,42 +257,6 @@
       "encoded_id": "nft1dgcmajc844rehc0u8lenyc5phxd3sl34gn695hd7xq94ak5j9egsdsupzm",
       "name": "Plot #0193",
       "minted_at": 1686919585
-    },
-    {
-      "launcher_id": "d50881f6271febcc22b713d1f0eb8ac32699cd97486ec909ca87c07e2fcec889",
-      "encoded_id": "nft165ygra38rl4ucg4hz0glp6u2cvnfnnvhfphvjzw2slq8ut7wezysnjx5r0",
-      "name": "Plot #0184",
-      "minted_at": 1686919585
-    },
-    {
-      "launcher_id": "46dc52d090c22eff34bc83c452bd7ae9908042947e5307d433756e96a3e55bfd",
-      "encoded_id": "nft1gmw995yscgh07d9us0z990t6axggqs550efs04pnw4hfdgl9t07s57svye",
-      "name": "Plot #0215",
-      "minted_at": 1686919688
-    },
-    {
-      "launcher_id": "567f53fede2f2106d28d327c0dfbce2ea33101b483e0a20913e35d17392c152a",
-      "encoded_id": "nft12el48lk79ussd55dxf7qm77w963nzqd5s0s2yzgnudw3wwfvz54qzhhm7m",
-      "name": "Plot #0206",
-      "minted_at": 1686919688
-    },
-    {
-      "launcher_id": "852a38dfaded36836c164166c196ab7956065afce11b1f0dae52488d5c3de021",
-      "encoded_id": "nft1s54r3hada5mgxmqkg9nvr94t09tqvkhuuyd37rdw2fyg6hpauqssaw8cms",
-      "name": "Plot #0204",
-      "minted_at": 1686919688
-    },
-    {
-      "launcher_id": "cd694a6304117ede4a1da7c379c4fb77686dbf1f28a337a981ba4dfe72960f17",
-      "encoded_id": "nft1e4555ccyz9ldujsa5lphn38mwa5xm0cl9z3n02vphfxluu5kputskgg0du",
-      "name": "Plot #0219",
-      "minted_at": 1686919688
-    },
-    {
-      "launcher_id": "27616df72fdae4720b65dd6856050f20512db7cb5b54b238d776a3ddb4f659f8",
-      "encoded_id": "nft1yaskmae0mtj8yzm9m459vpg0ypgjmd7ttd2tywxhw63amd8kt8uqumdyu9",
-      "name": "Plot #0275",
-      "minted_at": 1686920108
     },
     {
       "launcher_id": "4d0915dcad1c2df4032137777a733e1a3e37ea4b016bc5b4137b43f05f3bf786",
@@ -1051,39 +271,15 @@
       "minted_at": 1686920108
     },
     {
-      "launcher_id": "ceef0661baa0095cc6a39f8d81005c050bd3757df3f10b002428837fbce846cf",
-      "encoded_id": "nft1emhsvcd65qy4e34rn7xczqzuq59axata70cskqpy9zphl08ggm8s9dyuwt",
-      "name": "Plot #0274",
-      "minted_at": 1686920108
-    },
-    {
       "launcher_id": "daea4d68be1817f2c97f58fd9313518f15aa10e60285237644d6b11f267e52cd",
       "encoded_id": "nft1mt4y6697rqtl9jtltr7exy633u265y8xq2zjxajy66c37fn72txsjgne8d",
       "name": "Plot #0254",
       "minted_at": 1686920108
     },
     {
-      "launcher_id": "e59dbdce04fb6515e5e6e81248199037c11301c72d05d4f22bae4b376d192cce",
-      "encoded_id": "nft1ukwmmnsyldj3te0xaqfysxvsxlq3xqw895zafu3t4e9nwmge9n8qkrurnv",
-      "name": "Plot #0266",
-      "minted_at": 1686920108
-    },
-    {
-      "launcher_id": "01d6fdec40882f77126b078aaa49ff8d83935d981cb28f160cdf039ea806a610",
-      "encoded_id": "nft1q8t0mmzq3qhhwyntq7925j0l3kpexhvcrjeg79svmupea2qx5cgqyvtcel",
-      "name": "Plot #0280",
-      "minted_at": 1686920322
-    },
-    {
       "launcher_id": "42606b30fe2ab795cbb71b0191b6148cc3e2a56b3de10cd804249d7962707083",
       "encoded_id": "nft1gfsxkv8792metjahrvqerds53np79ftt8hssekqyyjwhjcnswzpsc03v7v",
       "name": "Plot #0284",
-      "minted_at": 1686920322
-    },
-    {
-      "launcher_id": "869c0522740b51d468ce926f35c733cdf1db5712568a38f19aa736f32ee8d9bb",
-      "encoded_id": "nft1s6wq2gn5pdgag6xwjfhnt3enehcak4cj269r3uv65um0xthgmxasxg9cgr",
-      "name": "Plot #0291",
       "minted_at": 1686920322
     },
     {
@@ -1093,58 +289,10 @@
       "minted_at": 1686920322
     },
     {
-      "launcher_id": "f7cfec521326ac0594c533eaf5ac0967d0768699113060badb94ab96f6c170a7",
-      "encoded_id": "nft17l87c5sny6kqt9x9x040ttqfvlg8dp5ezycxpwkmjj4edakpwznsww90ef",
-      "name": "Plot #0293",
-      "minted_at": 1686920322
-    },
-    {
-      "launcher_id": "f9e5286f9aaed713a1eb0c237ee865cd0941b0bbda538aa85e2401041266b380",
-      "encoded_id": "nft1l8jjsmu64mt38g0tps3ha6r9e5y5rv9mmffc42z7ysqsgynxkwqq2me655",
-      "name": "Plot #0285",
-      "minted_at": 1686920322
-    },
-    {
-      "launcher_id": "36b5b2c5727997a8b78feee8187fb27cc5036c6134ae6300c0afb9b05ed5394e",
-      "encoded_id": "nft1x66m93tj0xt63du0am5pslaj0nzsxmrpxjhxxqxq47umqhk4898qjv70wy",
-      "name": "Plot #0320",
-      "minted_at": 1686920488
-    },
-    {
-      "launcher_id": "64c617879a151a586e96d4c1b05325d8a3218cb87bbd1d28685780e5485e8310",
-      "encoded_id": "nft1vnrp0pu6z5d9sm5k6nqmq5e9mz3jrr9c0w7362rg27qw2jz7svgqs0yp8u",
-      "name": "Plot #0304",
-      "minted_at": 1686920488
-    },
-    {
       "launcher_id": "7f950501eee50ee4fb96daa7256e9f798c092b093b73c532ec6b05b6f9f112ac",
       "encoded_id": "nft1072s2q0wu58wf7ukm2nj2m5l0xxqj2cf8deu2vhvdvzmd703z2kqwzflcf",
       "name": "Plot #0319",
       "minted_at": 1686920488
-    },
-    {
-      "launcher_id": "9c0744893ce443e6467b2063ac3e9a358425ce0b5f40c33fdf509db4cf774096",
-      "encoded_id": "nft1nsr5fzfuu3p7v3nmyp36c056xkzztnsttaqvx07l2zwmfnmhgztqpq7zd6",
-      "name": "Plot #0312",
-      "minted_at": 1686920488
-    },
-    {
-      "launcher_id": "18ccfd025ba98738c0d8d315247b9a3a30edf0ae80db0222dadc31b72f808c98",
-      "encoded_id": "nft1rrx06qjm4xrn3sxc6v2jg7u68gcwmu9wsrdsygk6mscmwtuq3jvq054psy",
-      "name": "Plot #0347",
-      "minted_at": 1686920640
-    },
-    {
-      "launcher_id": "1feb7a384d6a3613e4618fd17680312803f740afb72d8c2c0958f99c38d57cb2",
-      "encoded_id": "nft1rl4h5wzddgmp8erp3lghdqp39qplws90kukcctqftruecwx40jeqh72779",
-      "name": "Plot #0344",
-      "minted_at": 1686920640
-    },
-    {
-      "launcher_id": "44fb52d5fa7f20a6b848d7a39295f498f64d209356de4d43836ea4a82523d46a",
-      "encoded_id": "nft1gna494060us2dwzg673e9905nrmy6gyn2m0y6surd6j2sffr634q2lltwm",
-      "name": "Plot #0342",
-      "minted_at": 1686920640
     },
     {
       "launcher_id": "e0ac65ed825144ff938e489337f6e9a534eeca49e5d2398d048d7e80a7c86718",
@@ -1153,46 +301,10 @@
       "minted_at": 1686920640
     },
     {
-      "launcher_id": "f3e40a6f135655765e3eb4831cfaa9b85011e8c8cbe5d1ec8d2f6258a79bb9e2",
-      "encoded_id": "nft170jq5mcn2e2hvh37kjp3e74fhpgpr6xge0jarmyd9a393fumh83qmg8txx",
-      "name": "Plot #0341",
-      "minted_at": 1686920640
-    },
-    {
-      "launcher_id": "47472e6e28766b54b4a6d1bd50322ac6e102a65b314685675ec5216312d01b98",
-      "encoded_id": "nft1garjum3gwe44fd9x6x74qv32cmss9fjmx9rg2e67c5skxyksrwvqjjkspy",
-      "name": "Plot #0372",
-      "minted_at": 1686920778
-    },
-    {
-      "launcher_id": "687fd532a4b5153b57bf5b22587837091a6f5e472035ec87c74628eca1573a32",
-      "encoded_id": "nft1dpla2v4yk52nk4altv39s7phpydx7hj8yq67ep78gc5weg2h8geq2qgukh",
-      "name": "Plot #0362",
-      "minted_at": 1686920778
-    },
-    {
       "launcher_id": "a779f9de02b11620c70e82253379852ce4fd80ac3c71d14e5eb6c7824d88da3b",
       "encoded_id": "nft15aulnhszkytzp3cwsgjnx7v99nj0mq9v83caznj7kmrcynvgmgaswr3y0h",
       "name": "Plot #0358",
       "minted_at": 1686920778
-    },
-    {
-      "launcher_id": "fbb2124a08d375dc0066acf3c1aba5094e05ac97fa8e3714a4cf7d3c2b8792b5",
-      "encoded_id": "nft1lwepyjsg6d6acqrx4neur2a9p98qttyhl28rw99yea7nc2u8j26syrtpwr",
-      "name": "Plot #0363",
-      "minted_at": 1686920778
-    },
-    {
-      "launcher_id": "6498981ac749ee72d58ea7d1fabc79e424b2d28fb772537b71d38b92d0bfc04d",
-      "encoded_id": "nft1vjvfsxk8f8h894vw5lgl40reusjt9550kae9x7m36w9e959lcpxsndct38",
-      "name": "Plot #0376",
-      "minted_at": 1686920976
-    },
-    {
-      "launcher_id": "dc51227ac8f027bfaf5138ddd04fb2ad86052b1fcb64fba4de2c5daafdad4601",
-      "encoded_id": "nft1m3gjy7kg7qnmlt638rwaqnaj4krq22cledj0hfx793w64lddgcqse52lu5",
-      "name": "Plot #0393",
-      "minted_at": 1686920976
     },
     {
       "launcher_id": "264eb0a83473e98e9f91c9eb4bb8bfab594202e21627aab02bbb463078a3f3b9",
@@ -1207,46 +319,10 @@
       "minted_at": 1686921127
     },
     {
-      "launcher_id": "54907a1e45fd6cfd2b683e291b46be5ea9b391f52b86a4ecbd150bd567e38b49",
-      "encoded_id": "nft12jg858j9l4k062mg8c53k347t65m8y049wr2fm9az59a2elr3dysxmatvz",
-      "name": "Plot #0421",
-      "minted_at": 1686921127
-    },
-    {
-      "launcher_id": "9e4b6d91f953e9defbfc5811564c5da588a10ea84e7e27f490fe865cdd2e0cd7",
-      "encoded_id": "nft1ne9kmy0e205aa7lutqg4vnza5ky2zr4gfelz0aysl6r9ehfwpntsxuzvc5",
-      "name": "Plot #0422",
-      "minted_at": 1686921127
-    },
-    {
-      "launcher_id": "a3f6b89b3a14b5454b5b72a8130436c5155ff88231017f6241721a7690be4908",
-      "encoded_id": "nft150mt3xe6zj652j6mw25pxppkc524l7yzxyqh7cjpwgd8dy97fyyq86m4eq",
-      "name": "Plot #0415",
-      "minted_at": 1686921127
-    },
-    {
-      "launcher_id": "b738f3d55eb37adf6c6182b3b2b819461f358162c851e6c61beda4b961dd6cc8",
-      "encoded_id": "nft1kuu08427kdad7mrps2em9wqegc0ntqtzepg7d3smakjtjcwadnyqykxjh3",
-      "name": "Plot #0403",
-      "minted_at": 1686921127
-    },
-    {
-      "launcher_id": "5a3b50e0e87658b3209e66b5c50e0412aa325c2f95bacfcb56821d4e842f9342",
-      "encoded_id": "nft1tga4pc8gwevtxgy7v66u2rsyz24ryhp0jkavlj6ksgw5app0jdpqjl306l",
-      "name": "Plot #0447",
-      "minted_at": 1686921276
-    },
-    {
       "launcher_id": "f9066b6bd5e8e4571b5f2af679a4b32c2f58eb96f95a61b5fa25c325d3b2d38c",
       "encoded_id": "nft1lyrxk674arj9wx6l9tm8nf9n9sh436ukl9dxrd06yhpjt5aj6wxq5052xs",
       "name": "Plot #0445",
       "minted_at": 1686921276
-    },
-    {
-      "launcher_id": "95ed133b89893d9ba049fc57c122b4f5e3d3a12a866bec65047d491214e75b55",
-      "encoded_id": "nft1jhk3xwuf3y7ehgzfl3tuzg457h3a8gf2se47cegy04y3y988td2s6s2zry",
-      "name": "Plot #0463",
-      "minted_at": 1686921504
     },
     {
       "launcher_id": "be86ddf54517092c33453a23a53131291789e13b244a5fcf74bff918057f857a",
@@ -1255,130 +331,16 @@
       "minted_at": 1686921504
     },
     {
-      "launcher_id": "4b157d85dc87acd7958b129d9a85bc6621acb6fbe7249334b52bfc1dc9d6ca17",
-      "encoded_id": "nft1fv2hmpwus7kd09vtz2we4pduvcs6edhmuujfxd94907pmjwkegts60uafn",
-      "name": "Plot #0482",
-      "minted_at": 1686921661
-    },
-    {
-      "launcher_id": "80df9f1eda9d92694eda77fd86179dbd2509b48df9fd595c8bacca827e2f2048",
-      "encoded_id": "nft1sr0e78k6nkfxjnk6wl7cv9uah5jsndydl874jhyt4n9gyl30ypyqt9c6hy",
-      "name": "Plot #0495",
-      "minted_at": 1686921661
-    },
-    {
-      "launcher_id": "4c824dcd098d72e6717ee86f87dd58c7434a2a74ba2b6bfea745d65b8d92ba28",
-      "encoded_id": "nft1fjpymngf34ewvut7aphc0h2ccap552n5hg4khl48ght9hrvjhg5qcnjsqf",
-      "name": "Plot #0525",
-      "minted_at": 1686921804
-    },
-    {
-      "launcher_id": "90b8adaa7a0385dc6102e52609566c60125e426bd6f9c86a76a695fcaa6e102f",
-      "encoded_id": "nft1jzu2m2n6qwzaccgzu5nqj4nvvqf9usnt6muus6nk562le2nwzqhsyh358g",
-      "name": "Plot #0506",
-      "minted_at": 1686921804
-    },
-    {
       "launcher_id": "b371421466ac692b12ced6109fb0d585b8d03a482754f162e2d531a50f0aaa17",
       "encoded_id": "nft1kdc5y9rx435jkykw6cgflvx4skudqwjgya20zchz65c62rc24gtshdu4ea",
       "name": "Plot #0523",
       "minted_at": 1686921804
     },
     {
-      "launcher_id": "bf78302f76587a07be290bf3cf065554327b947d1511509f661b2916023965c3",
-      "encoded_id": "nft1haurqtmktpaq003fp0eu7pj42se8h9raz5g4p8mxrv53vq3evhpstmcy9e",
-      "name": "Plot #0522",
-      "minted_at": 1686921804
-    },
-    {
-      "launcher_id": "1feea88a2b60b68a2602d9a518835cd3d737ae33b94a5a44a87516e2893a8e00",
-      "encoded_id": "nft1rlh23z3tvzmg5fszmxj33q6u60tn0t3nh999539gw5tw9zf63cqqzgu0j3",
-      "name": "Plot #0538",
-      "minted_at": 1686921969
-    },
-    {
       "launcher_id": "58ea07625352d16091f541cedcb4c9b746d19bb844194b5e40ff44b1a8bf52f0",
       "encoded_id": "nft1tr4qwcjn2tgkpy04g88dedxfkardrxacgsv5khjqlaztr29l2tcq3c5z9a",
       "name": "Plot #0527",
       "minted_at": 1686921969
-    },
-    {
-      "launcher_id": "cea96e1677d6b7c2e16f5592ef47e32f157b5135b2de833ec6f406a32239e8fc",
-      "encoded_id": "nft1e65ku9nh66mu9ct02kfw73lr9u2hk5f4kt0gx0kx7sr2xg3ear7qlw4jqd",
-      "name": "Plot #0557",
-      "minted_at": 1686922111
-    },
-    {
-      "launcher_id": "f47905154eca5979ed1aa7d3fdf2579c316b17f39ae172de4a6bc5f13adeaabf",
-      "encoded_id": "nft173us292wefvhnmg65lflmujhnsckk9lnntsh9hj2d0zlzwk742lsfmcj5p",
-      "name": "Plot #0559",
-      "minted_at": 1686922111
-    },
-    {
-      "launcher_id": "0d2bcce290b21d00a50f7964fcd52e6480710ab7d2af0c411bcfee7813a590e7",
-      "encoded_id": "nft1p54uec5skgwspfg009j0e4fwvjq8zz4h62hscsgmelh8sya9jrns8jl8nt",
-      "name": "Plot #0595",
-      "minted_at": 1686922251
-    },
-    {
-      "launcher_id": "2570cf9b4692f60a0d753491a4c65f7f4e9d866e69cfffd67b81e7176f487d6b",
-      "encoded_id": "nft1y4cvlx6xjtmq5rt4xjg6f3jl0a8fmpnwd88ll4nms8n3wm6g044st52fyj",
-      "name": "Plot #0578",
-      "minted_at": 1686922251
-    },
-    {
-      "launcher_id": "4365de454951ac7995b1b351cd8706b4b18cfbe98939d87c0cc4b7661200d458",
-      "encoded_id": "nft1gdjau32f2xk8n9d3kdgumpcxkjcce7lf3yuaslqvcjmkvysq63vq90zgn6",
-      "name": "Plot #0592",
-      "minted_at": 1686922251
-    },
-    {
-      "launcher_id": "463575994181c6c3cea90c96b88e6e435559708b43eaff4441eab7ca22511933",
-      "encoded_id": "nft1gc6htx2ps8rv8n4fpjtt3rnwgd24juytg04073zpa2mu5gj3ryeszzrltz",
-      "name": "Plot #0584",
-      "minted_at": 1686922251
-    },
-    {
-      "launcher_id": "cf287ca028fb7066277c440acc09cce030d098dab916d345857c4cf929e9e3ed",
-      "encoded_id": "nft1eu58egpgldcxvfmugs9vczwvuqcdpxx6hytdx3v903x0j20fu0ksnanq4c",
-      "name": "Plot #0597",
-      "minted_at": 1686922251
-    },
-    {
-      "launcher_id": "d37e25207d99247423847d62d717d2f6a880403b4ba78df4d9d76b5f7c51d474",
-      "encoded_id": "nft16dlz2granyj8gguy043dw97j765gqspmfwncmaxe6a447lz3636q8fu6qw",
-      "name": "Plot #0582",
-      "minted_at": 1686922251
-    },
-    {
-      "launcher_id": "13db93200a06ffd012bcc508bd7bd128d6196cbd082200b53efb8bccf9b5500d",
-      "encoded_id": "nft1z0dexgq2qmlaqy4uc5yt67739rtpjm9apq3qpdf7lw9ue7d42qxsg82cpr",
-      "name": "Plot #0619",
-      "minted_at": 1686922403
-    },
-    {
-      "launcher_id": "4d3cf37e003f5b18af0a93917590ec879d0108737e015b1fb1f81d3b03e0f7e4",
-      "encoded_id": "nft1f570xlsq8ad33tc2jwghty8vs7wszzrn0cq4k8a3lqwnkqlq7ljqasmatr",
-      "name": "Plot #0605",
-      "minted_at": 1686922403
-    },
-    {
-      "launcher_id": "6b1df1a43d3a5e9766d390c0808efd996eda5d0b9897120adb81e5532b6e4057",
-      "encoded_id": "nft1dvwlrfpa8f0fweknjrqgprhan9hd5hgtnzt3yzkms8j4x2mwgptshdr4y2",
-      "name": "Plot #0616",
-      "minted_at": 1686922403
-    },
-    {
-      "launcher_id": "b7d7b47f880ef1fc665b10bc27cc9450d7cbbe65478dea3ce80b2a36fccf3107",
-      "encoded_id": "nft1kltmglugpmclcejmzz7z0ny52rtuh0n9g7x7508gpv4rdlx0xyrshchucv",
-      "name": "Plot #0601",
-      "minted_at": 1686922403
-    },
-    {
-      "launcher_id": "b84b31e71c598a8929e57a4c5aa1d31d2e84bea15365d6a46ec4e70a71df60ea",
-      "encoded_id": "nft1hp9nrecutx9gj2090fx94gwnr5hgf04p2djadfrwcnns5uwlvr4q5740fa",
-      "name": "Plot #0613",
-      "minted_at": 1686922403
     },
     {
       "launcher_id": "2ec4480b7e67966cdf25c463f85d646446b744aa1353abbca0ae9b6c621bd1ea",
@@ -1393,21 +355,9 @@
       "minted_at": 1686922536
     },
     {
-      "launcher_id": "aae8aa06a2a93a9f89fd257822476a0df5d0369d9d38b388a3b8cde12645fc5a",
-      "encoded_id": "nft14t525p4z4yaflz0ay4uzy3m2ph6aqd5an5ut8z9rhrx7zfj9l3dqk3t873",
-      "name": "Plot #0648",
-      "minted_at": 1686922536
-    },
-    {
       "launcher_id": "bda1a6285213e5d337d72907206bdf64ca33f21a94d27f50f78e5d582594e9f3",
       "encoded_id": "nft1hks6v2zjz0jaxd7h9yrjq67lvn9r8us6jnf8758h3ew4sfv5a8es2p3e67",
       "name": "Plot #0637",
-      "minted_at": 1686922536
-    },
-    {
-      "launcher_id": "fdd4a103c1111643681c4579826c27829b8c39aadf05b4551b64a49adcf7f883",
-      "encoded_id": "nft1lh22zq7pzytyx6qug4ucymp8s2dccwd2muzmg4gmvjjf4h8hlzpsrga2dg",
-      "name": "Plot #0649",
       "minted_at": 1686922536
     },
     {
@@ -1420,18 +370,6 @@
       "launcher_id": "75fe8a687893de127fc034f4d65cc9ae47cbd4b6cda775aaac5144c9ed80c7da",
       "encoded_id": "nft1whlg56rcj00pyl7qxn6dvhxf4eruh49keknht24v29zvnmvqcldq0rtzzk",
       "name": "Plot #0665",
-      "minted_at": 1686922716
-    },
-    {
-      "launcher_id": "778c72af1fd04d0ed7c61ec358155b1e5eacd637ce032cb00932bd91d98a305b",
-      "encoded_id": "nft1w7x89tcl6pxsa47xrmp4s92mre02e43hecpjevqfx27erkv2xpdsc52z7y",
-      "name": "Plot #0674",
-      "minted_at": 1686922716
-    },
-    {
-      "launcher_id": "85cc4708be4be9c65a3919a56df916e955f4f6d1b2986d078c21947e237c295d",
-      "encoded_id": "nft1shxywz97f05uvk3erxjkm7gka92lfak3k2vx6puvyx28ugmu99wsve3any",
-      "name": "Plot #0659",
       "minted_at": 1686922716
     },
     {
@@ -1453,58 +391,10 @@
       "minted_at": 1686922716
     },
     {
-      "launcher_id": "087c3d6fa5946ce2e47de50fc2f69957645d26e130923246789ed5510dfd48ad",
-      "encoded_id": "nft1pp7r6ma9j3kw9erau58u9a5e2aj96fhpxzfry3ncnm24zr0afzksjl0rrs",
-      "name": "Plot #0688",
-      "minted_at": 1686922873
-    },
-    {
-      "launcher_id": "8490af93f09c0fc723d2442973d45eafb597e450dda5ba5f63234157210a029e",
-      "encoded_id": "nft1sjg2lylsns8uwg7jgs5h84z7476e0ezsmkjm5hmrydq4wgg2q20qwuk2xr",
-      "name": "Plot #0681",
-      "minted_at": 1686922873
-    },
-    {
-      "launcher_id": "b59b46db425830b10fd78934871db775e44bda61b157d28bde0855fbe0b5e8a6",
-      "encoded_id": "nft1kkd5dk6ztqctzr7h3y6gw8dhwhjyhknpk9ta9z77pp2lhc94aznqjtt49l",
-      "name": "Plot #0678",
-      "minted_at": 1686922873
-    },
-    {
-      "launcher_id": "d057128f2e3d6e766ca024dcc1f6d51c4c6df08d55526c0be07123223d8b854b",
-      "encoded_id": "nft16pt39rew84h8vm9qynwvrak4r3xxmuyd24fxczlqwy3jy0vts49sk0rqmp",
-      "name": "Plot #0707",
-      "minted_at": 1686923072
-    },
-    {
-      "launcher_id": "d19ecb3fc084b08004b3a687903249b1a1df2bcebdaee80141da1814d64f0a9f",
-      "encoded_id": "nft16x0vk07qsjcgqp9n56reqvjfkxsa727whkhwsq2pmgvpf4j0p20s6tpkvh",
-      "name": "Plot #0718",
-      "minted_at": 1686923072
-    },
-    {
       "launcher_id": "69ccb04b2ffd92e9b4639b96ed15edda87d6c7f6922eb1598949d57d40176794",
       "encoded_id": "nft1d8xtqje0lkfwndrrnwtw690dm2rad3lkjghtzkvff82h6sqhv72qh4l6fa",
       "name": "Plot #0740",
       "minted_at": 1686923245
-    },
-    {
-      "launcher_id": "449c5b3271f287e645cc94c5c2c10e280debb7fe3d824fe0d3205cf2a9cde625",
-      "encoded_id": "nft1gjw9kvn372r7v3wvjnzu9sgw9qx7hdl78kpylcxnypw092wducjszqujxs",
-      "name": "Plot #0758",
-      "minted_at": 1686923457
-    },
-    {
-      "launcher_id": "936ce5193e6c88d45bd66a8ed248251e114dfa1c0c6c75b4da42f3e7adab0151",
-      "encoded_id": "nft1jdkw2xf7djydgk7kd28dyjp9rcg5m7sup3k8tdx6gte70tdtq9gscggup8",
-      "name": "Plot #0751",
-      "minted_at": 1686923457
-    },
-    {
-      "launcher_id": "dcb404b0dbfd14717e144ff518e04511eef5fb6a8e298e02d88935b9e3d48ab3",
-      "encoded_id": "nft1mj6qfvxml528zls5fl633cz9z8h0t7m23c5cuqkc3y6mnc7532ese4e6jc",
-      "name": "Plot #0756",
-      "minted_at": 1686923457
     },
     {
       "launcher_id": "3f881be0f741a870831601c5333b91a38b5ea57b7c2e85c379fbd027c534ec03",
@@ -1525,12 +415,6 @@
       "minted_at": 1686923774
     },
     {
-      "launcher_id": "ad98a3e1b0af286f7de8fb4d6b7db6486ddd0a858d5ab83a65f39614467973b4",
-      "encoded_id": "nft14kv28cds4u5x7l0gldxkkldkfpka6z5934dtswn97wtpg3neww6q0knphj",
-      "name": "Plot #0811",
-      "minted_at": 1686923774
-    },
-    {
       "launcher_id": "15b700fb2462fcf030ce125bf1e12de5ed365ac774b05567b8eac8c910915279",
       "encoded_id": "nft1zkmsp7eyvt70qvxwzfdlrcfduhknvkk8wjc92eacatyvjyy32fusukdq8f",
       "name": "Plot #0836",
@@ -1543,28 +427,10 @@
       "minted_at": 1686923912
     },
     {
-      "launcher_id": "d8aaf423d9a593fc900613fa232e74f3fabd6e20e038056ec4820d801e355f68",
-      "encoded_id": "nft1mz40gg7e5kfleyqxz0azxtn570at6m3ququq2mkysgxcq834ta5qrsl54s",
-      "name": "Plot #0844",
-      "minted_at": 1686923912
-    },
-    {
       "launcher_id": "efef4b341182c79404937105bfab646f69ba9f8b2d01980548cbbca3f986a757",
       "encoded_id": "nft1alh5kdq3stregpynwyzml2myda5m48ut95qesp2gew7287vx5atsxcnr9g",
       "name": "Plot #0835",
       "minted_at": 1686923912
-    },
-    {
-      "launcher_id": "6b8f481081dffcd4911bd869fac3a1a1a46b1575f357617af32cc6205f3a7b54",
-      "encoded_id": "nft1dw85syypml7dfygmmp5l4sap5xjxk9t47dtkz7hn9nrzqhe60d2qm8cxcv",
-      "name": "Plot #0866",
-      "minted_at": 1686924095
-    },
-    {
-      "launcher_id": "7af153c92810ebf2b81ecf852871300d3dbaea429d1b754bbd26de521ec781ad",
-      "encoded_id": "nft10tc48jfgzr4l9wq7e7zjsufsp57m46jzn5dh2jaaym09y8k8sxksxya4fj",
-      "name": "Plot #0869",
-      "minted_at": 1686924095
     },
     {
       "launcher_id": "7d972dd9a2494b579f9dfd07b1eeaff3e29c94260252312980ff5f95a314989e",
@@ -1573,57 +439,9 @@
       "minted_at": 1686924095
     },
     {
-      "launcher_id": "d166c0e2dc2410bbc2c5af0740a215d5465623e5f27afff01838f599bb50d627",
-      "encoded_id": "nft169nvpckuysgthsk94ur5pgs464r9vgl97fa0luqc8r6enw6s6cnsz3jdf2",
-      "name": "Plot #0874",
-      "minted_at": 1686924095
-    },
-    {
-      "launcher_id": "4831c31cf04c8ef6a87ba369c6fa6f61e0a7a6f82ca547ea590cc087f311fdc3",
-      "encoded_id": "nft1fqcux88sfj80d2rm5d5ud7n0v8s20fhc9jj506jepnqg0uc3lhpsp3h63q",
-      "name": "Plot #0900",
-      "minted_at": 1686924259
-    },
-    {
-      "launcher_id": "09978e67e7b048573db2a3dd3e212e48a0fc60772bcd48185aaf1aa30ca3e587",
-      "encoded_id": "nft1pxtcuel8kpy9w0dj50wnugfwfzs0ccrh90x5sxz64ud2xr9rukrssjvdmt",
-      "name": "Plot #0925",
-      "minted_at": 1686924424
-    },
-    {
-      "launcher_id": "e332ff2a49e843f086d18f60fb95a84e578ede3d7f5f8e95c542626d0439d0c0",
-      "encoded_id": "nft1uve072jfapplppk33as0h9dgfetcah3a0a0ca9w9gf3x6ppe6rqqy7mrt5",
-      "name": "Plot #0908",
-      "minted_at": 1686924424
-    },
-    {
-      "launcher_id": "2d348b2d068248a0e4fc2c13700849d5bf00421e8b867e314e082ec1769a67f9",
-      "encoded_id": "nft1956gktgxsfy2pe8u9sfhqzzf6klsqss73wr8uv2wpqhvza56vlusyujnup",
-      "name": "Plot #0940",
-      "minted_at": 1686924602
-    },
-    {
-      "launcher_id": "46afe9c5619b781abc90477ebabac88553c823b27e8d0c1908e663718ea7750c",
-      "encoded_id": "nft1g6h7n3tpndup40ysgalt4wkgs4fusgaj06xscxggue3hrr48w5xqweqser",
-      "name": "Plot #0947",
-      "minted_at": 1686924602
-    },
-    {
-      "launcher_id": "64cc8b1f52b9c5682d575bfc0fef5cc14c6657739275fd4309db34e015bb46b9",
-      "encoded_id": "nft1vnxgk86jh8zkst2ht07qlm6uc9xxv4mnjf6l6scfmv6wq9dmg6uszj6xc9",
-      "name": "Plot #0930",
-      "minted_at": 1686924602
-    },
-    {
       "launcher_id": "709588704aa10c094df487deaa0f1127a9e79d414c871591451ca27603f7050b",
       "encoded_id": "nft1wz2csuz25yxqjn05sl025rc3y757082pfjr3ty29rj38vqlhq59sp2zsjh",
       "name": "Plot #0933",
-      "minted_at": 1686924602
-    },
-    {
-      "launcher_id": "dc2c29ebba68d852cc5334d7b1f393940a62baecd86f396dbe4f248fe22071bc",
-      "encoded_id": "nft1mskzn6a6drv99nznxntmruunjs9x9whvmphnjmd7fujglc3qwx7q4rvk9l",
-      "name": "Plot #0937",
       "minted_at": 1686924602
     },
     {
@@ -1636,12 +454,6 @@
       "launcher_id": "0c032d20f558a9c273f58702fbce7316657ac96b4849433269063d3b1e6735e1",
       "encoded_id": "nft1pspj6g84tz5uyul4sup0hnnnzejh4jttfpy5xvnfqc7nk8n8xhssjdzf9w",
       "name": "Plot #0972",
-      "minted_at": 1686924780
-    },
-    {
-      "launcher_id": "1763e3ae15d8c4353e3785e309c85cb68caefc5f613a54bfd37ec20bd9a4c100",
-      "encoded_id": "nft1za378ts4mrzr203hsh3snjzuk6x2alzlvya9f07n0mpqhkdycyqqqv45p5",
-      "name": "Plot #0960",
       "minted_at": 1686924780
     },
     {
@@ -1678,18 +490,6 @@
       "launcher_id": "010067c564e1d2d2a956c485fd26f131e9b55b4c44a96aa198fc2f0e83e2945c",
       "encoded_id": "nft1qyqx03tyu8fd922kcjzl6fh3x85m2k6vgj5k4gvclshsaqlzj3wq0q2hpv",
       "name": "Plot #0979",
-      "minted_at": 1686924990
-    },
-    {
-      "launcher_id": "51bf617e1e7aa68c5b1a90f451d6d2c0401a62592ffed6545c850030801eea57",
-      "encoded_id": "nft12xlkzls702ngckc6jr69r4kjcpqp5cje9lldv4zus5qrpqq7afts9z63vr",
-      "name": "Plot #0991",
-      "minted_at": 1686924990
-    },
-    {
-      "launcher_id": "77d4656b296da22fac4bbefee1eb4829a255c3332613e2f9e0d779599d8f1352",
-      "encoded_id": "nft1wl2x26efdk3zltzthmlwr66g9x39tsenycf7970q6au4n8v0zdfqt3mt97",
-      "name": "Plot #0999",
       "minted_at": 1686924990
     },
     {
@@ -1765,12 +565,6 @@
       "minted_at": 1686931748
     },
     {
-      "launcher_id": "880d2d697bf7467a36ddbaf466923020ae3e4d466bb1ef4fd45532941e04aec0",
-      "encoded_id": "nft13qxj66tm7ar85dkaht6xdy3syzhrun2xdwc77n7525efg8sy4mqqc7mccm",
-      "name": "Plot #0019",
-      "minted_at": 1686931748
-    },
-    {
       "launcher_id": "89b0020b6266f6b7ebb2259c6a80b390929cf31a81ba1883d07c4898914091ec",
       "encoded_id": "nft13xcqyzmzvmmt06ajykwx4q9njzffeuc6sxap3q7s03yf3y2qj8kqa774lz",
       "name": "Plot #0002",
@@ -1801,21 +595,9 @@
       "minted_at": 1686931941
     },
     {
-      "launcher_id": "18bdee78d0e210592f068e45c31ddf92afd8e7597c01ce0df06c171899594831",
-      "encoded_id": "nft1rz77u7xsugg9jtcx3ezux8wlj2ha3e6e0squur0sdst33x2efqcs2lw5ju",
-      "name": "Plot #0038",
-      "minted_at": 1686931941
-    },
-    {
       "launcher_id": "3296e1a98d774e517aea782a832187f4e8df800b78f1026c3039e0b64752ca7f",
       "encoded_id": "nft1x2twr2vdwa89z7h20q4gxgv87n5dlqqt0rcsymps88stv36jefls9fdsgt",
       "name": "Plot #0041",
-      "minted_at": 1686931941
-    },
-    {
-      "launcher_id": "418493782a59cfb851dbacb0ac63bdd18e338e25ac5fc5305b0d43382e2bee91",
-      "encoded_id": "nft1gxzfx7p2t88ms5wm4jc2ccaa6x8r8r39430u2vzmp4pnst3ta6gslccxxr",
-      "name": "Plot #0036",
       "minted_at": 1686931941
     },
     {
@@ -1843,12 +625,6 @@
       "minted_at": 1686931941
     },
     {
-      "launcher_id": "adb059fdc6530ed72040d0abc77e260a29e1f2ebbeee5af632dbbce8715a4899",
-      "encoded_id": "nft14kc9nlwx2v8dwgzq6z4uwl3xpg57ruhthmh94a3jmw7wsu26fzvslx7hql",
-      "name": "Plot #0048",
-      "minted_at": 1686931941
-    },
-    {
       "launcher_id": "bdd8ed05ddb152abacc709da4c0be51acadfe41c26eabcf7ce9db29474282317",
       "encoded_id": "nft1hhvw6pwak9f2htx8p8dyczl9rt9dlequym4tea7wnkefgapgyvts7eqpt2",
       "name": "Plot #0030",
@@ -1859,24 +635,6 @@
       "encoded_id": "nft1cez5hgwa6x5kmymvvaqan9q87h4yvxtcewys5mm2rk3ujs5wnz0s5vq60k",
       "name": "Plot #0044",
       "minted_at": 1686931941
-    },
-    {
-      "launcher_id": "052ae9c23cf07dfb77e8a666b11c0d7e2418919347e342babfb55410f1b9382c",
-      "encoded_id": "nft1q54wns3u7p7lkalg5entz8qd0cjp3yvngl359w4lk42ppude8qkqgd50rc",
-      "name": "Plot #0073",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "1e9f79be4517a7b1bd378f42a914820daa9547629a2fe1924b98ae671d73091e",
-      "encoded_id": "nft1r60hn0j9z7nmr0fh3ap2j9yzpk4f23mzngh7ryjtnzhxw8tnpy0qqgqvsp",
-      "name": "Plot #0052",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "30024b3d8ea1f1c0d331591b20d7126c622a1574b1a8d2379477ee554a810e35",
-      "encoded_id": "nft1xqpyk0vw58cup5e3tydjp4cjd33z59t5kx5dydu5wlh92j5ppc6sw65yda",
-      "name": "Plot #0072",
-      "minted_at": 1686932112
     },
     {
       "launcher_id": "32194720e6458b689287390e3b9c4cd273ff79f856a9391dba0ffe923a45cd17",
@@ -1891,51 +649,9 @@
       "minted_at": 1686932112
     },
     {
-      "launcher_id": "59bbdcf14894711dc1afc51e87ae33bf929184620980b4f07ac1e5803f322ff2",
-      "encoded_id": "nft1txaaeu2gj3c3msd0c50g0t3nh7ffrprzpxqtfur6c8jcq0ej9leqshuwcy",
-      "name": "Plot #0056",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "663f4cefe6cf16e820591aa0e0031d5f8d5a0509cea12276550b1875f39a846c",
-      "encoded_id": "nft1vcl5emlxeutwsgzer2swqqcat7x45pgfe6sjyaj4pvv8tuu6s3kq8rp43q",
-      "name": "Plot #0054",
-      "minted_at": 1686932112
-    },
-    {
       "launcher_id": "84ecb0c60d3bea14f17c71843d49e02b754823501901a70ccaf586426f93a1cd",
       "encoded_id": "nft1snktp3sd804pfutuwxzr6j0q9d65sg6sryq6wrx27kryymun58xslcr3yf",
       "name": "Plot #0062",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "8dc7f9ae06c8196ae258fa91206a8e74c11d6c1c9207fe4ac39e6ca2eb859229",
-      "encoded_id": "nft13hrlntsxeqvk4cjcl2gjq65wwnq36mqujgrlujkrnek296u9jg5skp8v6m",
-      "name": "Plot #0060",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "99850c164e2b7d710a1eb0d20122ec5d3a80e34f302b8a62ea22c6a1d95cac99",
-      "encoded_id": "nft1nxzsc9jw9d7hzzs7krfqzghvt5agpc60xq4c5ch2ytr2rk2u4jvshf34zu",
-      "name": "Plot #0061",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "c684e820da6ae0a18f7a5add0da7f67f7a2b318bf4858efa3b3de0f94a7bad00",
-      "encoded_id": "nft1c6zwsgx6dts2rrm6ttwsmflk0aazkvvt7jzca73m8hs0jjnm45qq2erk4m",
-      "name": "Plot #0057",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "c9aceb4ab1b9aef08ed91f543f17dc5d0c2b46d358127101862c2b924205db22",
-      "encoded_id": "nft1exkwkj43hxh0prkera2r797ut5xzk3kntqf8zqvx9s4eyss9mv3q0l3mg8",
-      "name": "Plot #0064",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "cab0edc42d798febfb53861d7886a6b2bbf0c92d0942b13ad76a5bd52c6dd0fb",
-      "encoded_id": "nft1e2cwm3pd0x87h76nscwh3p4xk2alpjfdp9ptzwkhdfda2trd6raspkzrnl",
-      "name": "Plot #0059",
       "minted_at": 1686932112
     },
     {
@@ -1945,33 +661,9 @@
       "minted_at": 1686932112
     },
     {
-      "launcher_id": "ea65d64425f501a32806f24564d38be6b6096b0dded063ea5ca816ec043b70f0",
-      "encoded_id": "nft1afjav3p975q6x2qx7fzkf5utu6mqj6cdmmgx86ju4qtwcppmwrcqx7en77",
-      "name": "Plot #0067",
-      "minted_at": 1686932112
-    },
-    {
-      "launcher_id": "406ff7422088ee7037a449c7363ebb3e4bc001e6d0687ede39d0c8d371e9bc39",
-      "encoded_id": "nft1gphlws3q3rh8qdayf8rnv04m8e9uqq0x6p58ah3e6rydxu0fhsus6p0ptk",
-      "name": "Plot #0085",
-      "minted_at": 1686932275
-    },
-    {
-      "launcher_id": "77d522ffc1c927a24cb27f00cb68358b4eb494629be1a3e8fd914e64ef91ca2f",
-      "encoded_id": "nft1wl2j9l7peyn6yn9j0uqvk6p43d8tf9rzn0s6868aj98xfmu3eghsfsrdx9",
-      "name": "Plot #0094",
-      "minted_at": 1686932275
-    },
-    {
       "launcher_id": "78c5228e1be13b697a5224e1b7974b0ba7d7fa3b0b74f746860f2ab28cb51e4b",
       "encoded_id": "nft10rzj9rsmuyakj7jjynsm096tpwna073mpd60w35xpu4t9r94re9sxdu2p2",
       "name": "Plot #0080",
-      "minted_at": 1686932275
-    },
-    {
-      "launcher_id": "84162d4a0960f9cb139633fcd02b9fa839769f42c4ada2211c06799507a22e77",
-      "encoded_id": "nft1sstz6jsfvruukyukx07dq2ul4quhd86zcjk6ygguqeue2paz9ems7pz7jn",
-      "name": "Plot #0090",
       "minted_at": 1686932275
     },
     {
@@ -1987,27 +679,9 @@
       "minted_at": 1686932275
     },
     {
-      "launcher_id": "9456b7279eeec0a491a6d8e0ee2db19e72fcd2d894c091324bac2d5033ef0c3a",
-      "encoded_id": "nft1j3ttwfu7amq2fydxmrswutd3nee0e5kcjnqfzvjt4sk4qvl0psaqrkpavd",
-      "name": "Plot #0093",
-      "minted_at": 1686932275
-    },
-    {
-      "launcher_id": "aca11e4594454689870e1a881d2c6086a4855949120d5da7f11ba157a6135fa2",
-      "encoded_id": "nft14js3u3v5g4rgnpcwr2yp6trqs6jg2k2fzgx4mfl3rws40fsnt73qf39l6q",
-      "name": "Plot #0083",
-      "minted_at": 1686932275
-    },
-    {
       "launcher_id": "f660c35daf5b80c7a4b80a0c2deb3247a324a9df364bdaa3068037cd874ed3c9",
       "encoded_id": "nft17esvxhd0twqv0f9cpgxzm6ejg73jf2wlxe9a4gcxsqmump6w60ysn3yg79",
       "name": "Plot #0081",
-      "minted_at": 1686932275
-    },
-    {
-      "launcher_id": "fa0fb3a66f752d24c9c1012153eab74b67960e7d9f92d823a1ac1aebb6928a14",
-      "encoded_id": "nft1lg8m8fn0w5kjfjwpqys4864hfdnevrnan7fdsgap4sdwhd5j3g2qwm2tsc",
-      "name": "Plot #0087",
       "minted_at": 1686932275
     },
     {
@@ -2035,40 +709,10 @@
       "minted_at": 1686932455
     },
     {
-      "launcher_id": "adbd5f7800467a3e179cc128ec38b775cc3c68b241c6bd4640128e050329feca",
-      "encoded_id": "nft14k7477qqgearu9uucy5wcw9hwhxrc69jg8rt63jqz28q2qeflm9qq85nys",
-      "name": "Plot #0122",
-      "minted_at": 1686932455
-    },
-    {
-      "launcher_id": "c1de2547cb136ad17e6ebf5f84f826095e500bbf8cfde1ba939e66db05deca6d",
-      "encoded_id": "nft1c80z237tzd4dzlnwha0cf7pxp909qzal3n77rw5nnendkpw7efksmt75kv",
-      "name": "Plot #0102",
-      "minted_at": 1686932455
-    },
-    {
-      "launcher_id": "c77173a8e712bb8168749a54e31f88b34e9c02b39f866178da68dd9379505029",
-      "encoded_id": "nft1cach8288z2acz6r5nf2wx8ugkd8fcq4nn7rxz7x6drwex72s2q5sygm4qd",
-      "name": "Plot #0110",
-      "minted_at": 1686932455
-    },
-    {
       "launcher_id": "d60375a1e7f9af3b09b7f114d9497b22374f7a74fa7e5917de302cc484557648",
       "encoded_id": "nft16cphtg08lxhnkzdh7y2djjtmygm577n5lfl9j977xqkvfpz4weyq2pmrkt",
       "name": "Plot #0121",
       "minted_at": 1686932455
-    },
-    {
-      "launcher_id": "f4914e63fd9d2f9f6ecee9e4859b6e6e16daa05c68268b0e0538547346ea256e",
-      "encoded_id": "nft17jg5uclan5he7mkwa8jgtxmwdctd4gzudqngkrs98p28x3h2y4hqzmkyu6",
-      "name": "Plot #0123",
-      "minted_at": 1686932455
-    },
-    {
-      "launcher_id": "18e69a4e2fad5af88c59924b8baaef37256963bc6a3f1bef47ebe2fb6abcff58",
-      "encoded_id": "nft1rrnf5n3044d03rzejf9ch2h0xujkjcaudgl3hm68a030k64ulavq628ful",
-      "name": "Plot #0147",
-      "minted_at": 1686932609
     },
     {
       "launcher_id": "437a8c06c749f246cb64735a07d9495b76477c94ddf916b57f91ff3a46570ca1",
@@ -2092,18 +736,6 @@
       "launcher_id": "83b359b4111aae8f657354a359e9080afaa92e56429d99692cb50d5a1bea766f",
       "encoded_id": "nft1swe4ndq3r2hg7etn2j34n6ggpta2jtjkg2wej6fvk5x45xl2wehs99lw9r",
       "name": "Plot #0131",
-      "minted_at": 1686932609
-    },
-    {
-      "launcher_id": "90a57c7233cdb6230c36abcb1734777b909d6768f06dde465739d27927e5b00c",
-      "encoded_id": "nft1jzjhcu3nekmzxrpk4093wdrh0wgf6emg7pkau3jh88f8jfl9kqxqtgfkth",
-      "name": "Plot #0143",
-      "minted_at": 1686932609
-    },
-    {
-      "launcher_id": "b69f1223c6526f380834bc75faceab03f464afb3d3b66b3280388805fbad20da",
-      "encoded_id": "nft1k603yg7x2fhnszp5h36l4n4tq06xftan6wmxkv5q8zyqt7adyrdq0j8g59",
-      "name": "Plot #0145",
       "minted_at": 1686932609
     },
     {
@@ -2131,33 +763,9 @@
       "minted_at": 1686932788
     },
     {
-      "launcher_id": "21c7df1ac0e7bf3ec65189b848f8ceb6ed30eddcba6dd296d609687a5cf13b6e",
-      "encoded_id": "nft1y8ra7xkqu7lna3j33xuy37xwkmknpmwuhfka99kkp9585h838dhqk6904f",
-      "name": "Plot #0167",
-      "minted_at": 1686932788
-    },
-    {
-      "launcher_id": "28fcca715a41a659bf734517331625d944f1e474b6f5b32218300c1c4a922ef2",
-      "encoded_id": "nft19r7v5u26gxn9n0mng5tnx939m9z0rer5km6mxgscxqxpcj5j9meq6z2vr6",
-      "name": "Plot #0157",
-      "minted_at": 1686932788
-    },
-    {
-      "launcher_id": "449f432adf88f5d343c8605bc775659f0143a728d3383bebb4004e05be89f1cb",
-      "encoded_id": "nft1gj05x2kl3r6axs7gvpduwat9nuq58feg6vurh6a5qp8qt05f789swxzlhr",
-      "name": "Plot #0161",
-      "minted_at": 1686932788
-    },
-    {
       "launcher_id": "46a665c29085c1f4f26c2d8b7b1d6bdf74a6f6412abeee5a0b0f245c1e8aa27d",
       "encoded_id": "nft1g6nxts5sshqlfunv9k9hk8ttma62dajp92lwukstpuj9c8525f7s8mgvdx",
       "name": "Plot #0165",
-      "minted_at": 1686932788
-    },
-    {
-      "launcher_id": "61a13cc7fa47dc9afef81c1427c84d449e836341045b995d6660b8f4852b03eb",
-      "encoded_id": "nft1vxsne3l6glwf4lhcrs2z0jzdgj0gxc6pq3dejhtxvzu0fpftq04s6tnxd3",
-      "name": "Plot #0158",
       "minted_at": 1686932788
     },
     {
@@ -2179,30 +787,6 @@
       "minted_at": 1686932788
     },
     {
-      "launcher_id": "02a6ef02e5674858bf6155491e0563ceef9aa1466469a6bbae448291fab853dc",
-      "encoded_id": "nft1q2nw7qh9vay930mp24y3uptremhe4g2xv356dwawgjpfr74c20wqh0zy8c",
-      "name": "Plot #0191",
-      "minted_at": 1686932966
-    },
-    {
-      "launcher_id": "1d1a9f5ce0c4fac9e4423ac23d55e6c6ec5a440ffd6acab1cf53e7e29afc44d4",
-      "encoded_id": "nft1r5df7h8qcnavnezz8tpr640xcmk953q0l44v4vw020n79xhugn2q5kpn6d",
-      "name": "Plot #0197",
-      "minted_at": 1686932966
-    },
-    {
-      "launcher_id": "39e09d58ecd67b68f892207c272ba788f3b95330fb70cf461367d353e9b9a08e",
-      "encoded_id": "nft188sf6k8v6eak37yjyp7zw2a83remj5esldcv73snvlf486de5z8qtfllm2",
-      "name": "Plot #0186",
-      "minted_at": 1686932966
-    },
-    {
-      "launcher_id": "7c210d3f079c1df230e0bd9df990ab982ae3c5346d52bf2d9a6e835812588b26",
-      "encoded_id": "nft10sss60c8nswlyv8qhkwlny9tnq4w83f5d4ft7tv6d6p4syjc3vnqf365el",
-      "name": "Plot #0177",
-      "minted_at": 1686932966
-    },
-    {
       "launcher_id": "b8eb585facaa341f94e569aab160e51876c5ae1efc6850d93da10ed0221a80b8",
       "encoded_id": "nft1hr44shav4g6pl989dx4tzc89rpmvtts7l359pkfa5y8dqgs6szuq0jxenu",
       "name": "Plot #0187",
@@ -2221,39 +805,15 @@
       "minted_at": 1686932966
     },
     {
-      "launcher_id": "d6f50573d974c1f0f2dd83a8978e8da0d3dd9c99fbf6258526c0f95ced321d9a",
-      "encoded_id": "nft16m6s2u7ewnqlpukasw5f0r5d5rfam8yel0mztpfxcru4emfjrkdqdue67m",
-      "name": "Plot #0178",
-      "minted_at": 1686932966
-    },
-    {
       "launcher_id": "1101f012524f30919997cc9b3c88df8da585b2c1b24a80bd723cd80d3290b263",
       "encoded_id": "nft1zyqlqyjjfucfrxvhejdnezxl3kjctvkpkf9gp0tj8nvq6v5skf3sl40vkz",
       "name": "Plot #0222",
       "minted_at": 1686933166
     },
     {
-      "launcher_id": "7857deb9145aa9e6f99ef0b688604d87e1632208c629ef72a3503ca28c9f8c0a",
-      "encoded_id": "nft10ptaawg5t257d7v77zmgsczdslskxgsgcc577u4r2q729ryl3s9q9t6gcr",
-      "name": "Plot #0225",
-      "minted_at": 1686933166
-    },
-    {
-      "launcher_id": "95557204ca8ba5300a9e72e1796d309eb0651fd8f15bc9e2593ed0f6b1b20c30",
-      "encoded_id": "nft1j42hypx23wjnqz57wtshjmfsn6cx287c79duncje8mg0dvdjpscqpy8u7a",
-      "name": "Plot #0223",
-      "minted_at": 1686933166
-    },
-    {
       "launcher_id": "96a248f63b5e23f3826d148640fa108c9838910309115bae68b2a14092f42623",
       "encoded_id": "nft1j63y3a3mtc3l8qndzjryp7ss3jvr3ygrpyg4htngk2s5pyh5yc3s55c8z3",
       "name": "Plot #0210",
-      "minted_at": 1686933166
-    },
-    {
-      "launcher_id": "9b57004acf52ddf03d4da69fdee343422c7040ba945c05b5dbc7f89e479eb6d9",
-      "encoded_id": "nft1ndtsqjk02twlq02d560aac6rggk8qs96j3wqtdwmclufu3u7kmvsfxalpx",
-      "name": "Plot #0224",
       "minted_at": 1686933166
     },
     {
@@ -2281,21 +841,9 @@
       "minted_at": 1686933166
     },
     {
-      "launcher_id": "087cba6f1a345a9ca08e1218276f5ae5d594c9962af30fa6ba6b5e950199ab0a",
-      "encoded_id": "nft1pp7t5mc6x3dfegywzgvzwm66uh2efjvk9teslf46dd0f2qve4v9q5lhgzz",
-      "name": "Plot #0241",
-      "minted_at": 1686933279
-    },
-    {
       "launcher_id": "0a0e564c0ce6dfe40c60696e82490d9edef222cbe3d3820f5b7ee953eed1cf1c",
       "encoded_id": "nft1pg89vnqvum07grrqd9hgyjgdnm00ygktu0fcyr6m0m548mk3euwqaetaeq",
       "name": "Plot #0237",
-      "minted_at": 1686933279
-    },
-    {
-      "launcher_id": "10e992b8b3adcb982332209e7beddebfc731598c4026c6cb1b51454eeb7e3d5d",
-      "encoded_id": "nft1zr5e9w9n4h9esgejyz08hmw7hlrnzkvvgqnvdjcm29z5a6m784ws4ea8xa",
-      "name": "Plot #0240",
       "minted_at": 1686933279
     },
     {
@@ -2305,33 +853,9 @@
       "minted_at": 1686933279
     },
     {
-      "launcher_id": "47dac9f91ab9e5fd9db141375660a64f13e89f3d925dca8e53f33971be9c0345",
-      "encoded_id": "nft1gldvn7g6h8jlm8d3gym4vc9xfuf738eajfwu4rjn7vuhr05uqdzslatr8d",
-      "name": "Plot #0228",
-      "minted_at": 1686933279
-    },
-    {
-      "launcher_id": "68b57edac5141f644301cba8bb7f8d2e0c8b4e7d823b53fbd31622a9036c779f",
-      "encoded_id": "nft1dz6hakk9zs0kgscpew5tklud9cxgknnasga4877nzc32jqmvw70slna9kj",
-      "name": "Plot #0244",
-      "minted_at": 1686933279
-    },
-    {
       "launcher_id": "81d8da77ced024f30f1fbc943f22d9a288f93a902a431eca4444d015805c5e34",
       "encoded_id": "nft1s8vd5a7w6qj0xrclhj2r7gke52y0jw5s9fp3ajjygngptqzutc6qksu02n",
       "name": "Plot #0229",
-      "minted_at": 1686933279
-    },
-    {
-      "launcher_id": "9122c0ff648acdd23f3ef14844d96ae6b0ab4b1f26bfc012dd9280b4537a0f40",
-      "encoded_id": "nft1jy3vplmy3txay0e779yyfkt2u6c2kjcly6luqykaj2qtg5m6paqqvy45e0",
-      "name": "Plot #0233",
-      "minted_at": 1686933279
-    },
-    {
-      "launcher_id": "d0d7146a9d8439b4732faec4f2993882e6c4cae776b944bdc91b8349260dbaa1",
-      "encoded_id": "nft16rt3g65assumgue04mz09xfcstnvfjh8w6u5f0wfrwp5jfsdh2sswvwyh8",
-      "name": "Plot #0236",
       "minted_at": 1686933279
     },
     {
@@ -2339,24 +863,6 @@
       "encoded_id": "nft16ywuxqzrwry2wmkhgsvwv3ts3hl75xdhqtrxrrvnjttfpnez2adstsdyq2",
       "name": "Plot #0235",
       "minted_at": 1686933279
-    },
-    {
-      "launcher_id": "ea27551a79d6f674e7f49f6845f8d8d7c8bfe74ebd2945992c4557b30b1c71c2",
-      "encoded_id": "nft1agn42xne6mm8fel5na5yt7xc6lytle6wh555txfvg4tmxzcuw8pq4ch8l3",
-      "name": "Plot #0242",
-      "minted_at": 1686933279
-    },
-    {
-      "launcher_id": "f323d8f47d28085f58e6472669b6210d62a8692322dcab5da8dd47f76904ad40",
-      "encoded_id": "nft17v3a3ara9qy97k8xgunxnd3pp432s6frytw2khdgm4rlw6gy44qqee8yn0",
-      "name": "Plot #0226",
-      "minted_at": 1686933279
-    },
-    {
-      "launcher_id": "09fe4b739776038b1ef4581a08fc269ccb12686090eb469684431ce49b6d5b2a",
-      "encoded_id": "nft1p8lykuuhwcpck8h5tqdq3lpxnn93y6rqjr45d95ygvwwfxmdtv4qe7snp4",
-      "name": "Plot #0252",
-      "minted_at": 1686933482
     },
     {
       "launcher_id": "2e26648d9060f1514c00da44073ae8b6e70c603028794a618ca470789849e2df",
@@ -2368,12 +874,6 @@
       "launcher_id": "3207aa67f8744e651f71a34926201a68d5cafd54a645cc1cf2eaf5d45c156a37",
       "encoded_id": "nft1xgr65elcw38x28m35dyjvgq6dr2u4l255ezuc88jat6aghq4dgmsuyy6de",
       "name": "Plot #0272",
-      "minted_at": 1686933482
-    },
-    {
-      "launcher_id": "5b85bc24d46a66eb889be2e480abf981b6fd27a2ffdaa81b580d4c4ad383288e",
-      "encoded_id": "nft1twzmcfx5dfnwhzymutjgp2lesxm06fazlld2sx6cp4xy45ur9z8qt020em",
-      "name": "Plot #0271",
       "minted_at": 1686933482
     },
     {
@@ -2389,21 +889,9 @@
       "minted_at": 1686933482
     },
     {
-      "launcher_id": "c2a8108f76ee0608c54a65f0d7f8acc5ef2c000a89a7270c969eb0277cd2aeb2",
-      "encoded_id": "nft1c25pprmkacrq3322vhcd079vchhjcqq23xnjwrykn6czwlxj46eqzh6f2v",
-      "name": "Plot #0265",
-      "minted_at": 1686933482
-    },
-    {
       "launcher_id": "c31df7b0fd86cd7b1e21a151f75909154ed211cf8bffaede87b9b01197c8ca41",
       "encoded_id": "nft1cvwl0v8asmxhk83p59glwkgfz48dyyw030l6ah58hxcpr97gefqsqtxp5e",
       "name": "Plot #0268",
-      "minted_at": 1686933482
-    },
-    {
-      "launcher_id": "cd39ef629c434b67835d9c0386123bcbbde021fe317510e65b76f753e63a8d4c",
-      "encoded_id": "nft1e5u77c5ugd9k0q6anspcvy3mew77qg07x963pejmwmm48e3634xqwu6d6p",
-      "name": "Plot #0251",
       "minted_at": 1686933482
     },
     {
@@ -2419,51 +907,9 @@
       "minted_at": 1686933482
     },
     {
-      "launcher_id": "1ed211c9f830fc5b6b51e9ad25fed707df7e231a7e87f7dba1d354e97514dcbc",
-      "encoded_id": "nft1rmfprj0cxr79k663axkjtlkhql0hugc606rl0kap6d2wjag5mj7qsp2p95",
-      "name": "Plot #0277",
-      "minted_at": 1686933630
-    },
-    {
-      "launcher_id": "25715e9da0fc80ed2eb2b02837b96d60013304bc7ac1e8388fa494138344d34b",
-      "encoded_id": "nft1y4c4a8dqljqw6t4jkq5r0wtdvqqnxp9u0tq7swy05j2p8q6y6d9slhgkva",
-      "name": "Plot #0289",
-      "minted_at": 1686933630
-    },
-    {
       "launcher_id": "3c5ab950a060b16a09a8250141dd828011c24e4c5935e9800ef594cba3d71f0d",
       "encoded_id": "nft183dtj59qvzck5zdgy5q5rhvzsqguynjvty67nqqw7k2vhg7hruxs0r8fc6",
       "name": "Plot #0288",
-      "minted_at": 1686933630
-    },
-    {
-      "launcher_id": "3e785164e6323d2285f982f1d25ea59353190afae3f0678a1f1e12c975106622",
-      "encoded_id": "nft18eu9ze8xxg7j9p0estcayh49jdf3jzh6u0cx0zslrcfvjagsvc3qjtpn97",
-      "name": "Plot #0279",
-      "minted_at": 1686933630
-    },
-    {
-      "launcher_id": "3ed37de13eec6a9f1b8a685741fd2b59ba094f91c3d1af097c5c18161de7710d",
-      "encoded_id": "nft18mfhmcf7a34f7xu2dpt5rlfttxaqjnu3c0g67ztutsvpv808wyxs76ewal",
-      "name": "Plot #0299",
-      "minted_at": 1686933630
-    },
-    {
-      "launcher_id": "4a54ddd0cff23e908a05c1583583f6e3fb4a911824f713af7ce2404ed8691717",
-      "encoded_id": "nft1ff2dm5x07glfpzs9c9vrtqlku0a54ygcynm38tmuufqyakrfzutsrjvqqy",
-      "name": "Plot #0283",
-      "minted_at": 1686933630
-    },
-    {
-      "launcher_id": "6802075c123cbb35955e13b7e3c22b96b399d5225a1ff5205940ec8c3927a2b5",
-      "encoded_id": "nft1dqpqwhqj8jant927zwm78s3tj6een4fztg0l2gzegrkgcwf8526s9vtpn4",
-      "name": "Plot #0292",
-      "minted_at": 1686933630
-    },
-    {
-      "launcher_id": "73b9b144ea75222e9c1cc36958bef64a2d28438e389cc6f2da9a36bc792a97d7",
-      "encoded_id": "nft1wwumz382w53za8qucd5430hkfgkjssuw8zwvduk6ngmtc7f2jltsy8cky9",
-      "name": "Plot #0278",
       "minted_at": 1686933630
     },
     {
@@ -2473,33 +919,9 @@
       "minted_at": 1686933630
     },
     {
-      "launcher_id": "aa0710533ddfd833d4ec1e395c95936fa1d9bd6fffe5631853279d1178eb3dff",
-      "encoded_id": "nft14gr3q5eamlvr848vrcu4e9vnd7san0t0lljkxxzny7w3z78t8hls89s759",
-      "name": "Plot #0295",
-      "minted_at": 1686933630
-    },
-    {
-      "launcher_id": "b01517eabcd800fb8fab8d17f8c86c5606c1efb188b39d7d21ce808b731b7259",
-      "encoded_id": "nft1kq23064umqq0hrat35tl3jrv2crvrma33zee6lfpe6qgkucmwfvsadqcqr",
-      "name": "Plot #0297",
-      "minted_at": 1686933630
-    },
-    {
-      "launcher_id": "f04967707d96fdc1639c9c6fb6c944b585b90cfb6e9b9c0448b1d99cc9658d40",
-      "encoded_id": "nft17pykwurajm7uzcuun3hmdj2ykkzmjr8md6decpzgk8veejt934qqk3zmxv",
-      "name": "Plot #0300",
-      "minted_at": 1686933630
-    },
-    {
       "launcher_id": "01cb3e96c9a0d47d12b323e3adecd8bfedd30a2f7a5a587c24ce5a63a65360fc",
       "encoded_id": "nft1q89na9kf5r286y4ny036mmxchlkaxz300fd9slpyeedx8fjnvr7q5dvlas",
       "name": "Plot #0308",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "0edb072d9617e779b5b1f2e259b86232b2124875f8d53145454b10ffa6cb6469",
-      "encoded_id": "nft1pmdswtvkzlnhndd37t39nwrzx2epyjr4lr2nz329fvg0lfktv35s0v489v",
-      "name": "Plot #0316",
       "minted_at": 1686933838
     },
     {
@@ -2509,87 +931,15 @@
       "minted_at": 1686933838
     },
     {
-      "launcher_id": "46ca70a65ba03a283a4fafa4cc491ab9d4a3669aa03b7478097326fdafd218db",
-      "encoded_id": "nft1gm98pfjm5qazswj047jvcjg6h822xe565qahg7qfwvn0mt7jrrds6gfemf",
-      "name": "Plot #0317",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "480153e3301d7c8e260e12d27844d51e29b2b6674abd213b30f17a07682f9305",
-      "encoded_id": "nft1fqq48cesr47gufswztf8s3x4rc5m9dn8f27jzwes79aqw6p0jvzsv9zyzc",
-      "name": "Plot #0306",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "4c2640e80922c436cbda4414a8aab3b2f31f601ebf8660b9dca1926f13ee6ad4",
-      "encoded_id": "nft1fsnyp6qfytzrdj76gs22324nkte37cq7h7rxpwwu5xfx7ylwdt2qxvvrnv",
-      "name": "Plot #0305",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "51489e9072cfe56daea234c4940657ed55c3c3347c73f4b33460ad0f1d79b2a6",
-      "encoded_id": "nft129yfayrjeljkmt4zxnzfgpjha42u8se503elfve5vzks78tek2nq7xmkh8",
-      "name": "Plot #0321",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "69b06764e2a5047795fc0ee4e2d8141ecc3faf1aad6d9d712ed1a2de63514a0c",
-      "encoded_id": "nft1dxcxwe8z55z8090upmjw9kq5rmxrltc644ke6ufw6x3duc63fgxqxdzslk",
-      "name": "Plot #0322",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "7c5ea42fdaa0924afde31d21d618481d50f0cb254244b982d8643522f46b5de0",
-      "encoded_id": "nft10302gt765zfy4l0rr5savxzgr4g0pje9gfztnqkcvs6j9artthsqms7sl4",
-      "name": "Plot #0302",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "a1114ddefb93bafbe126c11765775260c141f5351ad6a449986fcb2c0c133d93",
-      "encoded_id": "nft15yg5mhhmjwa0hcfxcytk2a6jvrq5raf4rtt2gjvcdl9jcrqn8kfsy3m486",
-      "name": "Plot #0310",
-      "minted_at": 1686933838
-    },
-    {
       "launcher_id": "c8ef3d55578f3cee436a5fbc1a1d01e9f7784bb4051ec756b98fb21a753b2dc5",
       "encoded_id": "nft1erhn642h3u7wusm2t77p58gpa8mhsja5q50vw44e37ep5afm9hzsqx87tg",
       "name": "Plot #0311",
       "minted_at": 1686933838
     },
     {
-      "launcher_id": "e267eb1a42734e0e8ac8c40e91c631fad1aca36c04f75ad3dcdf752eeebab21d",
-      "encoded_id": "nft1ufn7kxjzwd8qazkgcs8fr333ltg6egmvqnm4457uma6jam46kgwskm0e0t",
-      "name": "Plot #0303",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "e32e13249f7b1f2d3817759b807868a53465b78942479d4293fcacf5c8a760fb",
-      "encoded_id": "nft1uvhpxfyl0v0j6wqhwkdcq7rg556xtdufgfre6s5nljk0tj98vrasdepq8u",
-      "name": "Plot #0318",
-      "minted_at": 1686933838
-    },
-    {
-      "launcher_id": "1d649b58ff9fbeef1382aea0be18468ea562bc2b07c331ad7b67ec5f171a3a08",
-      "encoded_id": "nft1r4jfkk8ln7lw7yuz46stuxzx36jk90ptqlpnrttmvlk979c68gyqdr05xn",
-      "name": "Plot #0336",
-      "minted_at": 1686933974
-    },
-    {
-      "launcher_id": "1def8ef3587dce3543c49b3a8fbc6b673ec043ff673dcf1fe772c1a111acb8ec",
-      "encoded_id": "nft1rhhcau6c0h8r2s7ynvagl0rtvulvqsllvu7u78l8wtq6zydvhrkq5nyx65",
-      "name": "Plot #0339",
-      "minted_at": 1686933974
-    },
-    {
       "launcher_id": "3c8879c9c86875896816eada271b9ebee5cd9dfb8371b8cac76b4cf37cdfe71f",
       "encoded_id": "nft18jy8njwgdp6cj6qkatdzwxu7hmjum80msdcm3jk8ddx0xlxluu0stmxnpg",
       "name": "Plot #0345",
-      "minted_at": 1686933974
-    },
-    {
-      "launcher_id": "4e3cf6874268eeba6dc4172bc8b7ed41400fe7270e9b2f1f839a42c52e0d51f4",
-      "encoded_id": "nft1fc70dp6zdrht5mwyzu4u3dldg9qqlee8p6dj78urnfpv2tsd286qjr2su8",
-      "name": "Plot #0337",
       "minted_at": 1686933974
     },
     {
@@ -2617,45 +967,9 @@
       "minted_at": 1686933974
     },
     {
-      "launcher_id": "e093cc05c092a6259a6b54cf5199cdd91c9dd10cab8390d00706e6e574dda6c1",
-      "encoded_id": "nft1uzfucpwqj2nztxnt2n84rxwdmywfm5gv4wpep5q8qmnw2axa5mqsc3z2d5",
-      "name": "Plot #0329",
-      "minted_at": 1686933974
-    },
-    {
       "launcher_id": "0c6b5681c1ef0dce39af742a2647d714a8c65fbf9223aa1f772fc1df2f987006",
       "encoded_id": "nft1p344dqwpauxuuwd0ws4zv37hzj5vvhaljg3658mh9lqa7tucwqrqwehmzt",
       "name": "Plot #0356",
-      "minted_at": 1686934136
-    },
-    {
-      "launcher_id": "1131ecd23e9b80cb8418c5fac85104c4eec71d54c31cd07c50f313a86c10f506",
-      "encoded_id": "nft1zyc7e537nwqvhpqcchavs5gycnhvw825cvwdqlzs7vf6smqs75rql7vqu8",
-      "name": "Plot #0357",
-      "minted_at": 1686934136
-    },
-    {
-      "launcher_id": "1e013608e125925c7c5ca81fbe10528ced49bae1b1ffcfb494feae78332a0bc3",
-      "encoded_id": "nft1rcqnvz8pykf9clzu4q0muyzj3nk5nwhpk8luldy5l6h8sve2p0psev4606",
-      "name": "Plot #0354",
-      "minted_at": 1686934136
-    },
-    {
-      "launcher_id": "470618844e1505bd3d49642695d3319727e32c1b33f3182c336a71cf65317f5e",
-      "encoded_id": "nft1gurp3pzwz5zm602fvsnft5e3jun7xtqmx0e3stpndfcu7ef30a0q26x96t",
-      "name": "Plot #0371",
-      "minted_at": 1686934136
-    },
-    {
-      "launcher_id": "64955928db6513445fc6b5198f24234c8c3cbd3541c95b22e735f119598324c6",
-      "encoded_id": "nft1vj24j2xmv5f5gh7xk5vc7fprfjxre0f4g8y4kgh8xhc3jkvrynrq0wkwh5",
-      "name": "Plot #0374",
-      "minted_at": 1686934136
-    },
-    {
-      "launcher_id": "6bde94867d900b743694cd128eeb0740570b3409e31d22560b32addc19e67add",
-      "encoded_id": "nft1d00ffpnajq9hgd55e5fga6c8gptskdqfuvwjy4stx2kacx0x0twsc3llfw",
-      "name": "Plot #0373",
       "minted_at": 1686934136
     },
     {
@@ -2671,21 +985,9 @@
       "minted_at": 1686934136
     },
     {
-      "launcher_id": "db9ed448f3b4e96f5e101d748529543b43fc0233cf8d27fabe3dea4e01b0f17a",
-      "encoded_id": "nft1mw0dgj8nkn5k7hssr46g22258dplcq3ne7xj07478h4yuqds79aq7z2hk9",
-      "name": "Plot #0364",
-      "minted_at": 1686934136
-    },
-    {
       "launcher_id": "0542a1cfe7c8215fdca1e39aeab5cf4286a5a0661117398dc4807ce169c09fe4",
       "encoded_id": "nft1q4p2rnl8eqs4lh9puwdw4dw0g2r2tgrxzytnnrwysp7wz6wqnljqc0ackv",
       "name": "Plot #0397",
-      "minted_at": 1686934279
-    },
-    {
-      "launcher_id": "084f4ee22721b3d2caed695e3e98125d84446ff749c91eb76cd43fac006aad4d",
-      "encoded_id": "nft1pp85ac38yxea9jhdd90raxqjtkzygmlhf8y3admv6sl6cqr244xsalpxtc",
-      "name": "Plot #0378",
       "minted_at": 1686934279
     },
     {
@@ -2695,51 +997,9 @@
       "minted_at": 1686934279
     },
     {
-      "launcher_id": "2ce38aac77bbe409f85a1090e133b7939326d58659b7444234b648731dc51873",
-      "encoded_id": "nft19n3c4trhh0jqn7z6zzgwzvahjwfjd4vxtxm5gs35key8x8w9rpesuf7v9d",
-      "name": "Plot #0392",
-      "minted_at": 1686934279
-    },
-    {
-      "launcher_id": "9ba4c928d2fb25e374763a364a81001609d82e4dce60c27aaec9d33874d498c5",
-      "encoded_id": "nft1nwjvj2xjlvj7xark8gmy4qgqzcyastjdeesvy74we8fnsax5nrzs9ramx6",
-      "name": "Plot #0379",
-      "minted_at": 1686934279
-    },
-    {
-      "launcher_id": "bfc9679c6dd08a1518a3775055efc1b483b483b6643cd4aedabbb415fb604213",
-      "encoded_id": "nft1hlyk08rd6z9p2x9rwag9tm7pkjpmfqakvs7dftk6hw6pt7mqggfs9m5t2c",
-      "name": "Plot #0396",
-      "minted_at": 1686934279
-    },
-    {
-      "launcher_id": "dc5bd8d3a0a272a5178140d574257a99f4185a25417f506134b16561cf0f811a",
-      "encoded_id": "nft1m3da35aq5fe229upgr2hgft6n86psk39g9l4qcf5k9jkrnc0sydq0lyk8s",
-      "name": "Plot #0377",
-      "minted_at": 1686934279
-    },
-    {
-      "launcher_id": "0938d018eea0335346a8eea1dd8312128521995c68f9c7e6ffb1ab6e0ccdddeb",
-      "encoded_id": "nft1pyudqx8w5qe4x34ga6samqcjz2zjrx2udruu0ehlkx4kurxdmh4syu95ry",
-      "name": "Plot #0418",
-      "minted_at": 1686934446
-    },
-    {
-      "launcher_id": "159600d5b0c0a5779e6f025b02211a476a792aa515b5db2ef5c77e12ebb72682",
-      "encoded_id": "nft1zktqp4dsczjh08n0qfdsygg6ga48j249zk6akth4calp96ahy6pq8yquvc",
-      "name": "Plot #0410",
-      "minted_at": 1686934446
-    },
-    {
       "launcher_id": "221ff9bd996a5f36ce9e58f235a5facacd5a6737080a01c40eb0b36adb996f55",
       "encoded_id": "nft1yg0ln0vedf0ndn57trertf06etx45eehpq9qr3qwkzek4kueda2svlmf3l",
       "name": "Plot #0419",
-      "minted_at": 1686934446
-    },
-    {
-      "launcher_id": "751e410cb00513b1d6c0244c051ea36288a6a2a38fe734aedd513e774908fca0",
-      "encoded_id": "nft1w50yzr9sq5fmr4kqy3xq284rv2y2dg4r3lnnftka2yl8wjggljsqvv5w9n",
-      "name": "Plot #0425",
       "minted_at": 1686934446
     },
     {
@@ -2749,45 +1009,9 @@
       "minted_at": 1686934446
     },
     {
-      "launcher_id": "7ea6eda10c500a4c957e21c6f0e94124c3389e2ec5aa4bda27149be0f9474f76",
-      "encoded_id": "nft106nwmggv2q9ye9t7y8r0p62pynpn383wck4yhk38zjd7p728famqhp5gda",
-      "name": "Plot #0411",
-      "minted_at": 1686934446
-    },
-    {
-      "launcher_id": "8cf96dd0359177c45c0b66cebcb63d67c7021b3721fe7da6f7ae6887a68e613a",
-      "encoded_id": "nft13nukm5p4j9mughqtvm8ted3avlrsyxehy8l8mfhh4e5g0f5wvyaq4wxeuk",
-      "name": "Plot #0404",
-      "minted_at": 1686934446
-    },
-    {
-      "launcher_id": "bdbe32f52f79998de87320ba55d38dc068abf1da6bcde06672659c1b3a15076c",
-      "encoded_id": "nft1hklr9af00xvcm6rnyza9t5udcp52huw6d0x7qenjvkwpkws4qakqjlw78f",
-      "name": "Plot #0402",
-      "minted_at": 1686934446
-    },
-    {
-      "launcher_id": "ca16922dadb0e18d16450eea1d2131e49af20b3c67bd2b692ba6ba27f15d63a8",
-      "encoded_id": "nft1egtfytddkrsc69j9pm4p6gf3ujd0yzeuv77jk6ft56az0u2avw5qxnlf6v",
-      "name": "Plot #0409",
-      "minted_at": 1686934446
-    },
-    {
       "launcher_id": "d4140eeff20b1942423f59dfde22a2f79ec92cd50b7318c12217866800424756",
       "encoded_id": "nft16s2qamljpvv5ys3lt80aug4z770vjtx4pde33sfzz7rxsqzzgatqjxglzv",
       "name": "Plot #0408",
-      "minted_at": 1686934446
-    },
-    {
-      "launcher_id": "de12fcc3decd90074543c9de8ed9597f1dc815c94454823013ab052c61de5627",
-      "encoded_id": "nft1mcf0es77ekgqw32re80gak2e0uwus9wfg32gyvqn4vzjccw72cnsgpyrjh",
-      "name": "Plot #0405",
-      "minted_at": 1686934446
-    },
-    {
-      "launcher_id": "fa689df6ec10bd87e416c990944c4df681c1411ff5062cc6f1905a4bf8c6d487",
-      "encoded_id": "nft1lf5fmahvzz7c0eqkexgfgnzd76quzsgl75rze3h3jpdyh7xx6jrsu7kvcm",
-      "name": "Plot #0412",
       "minted_at": 1686934446
     },
     {
@@ -2797,28 +1021,10 @@
       "minted_at": 1686934613
     },
     {
-      "launcher_id": "5adf2d042fa2f2389d75e730c36b2b25701cbcf6a80e5aaf70a0043c3d69e975",
-      "encoded_id": "nft1tt0j6pp05ter38t4uucvx6ety4cpe08k4q894tms5qzrc0tfa96sdjedq5",
-      "name": "Plot #0429",
-      "minted_at": 1686934613
-    },
-    {
       "launcher_id": "a7fd1744c3da21aef36f1eb0847e8e0dc0f1ca0eeee686a0ebc531eb41f25906",
       "encoded_id": "nft15l73w3xrmgs6aum0r6cggl5wphq0rjswamngdg8tc5c7ks0jtyrqk9tge6",
       "name": "Plot #0438",
       "minted_at": 1686934613
-    },
-    {
-      "launcher_id": "aa58464c953ec5fcfa885117aa6f6f8d441dd0551e8af1a714429991ef49a21b",
-      "encoded_id": "nft14fvyvny48mzle75g2yt65mm034zpm5z4r690rfc5g2verm6f5gdsfs5dgc",
-      "name": "Plot #0430",
-      "minted_at": 1686934613
-    },
-    {
-      "launcher_id": "0f25db60d28eec735bb87804a499a784fc5213148e9de07ae094e8565360cafa",
-      "encoded_id": "nft1pujakcxj3mk8xkac0qz2fxd8sn79yyc536w7q7hqjn59v5mqetaqc02vgk",
-      "name": "Plot #0461",
-      "minted_at": 1686934780
     },
     {
       "launcher_id": "1157ed70e2a40d5a8f1915a4f77f94045a9b0fc53d5d3245174d5a090eef313a",
@@ -2833,12 +1039,6 @@
       "minted_at": 1686934780
     },
     {
-      "launcher_id": "7e4a6e2e4079a5acce9e6ac829c81ed24235738f46a33a084ac61dc49b6c17f7",
-      "encoded_id": "nft10e9xutjq0xj6en57dtyznjq76fpr2uu0g63n5zz2ccwufxmvzlmskz46hm",
-      "name": "Plot #0471",
-      "minted_at": 1686934780
-    },
-    {
       "launcher_id": "9321df549de6efdb4a2342d77feb7d0190264deb815113ba2e8a765fe987b194",
       "encoded_id": "nft1jvsa74yaumhakj3rgtthl6maqxgzvn0ts9g38w3w3fm9l6v8kx2qdlc74s",
       "name": "Plot #0473",
@@ -2848,24 +1048,6 @@
       "launcher_id": "bf8a66d3b6545e0e0f9d1db053b08bb41168662343b4c8a081d9eae6e9913c83",
       "encoded_id": "nft1h79xd5ak230quruarkc98vytksgkse3rgw6v3gypm84wd6v38jpsy9rw8w",
       "name": "Plot #0472",
-      "minted_at": 1686934780
-    },
-    {
-      "launcher_id": "c8f0b7ef67e0537ee06e8df7cc3b705c9b96777da34a5cf12d2e295ac2c99d1a",
-      "encoded_id": "nft1erct0mm8upfhacrw3hmucwmstjdevama5d99eufd9c544skfn5dqepvjm9",
-      "name": "Plot #0468",
-      "minted_at": 1686934780
-    },
-    {
-      "launcher_id": "cb895b031d580c3a7cff5b79807cc44108f7073a182602d779c8fdf85b8e28e4",
-      "encoded_id": "nft1ewy4kqcatqxr5l8ltducqlxygyy0wpe6rqnq94meer7lskuw9rjqrywtwr",
-      "name": "Plot #0466",
-      "minted_at": 1686934780
-    },
-    {
-      "launcher_id": "d858d58e17bd2dfce8478574dde6dcbc3f1d9e4c4455efeafad7b39bfff094dc",
-      "encoded_id": "nft1mpvdtrshh5kle6z8s46dmekuhsl3m8jvg327l6h667eehllsjnwqjn5ejx",
-      "name": "Plot #0455",
       "minted_at": 1686934780
     },
     {
@@ -2887,54 +1069,6 @@
       "minted_at": 1686934942
     },
     {
-      "launcher_id": "3a97ea5013607b5943019077737f22c5a616c81a2e7c0ae25147bcaa65f30dcf",
-      "encoded_id": "nft182t755qnvpa4jscpjpmhxlezcknpdjq69e7q4cj3g7725e0nph8s3vxkch",
-      "name": "Plot #0494",
-      "minted_at": 1686934942
-    },
-    {
-      "launcher_id": "4c69a029fa50b5b40101eb58f48ca396581a14d4ab09009fa6017090643f4ff1",
-      "encoded_id": "nft1f356q2062z6mgqgpadv0fr9rjevp59x54vysp8axq9cfqeplflcskrhw8v",
-      "name": "Plot #0492",
-      "minted_at": 1686934942
-    },
-    {
-      "launcher_id": "540d327c1f2d8d0312879ad819a93df7bc351378f9c61c4d04b7ec7686da3f2d",
-      "encoded_id": "nft12sxnylql9kxsxy58ntvpn2fa777r2ymcl8rpcngyklk8dpk68ukswult9j",
-      "name": "Plot #0490",
-      "minted_at": 1686934942
-    },
-    {
-      "launcher_id": "d23534cb84f53829fb5dce0215d1f0adafb97a01647737203e298918c628fb3c",
-      "encoded_id": "nft16g6nfjuy75uzn76aecppt50s4khmj7spv3mnwgp79xy3333glv7qxau07l",
-      "name": "Plot #0491",
-      "minted_at": 1686934942
-    },
-    {
-      "launcher_id": "debf995cf3168e26e9db3b354666c64794f6193d330f3629c353edf208b8734b",
-      "encoded_id": "nft1m6lejh8nz68zd6wm8v65vekxg720vxfaxv8nv2wr20klyz9cwd9snvrk50",
-      "name": "Plot #0499",
-      "minted_at": 1686934942
-    },
-    {
-      "launcher_id": "e4744f345ab26f5a49bc9b6c09d95c7a7bcb3481f68556241cf27b85a69de980",
-      "encoded_id": "nft1u36y7dz6kfh45jdundkqnk2u0faukdyp76z4vfqu7factf5aaxqqg00e2l",
-      "name": "Plot #0489",
-      "minted_at": 1686934942
-    },
-    {
-      "launcher_id": "fc5f73f325f69d5f3733c39f4c3cb365aa1ee7546021a0635ed10c83943ac065",
-      "encoded_id": "nft1l30h8ue976w47dencw05c09nvk4pae65vqs6qc676yxg89p6cpjsmvnsxw",
-      "name": "Plot #0493",
-      "minted_at": 1686934942
-    },
-    {
-      "launcher_id": "012d1a5c5edfbca3e61de8c9621c2573651870a21dfc66eadd6f552b2b777376",
-      "encoded_id": "nft1qyk35hz7m7728esaaryky8p9wdj3su9zrh7xd6kada2jk2mhwdmqfezkwl",
-      "name": "Plot #0503",
-      "minted_at": 1686935079
-    },
-    {
       "launcher_id": "6bd95a552af9af7d80702ef59b10dd0105ee591cf17f2686b5f181fd4b259797",
       "encoded_id": "nft1d0v454f2lxhhmqrs9m6ekyxaqyz7ukgu79ljdp447xql6je9j7tsfpr43e",
       "name": "Plot #0507",
@@ -2947,40 +1081,10 @@
       "minted_at": 1686935079
     },
     {
-      "launcher_id": "83fb66f86db1571106828cd132996197975136aff95dcb48f94d433fe38bbdbf",
-      "encoded_id": "nft1s0akd7rdk9t3zp5z3ngn9xtpj7t4zd40l9wukj8ef4pnlcuthklsgksyl7",
-      "name": "Plot #0519",
-      "minted_at": 1686935079
-    },
-    {
-      "launcher_id": "ac6d372b611cbce1cc668207ed428afdbf71cfe11e51b89634f8730db081595d",
-      "encoded_id": "nft143knw2mprj7wrnrxsgr76s52lklhrnlpregm3935lpesmvypt9ws86d6xk",
-      "name": "Plot #0501",
-      "minted_at": 1686935079
-    },
-    {
-      "launcher_id": "bbe6d4e22b38db43012b04b977a431ca9f314772003eb9da10de9aca469feebe",
-      "encoded_id": "nft1h0ndfc3t8rd5xqftqjuh0fp3e20nz3mjqqltnkssm6dv535la6lqrhxwtl",
-      "name": "Plot #0514",
-      "minted_at": 1686935079
-    },
-    {
-      "launcher_id": "de1804fcd43e54744df6c5655936af11d3604c40bbf20c8051c9b241b9960cf5",
-      "encoded_id": "nft1mcvqflx58e28gn0kc4j4jd40z8fkqnzqh0eqeqz3exeyrwvkpn6sg6phr8",
-      "name": "Plot #0520",
-      "minted_at": 1686935079
-    },
-    {
       "launcher_id": "e72cc43b5f215d52dced7b67cb77a31fecff267d73b4ebb6ee858be4f5fc4db8",
       "encoded_id": "nft1uukvgw6ly9w49h8d0dnukaarrlk07fnaww6whdhwsk97fa0ufkuqt547m2",
       "name": "Plot #0504",
       "minted_at": 1686935079
-    },
-    {
-      "launcher_id": "056174ddd14e5c5936013d6503fc2f177bdaf869b83a2d1d1dc1374ecea52b20",
-      "encoded_id": "nft1q4shfhw3few9jdsp84js8lp0zaaa47rfhqaz68gacym5an499vsq47f4w0",
-      "name": "Plot #0550",
-      "minted_at": 1686935252
     },
     {
       "launcher_id": "16a70fdafe8a5d9bc8f5c6b4875ab4dcbb9440762877192ce7cb69f41acddbd5",
@@ -3007,28 +1111,10 @@
       "minted_at": 1686935252
     },
     {
-      "launcher_id": "a97cd788a5f38b6f8b0ff9de1d0677ecb5468b34986ad2a35e65698206ea1609",
-      "encoded_id": "nft1497d0z997w9klzc0l80p6pnhaj65dze5np4d9g67v45cyph2zcys7gg95y",
-      "name": "Plot #0536",
-      "minted_at": 1686935252
-    },
-    {
       "launcher_id": "c83c6c727b399741ba776ce98596747394ea095fe9db424ea65cd82f3323dd90",
       "encoded_id": "nft1eq7xcunm8xt5rwnhdn5ct9n5ww2w5z2la8d5yn4xtnvz7vermkgqszhwym",
       "name": "Plot #0545",
       "minted_at": 1686935252
-    },
-    {
-      "launcher_id": "ecbcfdc687be74795c068c39f9847db52c9b92ad6b2e8cee2c41b752ea95c49e",
-      "encoded_id": "nft1aj70m358he68jhqx3sulnprak5kfhy4ddvhgem3vgxm49654cj0qt6zadm",
-      "name": "Plot #0549",
-      "minted_at": 1686935252
-    },
-    {
-      "launcher_id": "135bc401394c381e4608f7528860ccd44bd64991f655de82daeb7b6a7be82af4",
-      "encoded_id": "nft1zddugqfefsupu3sg7afgscxv639avjv37e2aaqk6adak57lg9t6qlnf3p8",
-      "name": "Plot #0572",
-      "minted_at": 1686935410
     },
     {
       "launcher_id": "24a146239e079c51849eea6557f1764db82eae8cdb26c5fd7bc9c50c28849910",
@@ -3040,12 +1126,6 @@
       "launcher_id": "55a7ef19fd6f3cb61c8a40a88790393176d21cc46e83190df927c636a101bcc0",
       "encoded_id": "nft12kn77x0adu7tv8y2gz5g0ypex9mdy8xyd6p3jr0eylrrdggphnqq8afggn",
       "name": "Plot #0569",
-      "minted_at": 1686935410
-    },
-    {
-      "launcher_id": "5b91cbbf9977edeef435bba64fb708f73f5ef6d39dcaeb237219c4797419bdd1",
-      "encoded_id": "nft1twguh0uewlk7aap4hwnyldcg7ul4aaknnh9wkgmjr8z8jaqehhgscvdjk4",
-      "name": "Plot #0561",
       "minted_at": 1686935410
     },
     {
@@ -3067,39 +1147,9 @@
       "minted_at": 1686935410
     },
     {
-      "launcher_id": "034e2cc5f3a53a3dd3c88e6378a57815b15b39398422c01537738d7543409c42",
-      "encoded_id": "nft1qd8ze30n55arm57g3e3h3ftczkc4kwfess3vq9fhwwxh2s6qn3pq7dd00q",
-      "name": "Plot #0591",
-      "minted_at": 1686935557
-    },
-    {
-      "launcher_id": "0c90da2ef7d0dc1514e394989d9bb5fe6e74225f96d1b56e9ce0c13ab954bcba",
-      "encoded_id": "nft1pjgd5thh6rwp298rjjvfmxa4leh8ggjljmgm2m5uurqn4w25hjaq4cer9d",
-      "name": "Plot #0600",
-      "minted_at": 1686935557
-    },
-    {
       "launcher_id": "217877533ee7fa31b6e7a2838064896545d0a47e91cfad37982f187f095e5888",
       "encoded_id": "nft1y9u8w5e7ularrdh852pcqeyfv4zapfr7j8866duc9uv87z27tzyqtp2v6d",
       "name": "Plot #0576",
-      "minted_at": 1686935557
-    },
-    {
-      "launcher_id": "4b35c44de6a1a4a3e94344d181b47251c203f845be360fdab85e83f0b82af0ef",
-      "encoded_id": "nft1fv6ugn0x5xj2862rgngcrdrj28pq87z9hcmqlk4ct6plpwp27rhsvnrnrz",
-      "name": "Plot #0596",
-      "minted_at": 1686935557
-    },
-    {
-      "launcher_id": "686306cfff671bace879309b09f1001276d3c306d8e41b2a0229f4d2fd24117e",
-      "encoded_id": "nft1dp3sdnllvud6e6rexzdsnugqzfmd8scxmrjpk2sz986d9lfyz9lqk6ehj7",
-      "name": "Plot #0581",
-      "minted_at": 1686935557
-    },
-    {
-      "launcher_id": "95733d3ce05f9c56e3c45644831b3790988726f32d7740129e0a3ac23ab63b51",
-      "encoded_id": "nft1j4en608qt7w9dc7y2ezgxxehjzvgwfhn94m5qy57pgavyw4k8dgscx9k0c",
-      "name": "Plot #0589",
       "minted_at": 1686935557
     },
     {
@@ -3115,57 +1165,9 @@
       "minted_at": 1686935557
     },
     {
-      "launcher_id": "dbd94370e8166013160b57d880ab3b77efe7949549e4a86c17a40f3f07a3dc8b",
-      "encoded_id": "nft1m0v5xu8gzespx9st2lvgp2emwlh709y4f8j2smqh5s8n7parmj9s83utg3",
-      "name": "Plot #0577",
-      "minted_at": 1686935557
-    },
-    {
-      "launcher_id": "ea38ac78a6c4a0ec36e275d35eab36932c0ae11a25647fe786677ff76317707b",
-      "encoded_id": "nft1agu2c79xcjswcdhzwhf4a2ekjvkq4cg6y4j8leuxvallwcchwpasvueyg7",
-      "name": "Plot #0594",
-      "minted_at": 1686935557
-    },
-    {
-      "launcher_id": "fdab6b82e6aff5edca619b58ca7ab973aa03401084e3e237a1ca547e8981a60e",
-      "encoded_id": "nft1lk4khqhx4l67mjnpndvv574eww4qxsqssn37ydapef28azvp5c8q3srq99",
-      "name": "Plot #0580",
-      "minted_at": 1686935557
-    },
-    {
       "launcher_id": "065f0097c6ae3e78a8b0d872d32586815223a151c7f405b57fa0398d71d4849c",
       "encoded_id": "nft1qe0sp97x4cl8329smpedxfvxs9fz8g23cl6qtdtl5quc6uw5sjwquqmmxt",
       "name": "Plot #0614",
-      "minted_at": 1686935747
-    },
-    {
-      "launcher_id": "09437d9a17c5fba602c583ac59e34f3f514e8c399f39cf25ed8066de0648fac7",
-      "encoded_id": "nft1p9phmxshcha6vqk9swk9nc608ag5arpenuuu7f0dspndupjgltrs5uq22m",
-      "name": "Plot #0615",
-      "minted_at": 1686935747
-    },
-    {
-      "launcher_id": "0e917a39029bdababaf0b8d97c30f6e85b398580a3d6302fd44384bbcae69026",
-      "encoded_id": "nft1p6gh5wgzn0dt4whshrvhcv8kapdnnpvq50trqt75gwzthjhxjqnqfz6pmu",
-      "name": "Plot #0621",
-      "minted_at": 1686935747
-    },
-    {
-      "launcher_id": "0f4b7c204763948695bd2f1ee8988c67b6c55ffc2e179d5494c1524d83d0721c",
-      "encoded_id": "nft1pa9hcgz8vw2gd9da9u0w3xyvv7mv2hlu9cte64y5c9fymq7swgwq9xcusu",
-      "name": "Plot #0603",
-      "minted_at": 1686935747
-    },
-    {
-      "launcher_id": "2f2dbddf08b35abaad5afb8f51967d46385ad4c6bc7c0b9006fc66f87be3eb69",
-      "encoded_id": "nft19ukmmhcgkddt4t26lw84r9nagcu944xxh37qhyqxl3n0s7lrad5sregqq3",
-      "name": "Plot #0608",
-      "minted_at": 1686935747
-    },
-    {
-      "launcher_id": "547cc12af6eeb16234067e2a1c49d105bf8c5b6fadec7bc3eeb2edfd712cd9aa",
-      "encoded_id": "nft1237vz2hka6ckydqx0c4pcjw3qklcckm04hk8hslwktkl6ufvmx4q94a2pz",
-      "name": "Plot #0606",
       "minted_at": 1686935747
     },
     {
@@ -3175,57 +1177,15 @@
       "minted_at": 1686935747
     },
     {
-      "launcher_id": "7bf5158f3675ab9cca13514819ac5be3720bb945fad7c0298d5beaed4574e841",
-      "encoded_id": "nft10063trekwk4eejsn29ypntzmudeqhw29lttuq2vdt04w63t5apqsjtk46g",
-      "name": "Plot #0612",
-      "minted_at": 1686935747
-    },
-    {
-      "launcher_id": "a4ba244743f3ded5fb7d975053b2724816e89d61c134a590cfd9dd7982cfd02e",
-      "encoded_id": "nft15jazg36r700dt7majag98vnjfqtw38tpcy62tyx0m8whnqk06qhqd9f0m0",
-      "name": "Plot #0607",
-      "minted_at": 1686935747
-    },
-    {
-      "launcher_id": "a9fd494542c57766eebd6ddddf11ceb80526dc7e606409b2a7ffa2ef83346a22",
-      "encoded_id": "nft14875j32zc4mkdm4adhwa7ywwhqzjdhr7vpjqnv48l73wlqe5dg3q6q44ps",
-      "name": "Plot #0620",
-      "minted_at": 1686935747
-    },
-    {
       "launcher_id": "c0f9f2d65cd672918b1977637c48124457dd743b79579907947375426ae758b2",
       "encoded_id": "nft1crul94ju6eefrzcewa3hcjqjg3ta6apm09tejpu5wd65y6h8tzeqf6wszv",
       "name": "Plot #0625",
       "minted_at": 1686935747
     },
     {
-      "launcher_id": "2ca59778fca0d54f16d96a174851bc2a509d19f517842b37bf6b64fd29fce249",
-      "encoded_id": "nft19jjew78u5r2579kedgt5s5du9fgf6x04z7zzkdalddj0620uufyswt4tgz",
-      "name": "Plot #0647",
-      "minted_at": 1686935966
-    },
-    {
-      "launcher_id": "41148ea34f8fc411be65c2a6efc60650e174c4ca1ee986eea2e7ac01e827d556",
-      "encoded_id": "nft1gy2gag603lzpr0n9c2nwl3sx2rshf3x2rm5cdm4zu7kqr6p864tqzps262",
-      "name": "Plot #0628",
-      "minted_at": 1686935966
-    },
-    {
       "launcher_id": "5eba64a22a82b9091007e75163f8c1d5a8e6da6840b2ffb01778905d51a2e51b",
       "encoded_id": "nft1t6axfg32s2usjyq8uagk87xp6k5wdknggze0lvqh0zg965dzu5ds59x5l7",
       "name": "Plot #0636",
-      "minted_at": 1686935966
-    },
-    {
-      "launcher_id": "66f62a6788e994cc587c1e2b858ef1bacd956bc200084f3d34ef7581646ac9ae",
-      "encoded_id": "nft1vmmz5eugax2vckrurc4ctrh3htxe267zqqyy70f5aa6czer2exhqku6xl0",
-      "name": "Plot #0631",
-      "minted_at": 1686935966
-    },
-    {
-      "launcher_id": "87c99e7a2a14c396032f1bb9a05833875915421ead5ead950c273953cedbc1fd",
-      "encoded_id": "nft1slyeu732znpevqe0rwu6qkpnsav32ss74402m9gvyuu48nkmc87sn7dmyc",
-      "name": "Plot #0643",
       "minted_at": 1686935966
     },
     {
@@ -3235,21 +1195,9 @@
       "minted_at": 1686935966
     },
     {
-      "launcher_id": "ba48a321c8504a08b34df428116a6effaa91ecb8a92fd58d04877ad0a09d2566",
-      "encoded_id": "nft1hfy2xgwg2p9q3v6d7s5pz6nwl74frm9c4yhatrgysaadpgyay4nqz9te0s",
-      "name": "Plot #0633",
-      "minted_at": 1686935966
-    },
-    {
       "launcher_id": "d27ea178dfa26828459c784cd0142672f264734ade8eda2d629d3d1d95fd68d6",
       "encoded_id": "nft16fl2z7xl5f5zs3vu0pxdq9pxwtexgu62m68d5ttzn573m90adrtqgvpk0l",
       "name": "Plot #0645",
-      "minted_at": 1686935966
-    },
-    {
-      "launcher_id": "d8b491dba7817a5abe2ddd4e06389f3222abcb844138b0e4958c058bd19df178",
-      "encoded_id": "nft1mz6frka8s9a9403dm48qvwylxg32hjuygyutpey43szch5va79uqnkn680",
-      "name": "Plot #0627",
       "minted_at": 1686935966
     },
     {
@@ -3265,51 +1213,15 @@
       "minted_at": 1686936126
     },
     {
-      "launcher_id": "1797e0de82dcfcffc4eefc45e8789eb9c7014322af7ff10afb5b1949c539dfd7",
-      "encoded_id": "nft1z7t7ph5zmn70l38wl3z7s7y7h8rszsez4allzzhmtvv5n3femltsckagzs",
-      "name": "Plot #0667",
-      "minted_at": 1686936126
-    },
-    {
-      "launcher_id": "52667db29f2dd9c85b047e6787444d04b6ffcbd5957970b24c1360183dc5d7f5",
-      "encoded_id": "nft12fn8mv5l9hvuskcy0encw3zdqjm0lj74j4uhpvjvzdsps0w96l6sek9f5m",
-      "name": "Plot #0653",
-      "minted_at": 1686936126
-    },
-    {
       "launcher_id": "ef77d6c75116dfa3c68e96b7d4c3f322e03da351fe9951381ba829c664dc3a5d",
       "encoded_id": "nft1aamad363zm06835wj6mafslnytsrmg63l6v4zwqm4q5uvexu8fwsr6ugvj",
       "name": "Plot #0657",
       "minted_at": 1686936126
     },
     {
-      "launcher_id": "fd4eed99b48d9416224ea1e7dfd346851b8e438c20d96b5d3140cc50b9cbf1d7",
-      "encoded_id": "nft1l48wmxd53k2pvgjw58nal56xs5dcusuvyrvkkhf3grx9pwwt78tsx6twdj",
-      "name": "Plot #0673",
-      "minted_at": 1686936126
-    },
-    {
-      "launcher_id": "fe08667973ab9ea101f12bc13addc909d3191dff6a9a4cadc5b3360b7166f468",
-      "encoded_id": "nft1lcyxv7tn4w02zq0390qn4hwfp8f3j80ld2dyetw9kvmqkutx735q0t3udp",
-      "name": "Plot #0662",
-      "minted_at": 1686936126
-    },
-    {
       "launcher_id": "341be3d3618f6c59bb3519a4f47a3a7b34e12a083a9451ad29ee279c4f08c170",
       "encoded_id": "nft1xsd785mp3ak9nwe4rxj0g7360v6wz2sg8229rtffacnecncgc9cqwmdal5",
       "name": "Plot #0694",
-      "minted_at": 1686936323
-    },
-    {
-      "launcher_id": "3fbfdfb6bda2ac569167fff97f481d410d6f70dad4127aa8f182122379159fbe",
-      "encoded_id": "nft187lald4a52k9dyt8lluh7jqagyxk7ux66sf84283sgfzx7g4n7lq5sln5c",
-      "name": "Plot #0676",
-      "minted_at": 1686936323
-    },
-    {
-      "launcher_id": "3fe8b2b51ab16139c43b027b3522e0d0d3c99ba644c513630b493e8af64bd98b",
-      "encoded_id": "nft18l5t9dg6k9snn3pmqfan2ghq6rfunxaxgnz3xcctfylg4ajtmx9smdc4rs",
-      "name": "Plot #0679",
       "minted_at": 1686936323
     },
     {
@@ -3322,12 +1234,6 @@
       "launcher_id": "86d8f44c2b4942326da632a7df2bfc2ebba5afdfe713bda3ecfd95170f276a3c",
       "encoded_id": "nft1smv0gnptf9prymdxx2na72lu96a6tt7luufmmglvlk23wre8dg7qvl58gr",
       "name": "Plot #0685",
-      "minted_at": 1686936323
-    },
-    {
-      "launcher_id": "b58fe0331ab050c6122990acb1d8dcb29639e8869c1afdccd9d04744b00be448",
-      "encoded_id": "nft1kk87qvc6kpgvvy3fjzktrkxuk2trn6yxnsd0mnxe6pr5fvqtu3yqdfjxs6",
-      "name": "Plot #0699",
       "minted_at": 1686936323
     },
     {
@@ -3349,12 +1255,6 @@
       "minted_at": 1686936323
     },
     {
-      "launcher_id": "f9b62e5ae78628527583da5418231cb9b54ea0f1a8cde62fd4e5d9dacb975396",
-      "encoded_id": "nft1lxmzukh8sc59yavrmf2psgcuhx65ag834rx7vt75uhva4juh2wtq92k40p",
-      "name": "Plot #0696",
-      "minted_at": 1686936323
-    },
-    {
       "launcher_id": "453fde696ddc57140437b6900dbca897ed09dd60667991212b439a44dd66d9d1",
       "encoded_id": "nft1g5lau6tdm3t3gpphk6gqm09gjlksnhtqveuezgftgwdyfhtxm8gsv3e5ly",
       "name": "Plot #0703",
@@ -3364,12 +1264,6 @@
       "launcher_id": "4eefc39d02c26b38542d2d693684e8c527219b6c6cf391e928d2d2c7fd0cdb7b",
       "encoded_id": "nft1fmhu88gzcf4ns4pd945ndp8gc5njrxmvdneer6fg6tfv0lgvmdasucjurs",
       "name": "Plot #0701",
-      "minted_at": 1686936472
-    },
-    {
-      "launcher_id": "7935f4c8f586cd925a8251bc3810d3df5215d401012bfdd6ec08633e9217dfb1",
-      "encoded_id": "nft10y6lfj84smxeyk5z2x7rsyxnmafpt4qpqy4lm4hvpp3nayshm7cs9rmzfx",
-      "name": "Plot #0719",
       "minted_at": 1686936472
     },
     {
@@ -3383,42 +1277,6 @@
       "encoded_id": "nft173dg7wk2fxwhe5dcsv3nl7hral49uuf40t6e3kdnj84y6myhldysy7c0tw",
       "name": "Plot #0705",
       "minted_at": 1686936472
-    },
-    {
-      "launcher_id": "f67c3d1c37addd5f14023ecc72696d6bf4b37c5645b026ba8abc05ab3d6da862",
-      "encoded_id": "nft17e7r68ph4hw479qz8mx8y6tdd06txlzkgkczdw52hsz6k0td4p3qzaupqq",
-      "name": "Plot #0713",
-      "minted_at": 1686936472
-    },
-    {
-      "launcher_id": "f7c5e8e5eaec35e17c090310e103343e49ea07e5eb8bb6874d05142b4572bc5b",
-      "encoded_id": "nft17lz73e02as67zlqfqvgwzqe58ey75pl9aw9mdp6dq52zk3tjh3dsam895d",
-      "name": "Plot #0714",
-      "minted_at": 1686936472
-    },
-    {
-      "launcher_id": "094748343379abaa739cbfa5d11f0790ed9040a33f43c15b7a12cb86cb2ecfd4",
-      "encoded_id": "nft1p9r5sdpn0x465uuuh7jaz8c8jrkeqs9r8apuzkm6zt9cdjewel2qfgmpv4",
-      "name": "Plot #0737",
-      "minted_at": 1686936659
-    },
-    {
-      "launcher_id": "16e2dca508b0631f57eb812f0247dc4b6a386ba9c076aad0e257c31f655c210a",
-      "encoded_id": "nft1zm3defggkp3374ltsyhsy37ufd4rs6afcpm2458z2lp37e2uyy9qaqwyfc",
-      "name": "Plot #0733",
-      "minted_at": 1686936659
-    },
-    {
-      "launcher_id": "3e5b469444330d1657cc7da07c67c90ff035f195385645103d864b4f01c0a26a",
-      "encoded_id": "nft18ed5d9zyxvx3v47v0ks8ce7fplcrtuv48pty2ypase957qwq5f4q5pnw39",
-      "name": "Plot #0746",
-      "minted_at": 1686936659
-    },
-    {
-      "launcher_id": "4ac49550c3a71fb54d1aa8153e94dc68c2b33123c7294f2a9a861925bb26945c",
-      "encoded_id": "nft1ftzf25xr5u0m2ng64q2na9xudrptxvfrcu557256scvjtwexj3wqzh4jvd",
-      "name": "Plot #0739",
-      "minted_at": 1686936659
     },
     {
       "launcher_id": "69f6da8ca153688414223859d7fa9d42398b6c3e678632ae233a0572700cce08",
@@ -3439,18 +1297,6 @@
       "minted_at": 1686936659
     },
     {
-      "launcher_id": "bf4b1f5292ecc2140a0febcf66e59c197f87b3ab745f41168d204439d81ba4c8",
-      "encoded_id": "nft1ha93755janppgzs0a08kdevur9lc0vatw305z95dypzrnkqm5nyqxhfa9f",
-      "name": "Plot #0734",
-      "minted_at": 1686936659
-    },
-    {
-      "launcher_id": "cb92dafd3e79ca77f34e64f61b01c4811b814608ea28f4cd7bd6e9f35824d2e4",
-      "encoded_id": "nft1ewfd4lf708980u6wvnmpkqwysydcz3sgag50fntm6m5lxkpy6tjqtdmc56",
-      "name": "Plot #0726",
-      "minted_at": 1686936659
-    },
-    {
       "launcher_id": "f913200ffc5a7d0a1509df782d95a840862bd3b5d7de0e6e60b5a2502e0caad3",
       "encoded_id": "nft1lyfjqrlutf7s59gfmauzm9dggzrzh5a46l0qumnqkk39qtsv4tfs7vdpfx",
       "name": "Plot #0747",
@@ -3460,54 +1306,6 @@
       "launcher_id": "00912214b8608e3c8a4964f4ea35d7176b923ec76ee5bee7952ed7216d333b7a",
       "encoded_id": "nft1qzgjy99cvz8rezjfvn6w5dwhza4ey0k8dmjmaeu49mtjzmfn8daq20pt5l",
       "name": "Plot #0766",
-      "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "05a36640939255832b20258a429b25c1d5d894cd19ec4e9e9cfab366615e8743",
-      "encoded_id": "nft1qk3kvsynjf2cx2eqyk9y9xe9c82a39xdr8kya85ul2ekvc27sapslgqynw",
-      "name": "Plot #0773",
-      "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "3b9727ccf2973aef944c554cad73f9a921bf5da67ecf8ddd7d03bf7743c342fe",
-      "encoded_id": "nft18wtj0n8jjuawl9zv24x26ule4ysm7hdx0m8cmhtaqwlhws7rgtlqu6v50w",
-      "name": "Plot #0761",
-      "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "4f53da5df19f8cc89ee763fbc5ee2a0b4d8c05f4f6dbf1d9aaa4815a6a4ac392",
-      "encoded_id": "nft1fafa5h03n7xv38h8v0autm32pdxccp057mdlrkd25jq456j2cwfq9s5gaz",
-      "name": "Plot #0769",
-      "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "6e71ba7166c388c80fe16c43e7148924bdb79b036a6c7f3c1c55715393e1d07f",
-      "encoded_id": "nft1decm5utxcwyvsrlpd3p7w9yfyj7m0xcrdfk870qu24c48ylp6plsxu9may",
-      "name": "Plot #0760",
-      "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "b8dcc921bac15772ae728e73dc30bfe8e8d058ecf8383f2374dfb0fa7bdf737e",
-      "encoded_id": "nft1hrwvjgd6c9th9tnj3eeacv9lar5dqk8vlqur7gm5m7c0577lwdlqcnt943",
-      "name": "Plot #0759",
-      "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "c1b8aa634c75f425ccac33bdee5eb79e86d70637a50890a55f9fe889ad5cd40e",
-      "encoded_id": "nft1cxu25c6vwh6ztn9vxw77uh4hn6rdwp3h55yfpf2lnl5gnt2u6s8qypm2vr",
-      "name": "Plot #0774",
-      "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "c2b5a93609f79f6eea5e8af21ca0c3693c910b0c08493f5ae3e4f85948750ff3",
-      "encoded_id": "nft1c266jdsf770ka6j73tepegxrdy7fzzcvppyn7khrunu9jjr4plesx2j70c",
-      "name": "Plot #0772",
-      "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "d3b5b33190f160e23e7db3d5aa4c6065c977878b5b1706416dd67f27397998fb",
-      "encoded_id": "nft16w6mxvvs79swy0nak0265nrqvhyh0puttvtsvstd6eljwwtenras26aler",
-      "name": "Plot #0768",
       "minted_at": 1686936823
     },
     {
@@ -3523,22 +1321,10 @@
       "minted_at": 1686936823
     },
     {
-      "launcher_id": "e592579e36ed3ac478d66cfe90b0315cc4c904323b23cdf8fe3540f02ea1ed0b",
-      "encoded_id": "nft1ukf9083ka5avg7xkdnlfpvp3tnzvjppj8v3um787x4q0qt4pa59s2yl2pn",
-      "name": "Plot #0767",
-      "minted_at": 1686936823
-    },
-    {
       "launcher_id": "f0e93d889763bc26529ac4f95b9ab4d3f02037673099be4d2a70ed07a36afd0d",
       "encoded_id": "nft17r5nmzyhvw7zv556cnu4hx4560czqdm8xzvmunf2wrks0gm2l5xsn3pa6g",
       "name": "Plot #0753",
       "minted_at": 1686936823
-    },
-    {
-      "launcher_id": "2830679a281a490b861093ef39003dee53df1e4ac3c13d311cf9e9d82b86cdba",
-      "encoded_id": "nft19qcx0x3grfyshpssj0hnjqpaaefa78j2c0qn6vgul85as2uxekaqwwe4rd",
-      "name": "Plot #0790",
-      "minted_at": 1686937010
     },
     {
       "launcher_id": "28f30e6970723690865a43d85d949ddc798274b68a00165e5c853c69908462fb",
@@ -3559,12 +1345,6 @@
       "minted_at": 1686937010
     },
     {
-      "launcher_id": "879ef458381c7f9973a5167ea88eea8acacc124afa52bbd4ddcd650bd95ba34f",
-      "encoded_id": "nft1s700gkpcr3lejua9zel23rh23t9vcyj2lffth4xae4jshk2m5d8snaerkt",
-      "name": "Plot #0793",
-      "minted_at": 1686937010
-    },
-    {
       "launcher_id": "8a713c1b126d1e634e3ee2747572f15315616f72cfddacef826618d921647231",
       "encoded_id": "nft13fcncxcjd50xxn37uf682uh32v2kzmmjelw6emuzvcvdjgtywgcsckm35r",
       "name": "Plot #0776",
@@ -3574,12 +1354,6 @@
       "launcher_id": "8af14cd5ae59cb6582b87cf684c779e4042d863f526746b2fb17b7510fbabf8b",
       "encoded_id": "nft13tc5e4dwt89ktq4c0nmgf3meuszzmp3l2fn5dvhmz7m4zra6h79s82n365",
       "name": "Plot #0794",
-      "minted_at": 1686937010
-    },
-    {
-      "launcher_id": "a16473757a9456b80af644effdeb68c1c48f7ca22195659f2c4d8e721199a065",
-      "encoded_id": "nft159j8xat6j3ttszhkgnhlm6mgc8zg7l9zyx2kt8evfk88yyve5pjs3evla8",
-      "name": "Plot #0777",
       "minted_at": 1686937010
     },
     {
@@ -3601,57 +1375,9 @@
       "minted_at": 1686937010
     },
     {
-      "launcher_id": "0c85c5bafd64272713a7c7a74734f18c8de62f48de9aa61416a32e321fa75966",
-      "encoded_id": "nft1pjzutwhavsnjwya8c7n5wd833jx7vt6gm6d2v9qk5vhry8a8t9nq59r2pl",
-      "name": "Plot #0812",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "0db5a5564afb912c4ce76d0a8a7788ac42d0dc65ab204373c66e36eed13c3cf7",
-      "encoded_id": "nft1pk6624j2lwgjcn88d59g5aug43pdphr94vsyxu7xdcmwa5fu8nmsqhjrz9",
-      "name": "Plot #0820",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "0fa41e308f6bb1997eccbab3b7b406c8ac3910423c25339bae95b3b8cb1db8be",
-      "encoded_id": "nft1p7jpuvy0dwcejlkvh2em0dqxezkrjyzz8sjn8xawjkem3jcahzlqt2gawu",
-      "name": "Plot #0822",
-      "minted_at": 1686937143
-    },
-    {
       "launcher_id": "163a4813309d65169e945f335e5b2a15c80b36220857f2c82ae0cbaec3d7c2c1",
       "encoded_id": "nft1zcaysyesn4j3d855tue4uke2zhyqkd3zpptl9jp2ur96as7hctqsyvf5qj",
       "name": "Plot #0802",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "2909bc3514ea75227a32db9f089668167606e5e53e71fd7ba94a33be6ee94ff5",
-      "encoded_id": "nft19yymcdg5af6jy73jmw0s39ngzemqde098ecl67affgemumhffl6strdcqw",
-      "name": "Plot #0824",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "61acd54de3c1b40e2c3f0e52410c2f148203c66780acdf7d6336a22b89035091",
-      "encoded_id": "nft1vxkd2n0rcx6qutplpefyzrp0zjpq83n8szkd7ltrx63zhzgr2zgsx7etge",
-      "name": "Plot #0819",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "6873bf72a552e48da90d9e0629052ceb5a7fffb93fa03550287c1fe06a4c72eb",
-      "encoded_id": "nft1dpem7u492tjgm2gdncrzjpfvadd8llae87sr25pg0s07q6jvwt4sme6u58",
-      "name": "Plot #0808",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "7ebc8881730d2baf77247cf3d77fb91e2b7f2a0b9a31e4d981bdd04e943d218e",
-      "encoded_id": "nft1067g3qtnp5467aey0neawlaerc4h72stngc7fkvphhgya9payx8qy5dhc3",
-      "name": "Plot #0810",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "a5034092d82a6a62560911368dd3fd2439aa3712fdfad99c3560137d70bf5c36",
-      "encoded_id": "nft155p5pykc9f4xy4sfzymgm5laysu65dcjlhadn8p4vqfh6u9ltsmq53dlrn",
-      "name": "Plot #0804",
       "minted_at": 1686937143
     },
     {
@@ -3661,69 +1387,15 @@
       "minted_at": 1686937143
     },
     {
-      "launcher_id": "b7ffd37dacec1e52a2377db86cedc6ff212c8f40ba2b2eaed0a0c549233da7d0",
-      "encoded_id": "nft1kllaxldvas099g3h0kuxemwxlusjer6qhg4jatks5rz5jgea5lgqs3r20t",
-      "name": "Plot #0805",
-      "minted_at": 1686937143
-    },
-    {
       "launcher_id": "c6563c055c722276fcb4d773a2ff48e3ec4e32d2608483d714dc646cf31f6114",
       "encoded_id": "nft1cetrcp2uwg38dl956ae69l6gu0kyuvkjvzzg84c5m3jxeuclvy2qeynele",
       "name": "Plot #0806",
       "minted_at": 1686937143
     },
     {
-      "launcher_id": "d9630c14c6b2249802fee206798f5694e1ae9e85e4b088544c0bcdbf43fed6ea",
-      "encoded_id": "nft1m93sc9xxkgjfsqh7ugr8nr6kjns6a859ujcgs4zvp0xm7sl76m4qtv8wnw",
-      "name": "Plot #0807",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "e1a5a012f0039cb0d2df8ad52ee21c7ebce332e195098d06c8761b97b64d30eb",
-      "encoded_id": "nft1uxj6qyhsqwwtp5kl3t2jacsu067wxvhpj5yc6pkgwcde0djdxr4s47xnar",
-      "name": "Plot #0823",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "f1c181c48258954a6362b3b6b4a7593a861673cc84de0fff0534fc333eb5e224",
-      "encoded_id": "nft178qcr3yztz255cmzkwmtff6e82rpvu7vsn0qllc9xn7rx044ugjqjmlcap",
-      "name": "Plot #0814",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "fc443364a7b77311e2f242c1fa97c340c72c32b98124c34086d886b35c452c9b",
-      "encoded_id": "nft1l3zrxe98kae3rchjgtql497rgrrjcv4esyjvxsyxmzrtxhz99jds08hx0y",
-      "name": "Plot #0821",
-      "minted_at": 1686937143
-    },
-    {
-      "launcher_id": "1ec3ba0aa8c27053c0d5f0679db4f1f7d481820584ba09fd99c1be60b05ed87d",
-      "encoded_id": "nft1rmpm5z4gcfc98sx47pnemd837l2grqs9sjaqnlvecxlxpvz7mp7sw3p8vz",
-      "name": "Plot #0827",
-      "minted_at": 1686937314
-    },
-    {
-      "launcher_id": "286051940e7ea28ca9328d47ba20f97a395338efd8c0c4c3d3c4723229ee724c",
-      "encoded_id": "nft19ps9r9qw063ge2fj34rm5g8e0gu4xw80mrqvfs7nc3ery20wwfxqu9ew4e",
-      "name": "Plot #0832",
-      "minted_at": 1686937314
-    },
-    {
       "launcher_id": "499cf1c22b0d159e4c33dd7ed0606e8e888c53908628af8bbece68dfedb03d63",
       "encoded_id": "nft1fxw0rs3tp52eunpnm4ldqcrw36ygc5ussc52lza7ee5dlmds843spygxap",
       "name": "Plot #0833",
-      "minted_at": 1686937314
-    },
-    {
-      "launcher_id": "53e6b28167fb47fc8cf3a12b819d689a507f05270fa090e18ba7199dc2c2f9af",
-      "encoded_id": "nft120nt9qt8ldrler8n5y4cr8tgnfg87pf8p7sfpcvt5uvemskzlxhsl73e3s",
-      "name": "Plot #0849",
-      "minted_at": 1686937314
-    },
-    {
-      "launcher_id": "5675a7fe037cf98e1c4b2bf7e22e4bb0b97de6995fb0fb73af46347cdf14f2c2",
-      "encoded_id": "nft12e660lsr0nucu8zt90m7ytjtkzuhme5et7c0kua0gc68ehc57tpqxxg5mt",
-      "name": "Plot #0846",
       "minted_at": 1686937314
     },
     {
@@ -3733,33 +1405,9 @@
       "minted_at": 1686937314
     },
     {
-      "launcher_id": "7b0575001660e15d256fcb905450f33898bf54f92ca517fbd6b2d4dce10a8ac3",
-      "encoded_id": "nft10vzh2qqkvrs46ft0ewg9g58n8zvt748e9jj3077kkt2decg23tpsr8grp7",
-      "name": "Plot #0831",
-      "minted_at": 1686937314
-    },
-    {
-      "launcher_id": "935bc5352ad3b5cf32b289613d7b2c4a0c2b2344d3b99782b30a592ad3c2f905",
-      "encoded_id": "nft1jddu2df26w6u7v4j39sn67evfgxzkg6y6wue0q4npfvj457zlyzsetyxud",
-      "name": "Plot #0826",
-      "minted_at": 1686937314
-    },
-    {
-      "launcher_id": "ac5edd221a58f257136d371cc24d8c0c9d4e9e7bbfbe1b56d083611859310981",
-      "encoded_id": "nft1430d6gs6tre9wymdxuwvynvvpjw5a8nmh7lpk4kssds3skf3pxqshgxwcv",
-      "name": "Plot #0839",
-      "minted_at": 1686937314
-    },
-    {
       "launcher_id": "ae1c34f7fbcfec13835f50f0b3b9a4781ebb1266dc7584212dbdba725aa57313",
       "encoded_id": "nft14cwrfalmelkp8q6l2rct8wdy0q0tkynxm36cggfdhka8yk49wvfs59jkf5",
       "name": "Plot #0842",
-      "minted_at": 1686937314
-    },
-    {
-      "launcher_id": "b79c4bf9114ca876ccbe3bb339af5eb02c0fd684657976f65fd6acb81fce4865",
-      "encoded_id": "nft1k7wyh7g3fj58dn978wennt67kqkql45yv4uhdajl66kts87wfpjsekk32v",
-      "name": "Plot #0845",
       "minted_at": 1686937314
     },
     {
@@ -3769,75 +1417,15 @@
       "minted_at": 1686937314
     },
     {
-      "launcher_id": "cb5510f9b16b2907b98c1318d4f194af817229fefff50d6fd44ddec7894e7a74",
-      "encoded_id": "nft1ed23p7d3dv5s0wvvzvvdfuv547qhy207ll6s6m75fh0v0z2w0f6q3lsx38",
-      "name": "Plot #0850",
-      "minted_at": 1686937314
-    },
-    {
-      "launcher_id": "1279ade1b32392b0f301842b46724adff4ebe8c7b6cda06242bd77274c05daf3",
-      "encoded_id": "nft1zfu6mcdnywftpucpss45vuj2ml6wh6x8kmx6qcjzh4mjwnq9mteswphnz8",
-      "name": "Plot #0859",
-      "minted_at": 1686937517
-    },
-    {
-      "launcher_id": "38741740d281e140f7f522df9a67d3803ee5fee70c1f5c3b6f18b2cc2aff33fe",
-      "encoded_id": "nft18p6pwsxjs8s5pal4yt0e5e7nsqlwtlh8ps04cwm0rzevc2hlx0lqtwq3zl",
-      "name": "Plot #0865",
-      "minted_at": 1686937517
-    },
-    {
-      "launcher_id": "54812ec0e676ce2ee638db57dc7406af32057aaf1760a00ea559d6cb9ebda82b",
-      "encoded_id": "nft12jqjas8xwm8zae3cmdtacaqx4ueq2740zas2qr49t8tvh84a4q4s7xn98j",
-      "name": "Plot #0857",
-      "minted_at": 1686937517
-    },
-    {
-      "launcher_id": "5501829f8758b709231d57592660e247f0ffa148598d8240d35516ee7edb54f3",
-      "encoded_id": "nft125qc98u8tzmsjgca2avjvc8zglc0lg2gtxxcysxn25twulkm2neszw9jtv",
-      "name": "Plot #0855",
-      "minted_at": 1686937517
-    },
-    {
-      "launcher_id": "5fa933b77f5a6f6d667a37e33dd8627bd0d313e40c35d7d0075050f86c7c46f7",
-      "encoded_id": "nft1t75n8dmltfhk6en6xl3nmkrz00gdxylyps6a05q82pg0smrugmmsg9e4ee",
-      "name": "Plot #0858",
-      "minted_at": 1686937517
-    },
-    {
-      "launcher_id": "6904efe090997c266bd2f238b73b42d5fe114fe6bb1a6ece45b2f28d72d13cd6",
-      "encoded_id": "nft1dyzwlcysn97zv67j7gutww6z6hlpznlxhvdxanj9kteg6uk38ntqu68sml",
-      "name": "Plot #0854",
-      "minted_at": 1686937517
-    },
-    {
       "launcher_id": "7790a0e9734e4fb54a584c4c0c35298ad6c2e38b3eab989e66055ad4c2735ac7",
       "encoded_id": "nft1w7g2p6tnfe8m2jjcf3xqcdff3ttv9cut864e38nxq4ddfsnnttrsah2l2j",
       "name": "Plot #0870",
       "minted_at": 1686937517
     },
     {
-      "launcher_id": "8ba037f13cf24b8ed260868e789353b8917ef2eec36c2f5d39a7e28db89637ca",
-      "encoded_id": "nft13wsr0ufu7f9ca5nqs6883y6nhzghauhwcdkz7hfe5l3gmwykxl9qr0x9yx",
-      "name": "Plot #0867",
-      "minted_at": 1686937517
-    },
-    {
-      "launcher_id": "a0da6dc7e0a3e9a9791ccccd39964fad709ce168bbcbdac3f3b7591a1294c80e",
-      "encoded_id": "nft15rdxm3lq5056j7guenxnn9j044cfectgh09a4slnkav35y55eq8qg7wu8c",
-      "name": "Plot #0871",
-      "minted_at": 1686937517
-    },
-    {
       "launcher_id": "ccce33bf48b2223cf81b7ede773a3d9fe9a91dcfb14298c67f476318b3188254",
       "encoded_id": "nft1en8r806gkg3re7qm0m08ww3anl56j8w0k9pf33nlga333vccsf2q9he756",
       "name": "Plot #0872",
-      "minted_at": 1686937517
-    },
-    {
-      "launcher_id": "ebcf7096435a26ba0af2cf6395e914d0c96b412c69ceca039a9725a9d41b7fbf",
-      "encoded_id": "nft1a08hp9jrtgnt5zhjea3et6g56rykksfvd88v5qu6juj6n4qm07lsjsrk92",
-      "name": "Plot #0852",
       "minted_at": 1686937517
     },
     {
@@ -3856,18 +1444,6 @@
       "launcher_id": "3f09e7651420d5c022b8a23aeecb766af53bc7c48099193c5ab1cc55676b141b",
       "encoded_id": "nft18uy7weg5yr2uqg4c5gawajmkdt6nh37yszv3j0z6k8x92emtzsds88fmu9",
       "name": "Plot #0893",
-      "minted_at": 1686937682
-    },
-    {
-      "launcher_id": "606e331d0ec385be66bbc6ab3a62b3c73664fbb8c355f3ebb9fcd740a5fe0264",
-      "encoded_id": "nft1vphrx8gwcwzmue4mc64n5c4ncumxf7accd2l86aelnt5pf07qfjq4p2ek7",
-      "name": "Plot #0876",
-      "minted_at": 1686937682
-    },
-    {
-      "launcher_id": "701991b6e95642167990d2fcaaa44e3e4dda46a9394dd8b7c17eaf6f4ea537e5",
-      "encoded_id": "nft1wqverdhf2eppv7vs6t724fzw8exa534f89xa3d7p06hk7n49xljsv4vgp5",
-      "name": "Plot #0877",
       "minted_at": 1686937682
     },
     {
@@ -3937,12 +1513,6 @@
       "minted_at": 1686937831
     },
     {
-      "launcher_id": "339bbf9dbb03094d75a2184f64c2a8f7746e97cd9d6d26f71b048b8c84a323d3",
-      "encoded_id": "nft1xwdml8dmqvy56adzrp8kfs4g7a6xa97dn4kjdacmqj9cep9ry0fsj6lwfs",
-      "name": "Plot #0924",
-      "minted_at": 1686937831
-    },
-    {
       "launcher_id": "3f586efb263ae306364bfdf8aa233b190dd402d4c59f579703b0df42c79b489d",
       "encoded_id": "nft18avxa7ex8t3svdjtlhu25gemryxagqk5ck0409crkr0593umfzwsqc4wua",
       "name": "Plot #0909",
@@ -3955,21 +1525,9 @@
       "minted_at": 1686937831
     },
     {
-      "launcher_id": "4ea1b8fef748b521cea71c4a23b3b447f7f9c7fc5b216e5d1f76aec107d3ab33",
-      "encoded_id": "nft1f6sm3lhhfz6jrn48r39z8va5glmln3lutvskuhglw6hvzp7n4vesl2qwe0",
-      "name": "Plot #0914",
-      "minted_at": 1686937831
-    },
-    {
       "launcher_id": "50598e832070b51c97c4231ae27e102a31b4c507bd1a31470646830837d558fb",
       "encoded_id": "nft12pvcaqeqwz63e97yyvdwylss9gcmf3g8h5drz3cxg6pssd74tras2rwue3",
       "name": "Plot #0904",
-      "minted_at": 1686937831
-    },
-    {
-      "launcher_id": "59e12110245a1e234083010c3cce0f13095b67e3532f556e5dfb2f856e4ba2ac",
-      "encoded_id": "nft1t8sjzypytg0zxsyrqyxrens0zvy4kelr2vh42mjalvhc2mjt52kqes0t96",
-      "name": "Plot #0919",
       "minted_at": 1686937831
     },
     {
@@ -4027,64 +1585,10 @@
       "minted_at": 1686937972
     },
     {
-      "launcher_id": "79fe9410d873fd0bbb87e2a00a8c7493a2534d67dcae16434c2778f38325f4b9",
-      "encoded_id": "nft108lfgyxcw07shwu8u2sq4rr5jw39xnt8mjhpvs6vyau08qe97jus9523u9",
-      "name": "Plot #0928",
-      "minted_at": 1686937972
-    },
-    {
-      "launcher_id": "7b7add6135d9ff8f8a84d8bb3485e4dbd210a3acc0d6efe3b75ef44ad2af5dc4",
-      "encoded_id": "nft10dad6cf4m8lclz5ymzanfp0ym0fppgavcrtwlcahtm6y4540thzqdp5nsm",
-      "name": "Plot #0942",
-      "minted_at": 1686937972
-    },
-    {
-      "launcher_id": "b5eda8ce1d11f5e3843dd1cc751ccb70ae8afb6eb6b6b3301f1f5cb32621ce38",
-      "encoded_id": "nft1khk63nsaz8678ppa68x828xtwzhg47mwk6mtxvqlrawtxf3pecuqsjtgt5",
-      "name": "Plot #0931",
-      "minted_at": 1686937972
-    },
-    {
-      "launcher_id": "b89e53e60f8afc78d3c84be001bffe290b8dc0d57b3a29ee4ff7bd6df9722e1d",
-      "encoded_id": "nft1hz098es03t78357gf0sqr0l79y9cmsx40vaznmj0777km7tj9cwszs6hra",
-      "name": "Plot #0929",
-      "minted_at": 1686937972
-    },
-    {
       "launcher_id": "bb31bcc50e0a5117c37ea4898d0f06da09983adbbe2634b8f2ae5304e7980f54",
       "encoded_id": "nft1hvcme3gwpfg30sm75jyc6rcxmgyeswkmhcnrfw8j4efsfeucpa2q4kdfzx",
       "name": "Plot #0927",
       "minted_at": 1686937972
-    },
-    {
-      "launcher_id": "eeebed2c0d9c02c74a9f51615742e2997444651b33fc46ed8463f3c012efde13",
-      "encoded_id": "nft1am476tqdnspvwj5l29s4wshzn96ygegmx07ydmvyv0euqyh0mcfs59xxqw",
-      "name": "Plot #0943",
-      "minted_at": 1686937972
-    },
-    {
-      "launcher_id": "f9a324ede008e23f670604c50360b42539af0fee9fd52ee6b39ff0894bd15560",
-      "encoded_id": "nft1lx3jfm0qpr3r7ecxqnzsxc95y5u67rlwnl2jae4nnlcgjj7324sqjtq9gl",
-      "name": "Plot #0944",
-      "minted_at": 1686937972
-    },
-    {
-      "launcher_id": "ff5b70e306365c02990594b5e293715df5d7f14ff3c1aca6bec6b926270e3822",
-      "encoded_id": "nft1ladhpccxxewq9xg9jj679ym3th6a0u2070q6ef47c6ujvfcw8q3qcktv6e",
-      "name": "Plot #0950",
-      "minted_at": 1686937972
-    },
-    {
-      "launcher_id": "31595863960bf362e93b0d51fd605519f822be1aa3c300d66914910a051ad44d",
-      "encoded_id": "nft1x9v4scukp0ek96fmp4gl6cz4r8uz90s650psp4nfzjgs5pg663xsywh3vh",
-      "name": "Plot #0959",
-      "minted_at": 1686938206
-    },
-    {
-      "launcher_id": "57df2817113552b28e03c7e16b1434f40e128538436d7d1bf609413c02a49239",
-      "encoded_id": "nft12l0js9c3x4ft9rsrclskk9p57s8p9pfcgdkh6xlkp9qncq4yjgus8vk6yp",
-      "name": "Plot #0961",
-      "minted_at": 1686938206
     },
     {
       "launcher_id": "6191cbe9b7093b102bab23b57ade35ca441577ea9071a88ada44d172ce0715a8",
@@ -4099,12 +1603,6 @@
       "minted_at": 1686938206
     },
     {
-      "launcher_id": "bc0d3c6754da9191af347784db8e8cd2be416263ba73f72f7727b5fb2ffb5e6f",
-      "encoded_id": "nft1hsxnce65m2gerte5w7zdhr5v62lyzcnrhfelwtmhy76lktlmtehsa2nh97",
-      "name": "Plot #0952",
-      "minted_at": 1686938206
-    },
-    {
       "launcher_id": "41ca1d1be0280415667598c16bd54883242ee20d5355a9404b37cd7292c3871c",
       "encoded_id": "nft1g89p6xlq9qzp2en4nrqkh42gsvjzacsd2d26jsztxlxh9ykrsuwqmvfvjm",
       "name": "Plot #0984",
@@ -4114,18 +1612,6 @@
       "launcher_id": "62f1acf591072602cd4f9c1c519a8c994b0e6814f1e68b5b74f51d2e9776a7bf",
       "encoded_id": "nft1vtc6eav3qunq9n20nsw9rx5vn99su6q578ngkkm575wja9mk57lsjxlp63",
       "name": "Plot #0996",
-      "minted_at": 1686938369
-    },
-    {
-      "launcher_id": "71d929ec3e7b04fb9681286cd802ab22ac37f455d9963372bf60c355e4d56f4d",
-      "encoded_id": "nft1w8vjnmp70vz0h95p9pkdsq4ty2kr0az4mxtrxu4lvrp4tex4daxs4pcxcx",
-      "name": "Plot #0985",
-      "minted_at": 1686938369
-    },
-    {
-      "launcher_id": "ac3f1d25aaa562ca4e4333478005bc46b740ab9909b1573a564f8f80a70634b6",
-      "encoded_id": "nft14sl36fd2543v5njrxdrcqpdug6m5p2uepxc4wwjkf78cpfcxxjmqrc8kpc",
-      "name": "Plot #0987",
       "minted_at": 1686938369
     },
     {
@@ -4165,70 +1651,10 @@
       "minted_at": 1686940514
     },
     {
-      "launcher_id": "53d8e941a0be42a3f5c670e83dad1c0d5f8ad9cf34348a68290a0d1decc58604",
-      "encoded_id": "nft120vwjsdqhep28awxwr5rmtgup40c4kw0xs6g56pfpgx3mmx9sczqpfrgqn",
-      "name": "Plot #0465",
-      "minted_at": 1686941328
-    },
-    {
       "launcher_id": "cd24dcb0f672f13eac8c39fa65b25d7a88e94ff4b0df0d0091fbf6584ff61126",
       "encoded_id": "nft1e5jdev8kwtcnatyv88axtvja02ywjnl5kr0s6qy3l0m9snlkzynqpzfn33",
       "name": "Plot #0668",
       "minted_at": 1686942598
-    },
-    {
-      "launcher_id": "449f280d60389669244b342321cb18a35d5869a55a611eaf0cfe123a3756832e",
-      "encoded_id": "nft1gj0jsrtq8ztxjfztxs3jrjcc5dw4s6d9tfs3atcvlcfr5d6ksvhqn8vns6",
-      "name": "Plot #0736",
-      "minted_at": 1686943121
-    },
-    {
-      "launcher_id": "e9dd3c3ee280c356d46d5ed575d3791d71d9f723859389cc6a70ef55cb4f40eb",
-      "encoded_id": "nft1a8wnc0hzsrp4d4rdtm2ht5mer4canaerskfcnnr2wrh4tj60gr4ssmp3px",
-      "name": "Plot #0860",
-      "minted_at": 1686943918
-    },
-    {
-      "launcher_id": "1343f014e11d2587bcf63d1b58d490ac789358a174bffe49cfec6952c9d09883",
-      "encoded_id": "nft1zdplq98pr5jc008k85d434ys43ufxk9pwjllujw0a3549jwsnzpsc7m6fd",
-      "name": "Plot #0018",
-      "minted_at": 1686944821
-    },
-    {
-      "launcher_id": "b6f1a38338f8ccae35aaf44b6e1a0372825e3b2d18fb1737dab979352a8982ba",
-      "encoded_id": "nft1kmc68qeclrx2udd2739kuxsrw2p9uwedrra3wd76h9un225fs2aq726qrc",
-      "name": "Plot #0009",
-      "minted_at": 1686944821
-    },
-    {
-      "launcher_id": "3d43058ffc1348546f74caa16b586b93820bcdd10f105bf526e0099036946afb",
-      "encoded_id": "nft184pstrluzdy9gmm5e2skkkrtjwpqhnw3pug9hafxuqyeqd55dtasla9exd",
-      "name": "Plot #0032",
-      "minted_at": 1686944961
-    },
-    {
-      "launcher_id": "585bc807772fd5ecabc2d67de29f40555b8be34197999e9c284d22fd3c26a285",
-      "encoded_id": "nft1tpduspmh9l27e27z6e77986q24dchc6pj7vea8pgf53060px52zsydxdw6",
-      "name": "Plot #0075",
-      "minted_at": 1686945136
-    },
-    {
-      "launcher_id": "67faf47720a93f312a67e9205b8ca8a87acca5069c569cbd0f2ca93258a5d9ea",
-      "encoded_id": "nft1vla0gaeq4ylnz2n8ays9hr9g4pavefgxn3tfe0g09j5nyk99m84qj7qeym",
-      "name": "Plot #0059",
-      "minted_at": 1686945136
-    },
-    {
-      "launcher_id": "3273471ff2c8c105c7b3889343472d8ccd905d4f2db08a96d866e0d5d3769a33",
-      "encoded_id": "nft1xfe5w8ljerqst3an3zf5x3ed3nxeqh209kcg49kcvmsdt5mkngesdrqsjx",
-      "name": "Plot #0085",
-      "minted_at": 1686945308
-    },
-    {
-      "launcher_id": "4e2408e3568bf2db9a77ba59750d4343feb6c116a21d971e52d3563c91efe02b",
-      "encoded_id": "nft1fcjq3c6k30edhxnhhfvh2r2rg0ltdsgk5gwew8jj6dtrey00uq4sxdztj5",
-      "name": "Plot #0079",
-      "minted_at": 1686945308
     },
     {
       "launcher_id": "6b92d18666ed5728cb71c1f02f0153def7324a2e560f2acc0f1011b43169488d",
@@ -4237,58 +1663,10 @@
       "minted_at": 1686945308
     },
     {
-      "launcher_id": "161cf7ced06b97915b4acc317de4c122115cdc31088fddacf4f91fe0d8e59295",
-      "encoded_id": "nft1zcw00nksdwtezk62eschmexpygg4ehp3pz8amt85ly07pk89j22sx90sq6",
-      "name": "Plot #0113",
-      "minted_at": 1686945451
-    },
-    {
-      "launcher_id": "1f5c0cfc3d938269012056842bd00317b42b0db1585e561524c6f3393215ebff",
-      "encoded_id": "nft1rawqelpajwpxjqfq26zzh5qrz76zkrd3tp09v9fycmenjvs4a0lsgjnmq3",
-      "name": "Plot #0125",
-      "minted_at": 1686945451
-    },
-    {
-      "launcher_id": "2e7f4d49427e1af1712aece405f4d8e5b63dbc45e843dfe659ff202316125946",
-      "encoded_id": "nft19el56j2z0cd0zuf2anjqtaxcukmrm0z9appalejeluszx9sjt9rqtfutqq",
-      "name": "Plot #0109",
-      "minted_at": 1686945451
-    },
-    {
-      "launcher_id": "4470c340c93b1e3e914c1eb295059fa199c51886d60eae961ac614773c99b521",
-      "encoded_id": "nft1g3cvxsxf8v0ray2vr6ef2pvl5xvu2xyx6c82a9s6cc28w0yek5sstsq2cv",
-      "name": "Plot #0118",
-      "minted_at": 1686945451
-    },
-    {
-      "launcher_id": "87d1b5e1301579b88c919947afd0e52c448daf19aad5c8b0424e03cde2906f53",
-      "encoded_id": "nft1slgmtcfsz4um3ry3n9r6l58993zgmtce4t2u3vzzfcpumc5sdafsh6pq7m",
-      "name": "Plot #0126",
-      "minted_at": 1686945451
-    },
-    {
-      "launcher_id": "d0ee16a08d60fd623ba86713d27deee8d7769f5afb85272a5ac517f3dea0d94b",
-      "encoded_id": "nft16rhpdgydvr7kywagvufayl0warthd866lwzjw2j6c5tl8h4qm99s8jcdxg",
-      "name": "Plot #0104",
-      "minted_at": 1686945451
-    },
-    {
       "launcher_id": "0ddcb47f90ba96e2c950c85aae4282cef14730e616b8cef43cd96ea98b34af5c",
       "encoded_id": "nft1phwtglush2tw9j2sepd2us5zemc5wv8xz6uvaapum9h2nze54awq27kpru",
       "name": "Plot #0127",
       "minted_at": 1686945647
-    },
-    {
-      "launcher_id": "1cf6b917a3a88a1ae84adb516097ffc50a581a9e159eeea70b6f7659a77412dd",
-      "encoded_id": "nft1rnmtj9ar4z9p46z2mdgkp9llc599sx57zk0wafctdam9nfm5ztws36ux8s",
-      "name": "Plot #0153",
-      "minted_at": 1686945790
-    },
-    {
-      "launcher_id": "9614871e50941b9377d255119c4ac8c9091367c9fd4a6eee0ccf6e221459d1dd",
-      "encoded_id": "nft1jc2gw8jsjsdexa7j25gecjkgeyy3xe7fl49xamsveahzy9ze68wsgmqynr",
-      "name": "Plot #0156",
-      "minted_at": 1686945790
     },
     {
       "launcher_id": "bc9c09a2eb9381d0ba72e68a6f232d1e0da6c16491edb12be444be18d115d635",
@@ -4297,64 +1675,10 @@
       "minted_at": 1686945790
     },
     {
-      "launcher_id": "43a4ff7622ecf02da7e0b973293afe86dc079a751eed0dda870e732131883e76",
-      "encoded_id": "nft1gwj07a3zanczmflqh9ejjwh7smwq0xn4rmksmk58peejzvvg8emqpyl890",
-      "name": "Plot #0182",
-      "minted_at": 1686945899
-    },
-    {
-      "launcher_id": "c25ffecb38e0b905b2b22ebc4c8b08f540ea59c3076f7f93f0b4c1d85e1529db",
-      "encoded_id": "nft1cf0lajecuzustv4j967yezcg74qw5kwrqahhlylsknqashs498dspzy3q5",
-      "name": "Plot #0181",
-      "minted_at": 1686945899
-    },
-    {
       "launcher_id": "d3e15aa6527ffeee14bfe2927d419cd37abefbccdc8e1e52778325a715087459",
       "encoded_id": "nft160s44fjj0llwu99lu2f86svu6data77vmj8pu5nhsvj6w9ggw3vs20pjfv",
       "name": "Plot #0200",
       "minted_at": 1686945899
-    },
-    {
-      "launcher_id": "84df62239b7ca0dd73c203e6d3da4f6dca0fe5cb16e84062ced544192bdbab81",
-      "encoded_id": "nft1sn0kygum0jsd6u7zq0nd8kj0dh9qlewtzm5yqckw64zpj27m4wqss4x32z",
-      "name": "Plot #0203",
-      "minted_at": 1686946077
-    },
-    {
-      "launcher_id": "9fd23a46b1cec97ed6c5a493c09eeeeb180d29a7b84a67674c9f2f88b243acbf",
-      "encoded_id": "nft1nlfr5343emyha4k95jfup8hwavvq62d8hp9xwe6vnuhc3vjr4jlsg040nl",
-      "name": "Plot #0219",
-      "minted_at": 1686946077
-    },
-    {
-      "launcher_id": "03c98093a18344de093e6f523f35b0ddadd2dd6518a562182b1babd72ac73801",
-      "encoded_id": "nft1q0ycpyapsdzduzf7dafr7ddsmkka9ht9rzjkyxptrw4aw2k88qqsfe50kx",
-      "name": "Plot #0235",
-      "minted_at": 1686946244
-    },
-    {
-      "launcher_id": "0accc8850514d9d55064565317cbbca9c8da3490c0b5a1f533dd48b151484bf6",
-      "encoded_id": "nft1ptxv3pg9znva25ry2ef30jau48yd5dyscz66rafnm4ytz52gf0mqwxk6vq",
-      "name": "Plot #0228",
-      "minted_at": 1686946244
-    },
-    {
-      "launcher_id": "38e2052eb0f5b7fd736e83ca830c87e10231adb8913b0b569426e1870ce2caaf",
-      "encoded_id": "nft18r3q2t4s7kml6umws09gxry8uyprrtdcjyask455ymscwr8ze2hszn4cq6",
-      "name": "Plot #0240",
-      "minted_at": 1686946244
-    },
-    {
-      "launcher_id": "850af81928ee9d646891b8c3a2b03f9b2db87803fcb7d12b3549b862c003e0b1",
-      "encoded_id": "nft1s590sxfga6wkg6y3hrp69vplnvkms7qrljmaz2e4fxux9sqruzcswknsw4",
-      "name": "Plot #0231",
-      "minted_at": 1686946244
-    },
-    {
-      "launcher_id": "b3974358de48e90e4cffb2e428d733105e3beef5b3fd720572aa2611117cf339",
-      "encoded_id": "nft1kwt5xkx7fr5sun8lktjz34enzp0rhmh4k07hyptj4gnpzytu7vus0pf7y2",
-      "name": "Plot #0246",
-      "minted_at": 1686946244
     },
     {
       "launcher_id": "d7742d6214527398d6917c54162ed189fc8844fa8057f16764c1f7355b67c996",
@@ -4369,57 +1693,15 @@
       "minted_at": 1686946459
     },
     {
-      "launcher_id": "813442a3713502664a13088d6c02c9baa80f347ead992757cc3c7c86703554cc",
-      "encoded_id": "nft1sy6y9gm3x5pxvjsnpzxkcqkfh25q7dr74kvjw47v837gvup42nxq3at0tq",
-      "name": "Plot #0325",
-      "minted_at": 1686946761
-    },
-    {
-      "launcher_id": "81ed92f89f0d2a0fec37018cd11d6534c24ace8581d2ebc8b673d5f136f480b1",
-      "encoded_id": "nft1s8ke97ylp54qlmphqxxdz8t9xnpy4n59s8fwhj9kw02lzdh5szcs7rxkpj",
-      "name": "Plot #0339",
-      "minted_at": 1686946987
-    },
-    {
       "launcher_id": "95707797d77e4c9e5401b4d8ad8bfc25672539212a14b4c55134ab787df580ef",
       "encoded_id": "nft1j4c8097h0exfu4qpknv2mzluy4nj2wfp9g2tf323xj4hsl04srhs87ykwz",
       "name": "Plot #0349",
       "minted_at": 1686946987
     },
     {
-      "launcher_id": "c2a95232928b9295c25d54dc3049d57f5860298b047d257225e8f6b5eba29f81",
-      "encoded_id": "nft1c254yv5j3wfftsja2nwrqjw40avxq2vtq37j2u39armtt6azn7qsdhc0f6",
-      "name": "Plot #0327",
-      "minted_at": 1686946987
-    },
-    {
-      "launcher_id": "1d578c81144809de4b0b9282e3c0c5540e86ec46e88d3d2fbc57dcd177104086",
-      "encoded_id": "nft1r4tceqg5fqyaujctj2pw8sx92s8gdmzxazxn6tau2lwdzacsgzrqa3enkw",
-      "name": "Plot #0368",
-      "minted_at": 1686947143
-    },
-    {
-      "launcher_id": "52bd32eaec2694a02a1d5e1836b03ba53bd2ead79a20a25335342fcbefb9451c",
-      "encoded_id": "nft1227n96hvy622q2satcvrdvpm55aa96khngs2y5e4xshuhmaeg5wqw8kv39",
-      "name": "Plot #0352",
-      "minted_at": 1686947143
-    },
-    {
-      "launcher_id": "8721190559f1e49843fbde21c62894c830f99148807e6af8c7ba26fb87513e6c",
-      "encoded_id": "nft1sus3jp2e78jfsslmmcsuv2y5eqc0ny2gsplx47x8hgn0hp638ekqr6sydr",
-      "name": "Plot #0354",
-      "minted_at": 1686947143
-    },
-    {
       "launcher_id": "9458a62e38ff7840723796f00f6cb0a4240debd6fbd4a88c521e915c2a807b35",
       "encoded_id": "nft1j3v2vt3clauyqu3hjmcq7m9s5sjqm67kl0223rzjr6g4c25q0v6s6s666t",
       "name": "Plot #0362",
-      "minted_at": 1686947143
-    },
-    {
-      "launcher_id": "c40d90555335554e5fa12ca2470d6d3fabb4964888a66a638832ec3ca960c3c6",
-      "encoded_id": "nft1csxeq42nx425uhap9j3ywrtd874mf9jg3znx5cugxtkre2tqc0rqmwmf8q",
-      "name": "Plot #0366",
       "minted_at": 1686947143
     },
     {
@@ -4433,12 +1715,6 @@
       "encoded_id": "nft1aeacnym97ygugw6a4cjs5875kqtr3yjwvq66jg50cuqw3zz4dz9q7k8223",
       "name": "Plot #0389",
       "minted_at": 1686947288
-    },
-    {
-      "launcher_id": "0dbf7f5f07ef97e0b99bf80f679066a04ffe3ea83da165e4311fa1d30f265510",
-      "encoded_id": "nft1pklh7hc8a7t7pwvmlq8k0yrx5p8lu04g8ksktep3r7saxrex25gqz35x8k",
-      "name": "Plot #0408",
-      "minted_at": 1686947455
     },
     {
       "launcher_id": "90598a4c84dc7cbda0f52e7d2e23a2ec79a4549cda3ca80037d3aacef3f786c0",
@@ -4465,36 +1741,6 @@
       "minted_at": 1686947730
     },
     {
-      "launcher_id": "ac6d610342d8f5ddfc37b03e56a2f6093e1550b48380fabcabd5cab641b08d76",
-      "encoded_id": "nft143kkzq6zmr6amlphkql9dghkpylp2595swq0409t6h9tvsds34mq22xnz7",
-      "name": "Plot #0459",
-      "minted_at": 1686947730
-    },
-    {
-      "launcher_id": "0f45f146cd77a67b40709598406eb9b5e00e24fbe965abf49f4f1d9bfe10fcc4",
-      "encoded_id": "nft1pazlz3kdw7n8ksrsjkvyqm4ekhsquf8ma9j6haylfuwehlsslnzqxcf48x",
-      "name": "Plot #0477",
-      "minted_at": 1686947885
-    },
-    {
-      "launcher_id": "650aee1e5321709499cf96600f01fc58109a5d6b3b7ba1f65b8c98b4b3e7c984",
-      "encoded_id": "nft1v59wu8jny9cffxw0jesq7q0utqgf5htt8da6rajm3jvtfvl8exzqdu3kxy",
-      "name": "Plot #0480",
-      "minted_at": 1686947885
-    },
-    {
-      "launcher_id": "827a9cac526c891ff1703927770d16d9f43bff58c13cf8cdc5e3d8740fd47851",
-      "encoded_id": "nft1sfafetzjdjy3luts8ynhwrgkm86rhl6ccy703nw9u0v8gr750pgs79gm9d",
-      "name": "Plot #0489",
-      "minted_at": 1686947885
-    },
-    {
-      "launcher_id": "e1a5b92f95ca16e4f176f7652a08d5c8a2c65fadb975bf8aa7d74f3eef52709c",
-      "encoded_id": "nft1uxjmjtu4egtwfutk7ajj5zx4ez3vvhadh96mlz486a8nam6jwzwq6kn4su",
-      "name": "Plot #0506",
-      "minted_at": 1686948065
-    },
-    {
       "launcher_id": "fdc7054bf1466063fe48076b9b5f7a6ab0349d46ff57fc52462bd2c2c05019af",
       "encoded_id": "nft1lhrs2jl3gesx8ljgqa4ekhm6d2crf82xlatlc5jx90fv9szsrxhs4mppvj",
       "name": "Plot #0516",
@@ -4505,12 +1751,6 @@
       "encoded_id": "nft1txzcc2u4u8pmd97ap6x942d7xluttch6lfacy4zs6k8j87u6dn5q68796k",
       "name": "Plot #0533",
       "minted_at": 1686948230
-    },
-    {
-      "launcher_id": "1ceff0f43f60f2a07520e9131758962c46039e9b843713f1491b86c8b166e211",
-      "encoded_id": "nft1rnhlpaplvre2qafqayf3wkyk93rq885mssm38u2frwrv3vtxuggshu3egw",
-      "name": "Plot #0563",
-      "minted_at": 1686948425
     },
     {
       "launcher_id": "601cd86555789d4174a3ab6708091086192ac6a4cfc5a85e49b6460d508faeb8",
@@ -4525,18 +1765,6 @@
       "minted_at": 1686948425
     },
     {
-      "launcher_id": "d080cd1bdaa7390c7e2556647b52ff9566952e836cdf674225c15e6a315cfe35",
-      "encoded_id": "nft16zqv6x765uuscl392ej8k5hlj4nf2t5rdn0kws39c90x5v2ulc6sx9823a",
-      "name": "Plot #0555",
-      "minted_at": 1686948425
-    },
-    {
-      "launcher_id": "dc193a6ee9cea610d7163414ad8cb5b3f5f2aa8e0ef1d3b5af6623e945de7dd8",
-      "encoded_id": "nft1msvn5mhfe6npp4ckxs22mr94k06l925wpmca8dd0vc37j3w70hvqhkat9r",
-      "name": "Plot #0565",
-      "minted_at": 1686948425
-    },
-    {
       "launcher_id": "092e55b6930340617f489b86b063b8449f010b5420ab2686dc6bf0dfbdfa7dbd",
       "encoded_id": "nft1pyh9td5nqdqxzl6gnwrtqcacgj0szz65yz4jdpkud0cdl0060k7s0tq6q6",
       "name": "Plot #0580",
@@ -4547,30 +1775,6 @@
       "encoded_id": "nft1z0mkvp2w4m3894sd9q09ku69c8c2e45j6pf8lj03t8u9j6324hgsrwgzm6",
       "name": "Plot #0586",
       "minted_at": 1686948569
-    },
-    {
-      "launcher_id": "7237e9c45f5ddafd5014232913563e565167f01708f7fe443f5a474b1d273bd2",
-      "encoded_id": "nft1wgm7n3zlthd065q5yv53x4372egk0uqhprmlu3pltfr5k8f880fq0gepvw",
-      "name": "Plot #0600",
-      "minted_at": 1686948569
-    },
-    {
-      "launcher_id": "4dbc10648b85339124e76a1d9bcaa55c1dbcffe634deeb7e5d665d8cd40c8610",
-      "encoded_id": "nft1fk7pqeyts5eezf88dgwehj49tswmellxxn0wkljavewce4qvscgq8ns2nl",
-      "name": "Plot #0619",
-      "minted_at": 1686948767
-    },
-    {
-      "launcher_id": "68514ee671aa84660709e6b66bfd176a02aceb439eedc3f4d6baf77d1501fb57",
-      "encoded_id": "nft1dpg5aen342zxvpcfu6mxhlghdgp2e66rnmku8axkhtmh69gpldts5amkss",
-      "name": "Plot #0623",
-      "minted_at": 1686948767
-    },
-    {
-      "launcher_id": "4f6bce80bfd32c214b68385282fd41a067b7e25288f1e6bd1137eb4822919b2d",
-      "encoded_id": "nft1fa4uaq9l6vkzzjmg8pfg9l2p5pnm0cjj3rc7d0g3xl45sg53nvkspkepev",
-      "name": "Plot #0651",
-      "minted_at": 1686948894
     },
     {
       "launcher_id": "67c9e0096d860dd0cff0981cf0f816a0ad7404eef34cefba42a9ec57e922916d",
@@ -4589,48 +1793,6 @@
       "encoded_id": "nft1phhseafpz70ded980ah025n7stx7nf67flxwjhyulngsenrsgctsnp78p3",
       "name": "Plot #0665",
       "minted_at": 1686949087
-    },
-    {
-      "launcher_id": "1cdcff236b01cae8d9aa12720b70ffdfed9f54049c0179c9155188e7e88a1a8c",
-      "encoded_id": "nft1rnw07gmtq89w3kd2zfeqku8lmlke74qynsqhnjg42xyw06y2r2xq5rpu9l",
-      "name": "Plot #0652",
-      "minted_at": 1686949087
-    },
-    {
-      "launcher_id": "6b35b461a12280b0814964b2ad21e1756fa4fae914a1b30a7fb3046d5a592866",
-      "encoded_id": "nft1dv6mgcdpy2qtpq2fvje26g0pw4h6f7hfzjsmxznlkvzx6kje9pnq3ucupy",
-      "name": "Plot #0659",
-      "minted_at": 1686949087
-    },
-    {
-      "launcher_id": "0ae11d7ae8b09f95f85f3f075a1f1f0f9ddeabf4a94399ae7e2ab2423ffed764",
-      "encoded_id": "nft1pts367hgkz0et7zl8ur458clp7waa2l549pentn792eyy0l76ajqrlre50",
-      "name": "Plot #0681",
-      "minted_at": 1686949182
-    },
-    {
-      "launcher_id": "4ee679696a109dbf499d41dea29a49ff8eb19b5add67db7dee8956a57b7c40d2",
-      "encoded_id": "nft1fmn8j6t2zzwm7jvag8029xjfl78trx66m4nakl0w39t227mugrfqtuzrfp",
-      "name": "Plot #0692",
-      "minted_at": 1686949182
-    },
-    {
-      "launcher_id": "a9e1ac1ed33c9a6bda9e5043909cee702c4dadc98e38d90227604fefe195e6e0",
-      "encoded_id": "nft148s6c8kn8jdxhk572ppep88wwqkymtwf3cudjq38vp87lcv4umsqxjjk8a",
-      "name": "Plot #0696",
-      "minted_at": 1686949182
-    },
-    {
-      "launcher_id": "ac8900d81647a59acaee47a838ceec1975b20dfcd217d52c359c653ea33f4d3e",
-      "encoded_id": "nft14jyspkqkg7je4jhwg75r3nhvr96myr0u6gta2tp4n3jnagelf5lq0kzpqt",
-      "name": "Plot #0701",
-      "minted_at": 1686949182
-    },
-    {
-      "launcher_id": "0d6dda336115e74e484c20099c4c9236a18778b0374e708685775ce7dd92a00b",
-      "encoded_id": "nft1p4ka5vmpzhn5ujzvyqyecnyjx6scw79sxa88pp59waww0hvj5q9sexv26t",
-      "name": "Plot #0726",
-      "minted_at": 1686949352
     },
     {
       "launcher_id": "13a1f6b6d2a9ba9e37bfc20dd9e0a860f1d15ce218bdf706d8b8be2aa7b4c164",
@@ -4657,28 +1819,10 @@
       "minted_at": 1686949551
     },
     {
-      "launcher_id": "80d79cb3bd473dff9c02e4df0a0b0f1cee4c8881f637b1a671c49efc2aac6d32",
-      "encoded_id": "nft1srteevaagu7ll8qzun0s5zc0rnhyezyp7cmmrfn3cj00c24vd5eqxqychv",
-      "name": "Plot #0749",
-      "minted_at": 1686949551
-    },
-    {
-      "launcher_id": "ca34e371693383dc10244602056047470af27c26bdcd17c874c8ab9de03ff0a8",
-      "encoded_id": "nft1eg6wxutfxwpacypygcpq2cz8gu90ylpxhhx30jr5ez4emcpl7z5qz7clyq",
-      "name": "Plot #0728",
-      "minted_at": 1686949551
-    },
-    {
       "launcher_id": "d4960636eb7ec7032ad73da549d5756014a2efedf8bae52b5b34ef3e84b408ce",
       "encoded_id": "nft16jtqvdht0mrsx2kh8kj5n4t4vq229mldlzaw226mxnhnap95pr8qa694mp",
       "name": "Plot #0751",
       "minted_at": 1686949551
-    },
-    {
-      "launcher_id": "7ef7311993813aa415cbbe72d3ef6be067c019f19315eeec258d806657d21c10",
-      "encoded_id": "nft10mmnzxvnsya2g9wtheed8mmtupnuqx03jv27amp93kqxv47jrsgq7857uq",
-      "name": "Plot #0763",
-      "minted_at": 1686949695
     },
     {
       "launcher_id": "704c5d456df0381d94480f05038eb6865a89ae12313889349dc751a1e28b1ed6",
@@ -4693,52 +1837,10 @@
       "minted_at": 1686950072
     },
     {
-      "launcher_id": "939311cd44908af02700fc97dd83d9c07db61123a305fb264865b8a99f7e450a",
-      "encoded_id": "nft1jwf3rn2yjz90qfcqljtamq7ecp7mvyfr5vzlkfjgvku2n8m7g59qck7uak",
-      "name": "Plot #0826",
-      "minted_at": 1686950072
-    },
-    {
-      "launcher_id": "28eebf2816f89e7a6cb3bd48bf7ef0bbd042bd46b2ef7412c5a71cc3a88a4d09",
-      "encoded_id": "nft19rht72qklz085m9nh4yt7lhsh0gy902xkthhgyk95uwv82y2f5ysgyv6yk",
-      "name": "Plot #0835",
-      "minted_at": 1686950215
-    },
-    {
-      "launcher_id": "63af5d2fc3eb4b51031b2c4f3d8496220c3d9a4e0837634d2e2be018f99cb4fc",
-      "encoded_id": "nft1vwh46t7rad94zqcm938nmpykygxrmxjwpqmkxnfw90sp37vukn7ql373tq",
-      "name": "Plot #0830",
-      "minted_at": 1686950215
-    },
-    {
-      "launcher_id": "9bdd1305854a2b8f422fc9799662afa83cbf67ba71e6e248f9261e7b4de3a852",
-      "encoded_id": "nft1n0w3xpv9fg4c7s30e9uevc404q7t7ea6w8nwyj8eyc08kn0r4pfq88mnuf",
-      "name": "Plot #0848",
-      "minted_at": 1686950215
-    },
-    {
       "launcher_id": "fe361f029dd4c46de8d2ec47b0ff46f759dba6bb16ed2b3f2435fde88b9e947a",
       "encoded_id": "nft1lcmp7q5a6nzxm6xja3rmpl6x7avahf4mzmkjk0eyxh773zu7j3aqgv74ca",
       "name": "Plot #0838",
       "minted_at": 1686950215
-    },
-    {
-      "launcher_id": "0b0f42a1bed735377471feca7f27d7577f4cf68aeced4ac8079fabc9f764743c",
-      "encoded_id": "nft1pv859gd76u6nwar3lm987f7h2al5ea52ank54jq8n74unamyws7q2qeckv",
-      "name": "Plot #0869",
-      "minted_at": 1686950402
-    },
-    {
-      "launcher_id": "55ef46d45361ae9fa38e864a683a80d808e703e1ae2c3183ab371cd86e87fd4d",
-      "encoded_id": "nft12hh5d4znvxhflguwse9xsw5qmqywwqlp4ckrrqatxuwdsm58l4xsdmlh92",
-      "name": "Plot #0852",
-      "minted_at": 1686950402
-    },
-    {
-      "launcher_id": "c6ca36240bf25b500f3fa2dc62e798ddf12878a5094f59d3f03d0171e8288eca",
-      "encoded_id": "nft1cm9rvfqt7fd4qrel5twx9eucmhcjs799p984n5ls85qhr6pg3m9q7q2ccs",
-      "name": "Plot #0854",
-      "minted_at": 1686950402
     },
     {
       "launcher_id": "105cbd3e4e4dcd1c0801d96787aa405f49172155290e30ab46fd7f36cb0ebf1c",
@@ -4747,76 +1849,10 @@
       "minted_at": 1686950583
     },
     {
-      "launcher_id": "4f75229c756dfdba86a495085c05e5834b8cdcee86c4248da5a4c17fec934612",
-      "encoded_id": "nft1fa6j98r4dh7m4p4yj5y9cp09sd9ceh8wsmzzfrd95nqhlmyngcfqutek0z",
-      "name": "Plot #0879",
-      "minted_at": 1686950583
-    },
-    {
-      "launcher_id": "9283938500d27ef13fb293ce228fe0c5d1398c928641f05d078683d409e7ef7a",
-      "encoded_id": "nft1j2pe8pgq6fl0z0ajj08z9rlqchgnnryjseqlqhg8s6pagz08aaaqgs8w0m",
-      "name": "Plot #0889",
-      "minted_at": 1686950583
-    },
-    {
       "launcher_id": "07cf6effcf6dba9c3b9b33d4e67bd2c6697c149f3ecd706037dae75430fe5003",
       "encoded_id": "nft1ql8kal70dkafcwumx02wv77jce5hc9yl8mxhqcphmtn4gv872qpsq4u76p",
       "name": "Plot #0913",
       "minted_at": 1686950822
-    },
-    {
-      "launcher_id": "eb0a76f7eac5502e22d19e1437e9283c92e77dd30bcdddc0c99968bf1f8230d7",
-      "encoded_id": "nft1av98dal2c4gzugk3nc2r06fg8jfwwlwnp0xamsxfn95t78uzxrtsx0r3nd",
-      "name": "Plot #0902",
-      "minted_at": 1686950822
-    },
-    {
-      "launcher_id": "5c7ff2bf80728b3ce29d7025e751fda894a25f8bd10a4c0a354fa135b90a1e03",
-      "encoded_id": "nft1t3ll90uqw29nec5awqj7w50a4z22yhut6y9ycz34f7sntwg2rcpsmkgvny",
-      "name": "Plot #0946",
-      "minted_at": 1686950971
-    },
-    {
-      "launcher_id": "b804d33e6140eb32d7239ec6ae1a98a1521afc1f3e98fa0d6e6511b3368e0e2e",
-      "encoded_id": "nft1hqzdx0npgr4n94ernmr2ux5c59fp4lql86v05rtwv5gmxd5wpchqq4lm4g",
-      "name": "Plot #0950",
-      "minted_at": 1686950971
-    },
-    {
-      "launcher_id": "df26284aa84107df91eb40716f26b058b113480baaaca30827a931ae5b4ae704",
-      "encoded_id": "nft1munzsj4ggyraly0tgpck7f4stzc3xjqt42k2xzp84yc6uk62uuzqc4mwha",
-      "name": "Plot #0927",
-      "minted_at": 1686950971
-    },
-    {
-      "launcher_id": "e18071cb81b541e1d7da2707b15c14c869bf9cb5f8d4f93c891388a33f973def",
-      "encoded_id": "nft1uxq8rjupk4q7r476yurmzhq5ep5ml894lr20j0yfzwy2x0uh8hhss6w5ge",
-      "name": "Plot #0947",
-      "minted_at": 1686950971
-    },
-    {
-      "launcher_id": "0725d4bb150f6eaa50fb00fc1eb384a782116566a9d5d11f8b2e56da6326db2e",
-      "encoded_id": "nft1qujafwc4pah2558mqr7pavuy57ppzetx482az8ut9etd5cexmvhqjq3zjl",
-      "name": "Plot #0976",
-      "minted_at": 1686951113
-    },
-    {
-      "launcher_id": "36c7a3e7d176078cdd9e1f5efb21160d61383e2e6e4e519bda83658b4f1c9c81",
-      "encoded_id": "nft1xmr68e73wcrcehv7ra00kggkp4sns03wde89rx76sdjckncunjqslyugx8",
-      "name": "Plot #0968",
-      "minted_at": 1686951113
-    },
-    {
-      "launcher_id": "5f97ddda30d946a68fc78894d0f712c6871d63a531e2ffa56b485bea0becf9c0",
-      "encoded_id": "nft1t7tamk3sm9r2dr783z2dpacjc6r36ca9x830lfttfpd75zlvl8qqj99mpa",
-      "name": "Plot #0965",
-      "minted_at": 1686951113
-    },
-    {
-      "launcher_id": "7491e4bcc24800262e9f57f398ef2e677c1466b40bd891a0448603015234e6b7",
-      "encoded_id": "nft1wjg7f0xzfqqzvt5l2lee3mewva7pge45p0vfrgzyscpsz535u6ms2sef2m",
-      "name": "Plot #0954",
-      "minted_at": 1686951113
     },
     {
       "launcher_id": "d128ee3c47ba99191b8a4a34b989c3d945e1257fe5fcf7522b0f764cde4384ec",
@@ -4831,18 +1867,6 @@
       "minted_at": 1686951113
     },
     {
-      "launcher_id": "e71c12b575260de44047b6ea80a1da0a7ef778cdf2f5153c2004957161be0fa0",
-      "encoded_id": "nft1uuwp9dt4ycx7gsz8km4gpgw6pfl0w7xd7t6320pqqj2hzcd7p7sqfrzcdq",
-      "name": "Plot #0977",
-      "minted_at": 1686951355
-    },
-    {
-      "launcher_id": "eebb3078005d14ad952cca1782ff28be476788f85e936fe2080096bf35597d2d",
-      "encoded_id": "nft1a6anq7qqt522m9fvegtc9legherk0z8ct6fklcsgqztt7d2e05ksahfpq9",
-      "name": "Plot #0989",
-      "minted_at": 1686951355
-    },
-    {
       "launcher_id": "fca4f4eed76f35fca1cd4d8913d65d1c6237d345c326ae466df62e0e8260090f",
       "encoded_id": "nft1ljj0fmkhdu6legwdfky384jar33r0569cvn2u3nd7chqaqnqpy8sx4dm28",
       "name": "Plot #0987",
@@ -4853,18 +1877,6 @@
       "encoded_id": "nft144v7hjjk60cv4w53uuzhs60lufj6yxaa9a5nfsf6up8ptk0jcaxqqm0laz",
       "name": "Plot #0007",
       "minted_at": 1686951541
-    },
-    {
-      "launcher_id": "4d7644e081d40547b5b605c920946ae79e2a60047105d188e648a5df6974a757",
-      "encoded_id": "nft1f4myfcyp6sz50ddkqhyjp9r2u70z5cqywyzarz8xfzja76t55ats7xqx8t",
-      "name": "Plot #0116",
-      "minted_at": 1686952206
-    },
-    {
-      "launcher_id": "b9424fdf0938938ead24814867021c121afd986dc2c4669424a17cd33f69ac69",
-      "encoded_id": "nft1h9pylhcf8zfcatfys9yxwqsuzgd0mxrdctzxd9py597dx0mf435sv73jak",
-      "name": "Plot #0132",
-      "minted_at": 1686952386
     },
     {
       "launcher_id": "374d30cbf77be440a7b272972db79aede32fd6f2274b065d9f1ae5ddb3dedd71",
@@ -4921,12 +1933,6 @@
       "minted_at": 1686958277
     },
     {
-      "launcher_id": "32e12d42311f0890552a26fdcf624a3ecc01d4c4671f05ce986f3a020c76f292",
-      "encoded_id": "nft1xtsj6s33ruyfq4f2ym7u7cj28mxqr4xyvu0stn5cduaqyrrk72fqprc48j",
-      "name": "Plot #0086",
-      "minted_at": 1686958560
-    },
-    {
       "launcher_id": "0bf5f2381fe7fe50791c2adb7e12e760cac672bad4e8c098f0515f644dda87d4",
       "encoded_id": "nft1p06lywqlull9q7gu9tdhuyh8vr9vvu466n5vpx8s290kgnw6sl2q27p05s",
       "name": "Plot #0188",
@@ -4969,27 +1975,9 @@
       "minted_at": 1686961515
     },
     {
-      "launcher_id": "06ca9b9f946747654f6e50f6922a8c32d8688037c77402b36cd6b4ddd0c9411a",
-      "encoded_id": "nft1qm9fh8u5vark2nmw2rmfy25vxtvx3qphca6q9vmv666dm5xfgydq4f9k29",
-      "name": "Plot #0539",
-      "minted_at": 1686961663
-    },
-    {
-      "launcher_id": "8320c15012f6157e9a0f1862f3ade87fa53eb3a6c267562a90aabcb15b5b06c2",
-      "encoded_id": "nft1svsvz5qj7c2haxs0rp308t0g07jnavaxcfn4v25s427tzk6mqmpq9xv52e",
-      "name": "Plot #0541",
-      "minted_at": 1686961663
-    },
-    {
       "launcher_id": "abf35ac7ad93b50ae83a666e0c00e35cc5d545ba07d88368d916ca88d25e7fc9",
       "encoded_id": "nft140e443adjw6s46p6vehqcq8rtnza23d6qlvgx6xezm9g35j70lys7encsw",
       "name": "Plot #0530",
-      "minted_at": 1686961663
-    },
-    {
-      "launcher_id": "adf089031a706c203da298680667ff287809b500b0240e02d3260b233a9490d3",
-      "encoded_id": "nft14hcgjqc6wpkzq0dznp5qvell9puqndgqkqjquqknyc9jxw55jrfs9p778u",
-      "name": "Plot #0544",
       "minted_at": 1686961663
     },
     {
@@ -5029,12 +2017,6 @@
       "minted_at": 1686962847
     },
     {
-      "launcher_id": "18168440b11a2dd775ecbeaa3c1f6f27a2ae5ebbadd90392baa6705287b9ffea",
-      "encoded_id": "nft1rqtggs93rgkawa0vh64rc8m0y732uh4m4hvs8y465ec99paell4qjcqrep",
-      "name": "Plot #0809",
-      "minted_at": 1686963608
-    },
-    {
       "launcher_id": "a25de15ca4b98f2d9eb4f77c93fa10ab3ba4f641486f911830d9297fbbf42842",
       "encoded_id": "nft15fw7zh9yhx8jm8457a7f87ss4va6fajpfphezxpsmy5hlwl59ppqtwcjdj",
       "name": "Plot #0803",
@@ -5050,12 +2032,6 @@
       "launcher_id": "a9e0a1ef017eb3ae2e36704eddecaa33005700c5bdfea40b4f58aeaffda5988b",
       "encoded_id": "nft148s2rmcp06e6ut3kwp8dmm92xvq9wqx9hhl2gz60tzh2lld9nz9syz5qa3",
       "name": "Plot #0992",
-      "minted_at": 1686964938
-    },
-    {
-      "launcher_id": "c0f73a4cb16e130ae1f5e3c268c53c7947810062449afcdc04ff01d866721534",
-      "encoded_id": "nft1crmn5n93dcfs4c04u0px33fu09rczqrzgjd0ehqyluqasenjz56qsz693s",
-      "name": "Plot #0997",
       "minted_at": 1686964938
     },
     {
@@ -5101,18 +2077,6 @@
       "minted_at": 1686968748
     },
     {
-      "launcher_id": "0489b1e0930ee87e603ab6f197f55739fc52900107661d410cf664f6273b302d",
-      "encoded_id": "nft1qjymrcynpm58ucp6kmce0a2h88799yqpqanp6sgv7ej0vfemxqks6s087e",
-      "name": "Plot #0022",
-      "minted_at": 1686972400
-    },
-    {
-      "launcher_id": "a85e4ed6076f022ee9b76d340404bcc91817e7d043ae57d73b6116a85bc40cc9",
-      "encoded_id": "nft14p0ya4s8dupza6dhd56qgp9ueyvp0e7sgwh904emvyt2sk7ypnyslnzxg9",
-      "name": "Plot #0185",
-      "minted_at": 1686973482
-    },
-    {
       "launcher_id": "e108ef3d861a8d28bfd2848add738daf9a85ffbf682ee0182c92cc7bd2bbc925",
       "encoded_id": "nft1uyyw70vxr2xj307jsj9d6uud47dgtlaldqhwqxpvjtx8h54meyjsduta4c",
       "name": "Plot #0257",
@@ -5123,12 +2087,6 @@
       "encoded_id": "nft1hz0nfn349ctn84shwfzvtvxqmy3nlsn0t7sesd5g5k0vth0kg2hsrwnhvq",
       "name": "Plot #0413",
       "minted_at": 1686975153
-    },
-    {
-      "launcher_id": "7cf2dc64ebdabaa8ca10e4b819d120d4929342603f8de53edbaa04f991ced880",
-      "encoded_id": "nft10nedce8tm2a23jssujupn5fq6jffxsnq87x720km4gz0nywwmzqq5jtyy7",
-      "name": "Plot #0533",
-      "minted_at": 1686975999
     },
     {
       "launcher_id": "864689e564c5d4548de181deeff1e30816342b7f4314e83f26db0d209591f9fc",
@@ -5143,52 +2101,16 @@
       "minted_at": 1686976168
     },
     {
-      "launcher_id": "17fe717107972b16717389d2d4562871aa421be2c4de79b2493ea4ab6f7e9072",
-      "encoded_id": "nft1zll8zug8ju43vutn38fdg43gwx4yyxlzcn08nvjf86j2kmm7jpeqp0qmh9",
-      "name": "Plot #0682",
-      "minted_at": 1686977003
-    },
-    {
       "launcher_id": "1414c76ffa46c9fd35d82e16627242a6ed2ebda36e0b0dc93719345e80bd37dd",
       "encoded_id": "nft1zs2vwml6gmyl6dwc9ctxyujz5mkja0drdc9smjfhry69aq9axlwsg455et",
       "name": "Plot #0724",
       "minted_at": 1686977160
     },
     {
-      "launcher_id": "9cb676698a986253289f2656e106f6494d04b9885485ea77e528f29222fc7b0f",
-      "encoded_id": "nft1njm8v6v2np39x2ylyetwzphkf9xsfwvg2jz75al99refyghu0v8sr2nwme",
-      "name": "Plot #0732",
-      "minted_at": 1686977346
-    },
-    {
-      "launcher_id": "aa636063e9dd84acab31927fe972ca06236495a41dacfc58498aada413597f5b",
-      "encoded_id": "nft14f3kqclfmkz2e2e3jfl7juk2qc3kf9dyrkk0ckzf32k6gy6e0adszz6zea",
-      "name": "Plot #0818",
-      "minted_at": 1686977814
-    },
-    {
-      "launcher_id": "45bf3bcddaa719f7e1426e7a7da567236636fbd2a403dd2a06392426792675b3",
-      "encoded_id": "nft1gklnhnw65uvl0c2zdea8mft8ydnrd77j5spa62sx8yjzv7fxwkesnxshsw",
-      "name": "Plot #0935",
-      "minted_at": 1686978758
-    },
-    {
       "launcher_id": "f79c95536b51492535b1a639f82a325582944e44fcd7534f73c5a23d6aec7d0c",
       "encoded_id": "nft177wf25mt29yj2dd35culs23j2kpfgnjylnt4xnmnck3r66hv05xqsnnlat",
       "name": "Plot #0982",
       "minted_at": 1686979126
-    },
-    {
-      "launcher_id": "77f9ff2516ae56d751ac144c78e46bf483f1f99f2ffe15f3333c52968ac5f9d8",
-      "encoded_id": "nft1wlul7fgk4etdw5dvz3x83ert7jplr7vl9llptuen83ffdzk9l8vqr7ly6n",
-      "name": "Plot #0020",
-      "minted_at": 1686979287
-    },
-    {
-      "launcher_id": "0035f47e103ea9a2bfe6ca7883c403fd296de15bfdedad6620deb1dcd5a869c7",
-      "encoded_id": "nft1qq6lglss865690lxefug83qrl55kmc2mlhk66e3qm6cae4dgd8rs3pqn50",
-      "name": "Plot #0050",
-      "minted_at": 1686979433
     },
     {
       "launcher_id": "7eaf8b71e06e28f05f9b58e1befe8b6fe8fa3c2f1d5474171ca4475618829ca5",
@@ -5201,48 +2123,6 @@
       "encoded_id": "nft159z0846lc92g99mj0ndx2f3mwuh4v3afc54apec0pflvvhejj5ws5kej4k",
       "name": "Plot #0049",
       "minted_at": 1686979433
-    },
-    {
-      "launcher_id": "d7263c29119e5d26b6dd8bcc195df995453c6256ec5f8f11b3e02c5912ff9aba",
-      "encoded_id": "nft16unrc2g3newjddka30xpjh0ej4znccjka30c7ydnuqk9jyhln2aqnaetc2",
-      "name": "Plot #0070",
-      "minted_at": 1686979572
-    },
-    {
-      "launcher_id": "50d98f4d1648f37af99969477fe01b8b1f1f1891fd8c54fe0e408a2fb70e56df",
-      "encoded_id": "nft12rvc7ngkfreh47ved9rhlcqm3v037xy3lkx9flswgz9zldcw2m0syq6tuu",
-      "name": "Plot #0096",
-      "minted_at": 1686979750
-    },
-    {
-      "launcher_id": "6fc9069edf6d6688b9791e3729d286b0cdb6c074c09990b9b3053cf4536eb9b0",
-      "encoded_id": "nft1dlysd8kld4ng3wtercmjn55xkrxmdsr5czvepwdnq570g5mwhxcq0xuwxa",
-      "name": "Plot #0100",
-      "minted_at": 1686979750
-    },
-    {
-      "launcher_id": "23a021ab9d1e82ca0cca36d517a4ba7622c67af02b2ff88c61ce0ff4f762c385",
-      "encoded_id": "nft1ywszr2uar6pv5rx2xm230f96wc3vv7hs9vhl3rrpec8lfamzcwzszpfuah",
-      "name": "Plot #0106",
-      "minted_at": 1686979924
-    },
-    {
-      "launcher_id": "336f33629d4e6da05f8693a036e84839b13a5f5b0d6351804172b2f37e818918",
-      "encoded_id": "nft1xdhnxc5afek6qhuxjwsrd6zg8xcn5h6mp434rqzpw2e0xl5p3yvqy5m8f4",
-      "name": "Plot #0119",
-      "minted_at": 1686979924
-    },
-    {
-      "launcher_id": "ce802dc1ee39c4ea0c2804324a6e5c5ea14b497f5ae1c015fbb080e762bc913c",
-      "encoded_id": "nft1e6qzms0w88zw5rpgqsey5mjut6s5kjtlttsuq90mkzqwwc4ujy7qpnu2v0",
-      "name": "Plot #0120",
-      "minted_at": 1686979924
-    },
-    {
-      "launcher_id": "373851ccc246b642485bfd116c45d72bd008f58adf26fc6dc4d002e59de5fac3",
-      "encoded_id": "nft1xuu9rnxzg6myyjzml5gkc3wh90gq3av2mun0cmwy6qpwt809ltps9zl8af",
-      "name": "Plot #0128",
-      "minted_at": 1686980098
     },
     {
       "launcher_id": "4adecf4aacdd1d5ed9e2fea473a599eedae29e7aeca2e4a802c4d8ace81896a9",
@@ -5275,106 +2155,10 @@
       "minted_at": 1686980475
     },
     {
-      "launcher_id": "c6db799bffa07eb6311593394bb67a4af6358b23ff63a77e2b450a0612aefadf",
-      "encoded_id": "nft1cmdhnxll5pltvvg4jvu5hdn6ftmrtzerla36wl3tg59qvy4wlt0s84fgqs",
-      "name": "Plot #0198",
-      "minted_at": 1686980475
-    },
-    {
-      "launcher_id": "115023ce61debfa040abad6d3f63f2536354381947fa4fcc38f7f784adb23025",
-      "encoded_id": "nft1z9gz8nnpm6l6qs9t44kn7clj2d34gwqeglaylnpc7lmcftdjxqjsvt3tnn",
-      "name": "Plot #0207",
-      "minted_at": 1686980611
-    },
-    {
       "launcher_id": "5eda2a3f4a6235e03b532610fdb50e3eca8ddd92706c01878e0056ecafeae51d",
       "encoded_id": "nft1tmdz5062vg67qw6nycg0mdgw8m9gmhvjwpkqrpuwqptwetl2u5wsgq0znq",
       "name": "Plot #0203",
       "minted_at": 1686980611
-    },
-    {
-      "launcher_id": "d2b0258620dc01c58c7ccb71acaccdbc87e835d173af35acc368d95f91400a9e",
-      "encoded_id": "nft162cztp3qmsqutrruedc6etxdhjr7sdw3wwhnttxrdrv4ly2qp20qldrxhg",
-      "name": "Plot #0205",
-      "minted_at": 1686980611
-    },
-    {
-      "launcher_id": "e8abd65ec2abb0b8a9dc76fc03be55d23444afd4d37ac81c08da82ccdc5e8719",
-      "encoded_id": "nft1az4avhkz4wct32wuwm7q80j46g6yft756davs8qgm2pvehz7suvs6aum9z",
-      "name": "Plot #0209",
-      "minted_at": 1686980611
-    },
-    {
-      "launcher_id": "2b0f20b8b5d76bf52ba0af1ff8091bc219ee2153897908025f7198c7fcdf8815",
-      "encoded_id": "nft19v8jpw946a4l22aq4u0lszgmcgv7ug2n39ussqjlwxvv0lxl3q2stca2g7",
-      "name": "Plot #0243",
-      "minted_at": 1686980798
-    },
-    {
-      "launcher_id": "836863ef579cce61d4bb7f5ba4d37c90a407f3537e4cb3cf40fd720e7158f46d",
-      "encoded_id": "nft1sd5x8m6hnn8xr49m0ad6f5mujzjq0u6n0ext8n6ql4equu2c73ksuqvald",
-      "name": "Plot #0248",
-      "minted_at": 1686980798
-    },
-    {
-      "launcher_id": "21aa4e8eb5a5a590bced31e838c8b2b0ebe825cb160672c3d3098f871d95fab8",
-      "encoded_id": "nft1yx4yar445kjep08dx85r3j9jkr47sfwtzcr89s7npx8cw8v4l2uqnmufa7",
-      "name": "Plot #0253",
-      "minted_at": 1686980954
-    },
-    {
-      "launcher_id": "4c009b98fdf14f628d4ce8d406ad29f968dc94f4254fb22e104bf94edb360376",
-      "encoded_id": "nft1fsqfhx8a798k9r2var2qdtffl95de985y48mytssf0u5akekqdmq2vja8c",
-      "name": "Plot #0267",
-      "minted_at": 1686980954
-    },
-    {
-      "launcher_id": "5a19b13212d036761510d10076539f84ee0d600eb9143cf5fa6f72381e7b5fe9",
-      "encoded_id": "nft1tgvmzvsj6qm8v9gs6yq8v5ulsnhq6cqwhy2rea06daers8nmtl5sgjledx",
-      "name": "Plot #0287",
-      "minted_at": 1686981149
-    },
-    {
-      "launcher_id": "abf101a35d57a0d09c5770c6e1612cf85df3db7b49864396fea29e2458738c53",
-      "encoded_id": "nft140csrg6a27sdp8zhwrrwzcfvlpwl8kmmfxry89h7520zgkrn33fs0gldky",
-      "name": "Plot #0276",
-      "minted_at": 1686981149
-    },
-    {
-      "launcher_id": "ce8a2a546a5c3c3f9507802233ab8baeff3230b978a5ae56226c9edda549271d",
-      "encoded_id": "nft1e69z54r2ts7rl9g8sq3r82ut4mlnyv9e0zj6u43zdj0dmf2fyuwsxn0r33",
-      "name": "Plot #0298",
-      "minted_at": 1686981149
-    },
-    {
-      "launcher_id": "2c6d3900e64ea02de153a7c1034f8a508ec76eb8cbc60c841c56a659e09fc673",
-      "encoded_id": "nft193knjq8xf6szmc2n5lqsxnu22z8vwm4ce0rqepqu26n9ncylceesghd3ml",
-      "name": "Plot #0301",
-      "minted_at": 1686981370
-    },
-    {
-      "launcher_id": "c6ffa0020f6abdff5e27191afbdf02666d4772acd731145f641ae70f5ed5bafa",
-      "encoded_id": "nft1cml6qqs0d27l7h38ryd0hhczvek5wu4v6uc3ghmyrtns7hk4htaqql7c3h",
-      "name": "Plot #0307",
-      "minted_at": 1686981370
-    },
-    {
-      "launcher_id": "85788971322120a3f1112fb3999ff53fd7b9a9aad8f90e8fdc34a327c333c062",
-      "encoded_id": "nft1s4ugjufjyys28ug397een8l48ltmn2d2mrusar7uxj3j0sencp3qksjk9m",
-      "name": "Plot #0328",
-      "minted_at": 1686981528
-    },
-    {
-      "launcher_id": "8f377ed5b998c0a1b7ae697592cfb7d30a057168b555af9824c55833e9c65fe2",
-      "encoded_id": "nft13umha4denrq2rdawd96e9nah6v9q2utgk426lxpyc4vr86wxtl3qrp9dqq",
-      "name": "Plot #0350",
-      "minted_at": 1686981528
-    },
-    {
-      "launcher_id": "f14c3d6979583e4af92947b808d067c9029cd7ce7007b0d74f4f9c255d0b7c09",
-      "encoded_id": "nft179xr66tetqly47ffg7uq35r8eypfe47wwqrmp460f7wz2hgt0sys8743aq",
-      "name": "Plot #0349",
-      "minted_at": 1686981528
     },
     {
       "launcher_id": "fef4eb95407bca73b11d748d4d8da9673cf35b5b0162f0d4d7355c8a5468d99e",
@@ -5395,57 +2179,9 @@
       "minted_at": 1686981658
     },
     {
-      "launcher_id": "77bcfb9030e2c5b41ba1da67b5d42c0e883a21f1dd64ce4b177878d2e5566acd",
-      "encoded_id": "nft1w770hypsutzmgxapmfnmt4pvp6yr5g03m4jvujch0pud9e2kdtxs6a5e05",
-      "name": "Plot #0399",
-      "minted_at": 1686981868
-    },
-    {
-      "launcher_id": "7ee981bcded5b3d499e4e8e81cb40f583665992f55d44d213512cb661e320439",
-      "encoded_id": "nft10m5cr0x76keafx0yar5pedq0tqmxtxf02h2y6gf4zt9kv83jqsusw7uk3k",
-      "name": "Plot #0400",
-      "minted_at": 1686981868
-    },
-    {
-      "launcher_id": "954385d4f445dac8b7c11c51f73add638814432711722161feb422a120f1f571",
-      "encoded_id": "nft1j4pct485ghdv3d7pr3glwwkavwypgse8z9ezzc07ks32zg8374csl6xkjs",
-      "name": "Plot #0387",
-      "minted_at": 1686981868
-    },
-    {
-      "launcher_id": "c4b801b78ef5375197d986e6251c3758b43b4d98530c62e96e1e987c4907c2ca",
-      "encoded_id": "nft1cjuqrduw75m4r97esmnz28phtz6rknvc2vxx96twr6v8cjg8ct9qr3cfu6",
-      "name": "Plot #0385",
-      "minted_at": 1686981868
-    },
-    {
-      "launcher_id": "7ddb14892023300d7bc2b7ed20b295c80a17f2442b6adadffa069af222427908",
-      "encoded_id": "nft10hd3fzfqyvcq677zklkjpv54eq9p0ujy9d4d4hl6q6d0ygjz0yyqy33f9f",
-      "name": "Plot #0406",
-      "minted_at": 1686982074
-    },
-    {
-      "launcher_id": "039d762f751bbac6c1bb08f5cc2d7f9c133b20dacd81a98c2a7e8228c4ed5a23",
-      "encoded_id": "nft1qwwhvtm4rwavdsdmpr6ucttlnsfnkgx6ekq6nrp206pz338dtg3shd82g7",
-      "name": "Plot #0435",
-      "minted_at": 1686982231
-    },
-    {
       "launcher_id": "1dfb3b8415ee39cabb4cbbd871eca2e24bcfe9598eef5e3b7a44ccf96d5c85f5",
       "encoded_id": "nft1rhanhpq4acuu4w6vh0v8rm9zuf9ul62e3mh4uwm6gnx0jm2ush6s245g0s",
       "name": "Plot #0431",
-      "minted_at": 1686982231
-    },
-    {
-      "launcher_id": "2afd881086edf476e5e6648e8eb4bd5fb49f0d4d31a3257cab77b43566c89fc1",
-      "encoded_id": "nft19t7csyyxah68de0xvj8gad9at76f7r2dxx3j2l9tw76r2ekgnlqszt0f62",
-      "name": "Plot #0439",
-      "minted_at": 1686982231
-    },
-    {
-      "launcher_id": "53d042fea2afab3b1bdb97af42f3552b7b5e2434a2e0facfde2a8452bfe9c06c",
-      "encoded_id": "nft120gy9l4z474nkx7mj7h59u649da4ufp55ts04n7792z990lfcpkq8gh5sd",
-      "name": "Plot #0432",
       "minted_at": 1686982231
     },
     {
@@ -5461,70 +2197,10 @@
       "minted_at": 1686982231
     },
     {
-      "launcher_id": "64ee9170fadf86a8cc3a8febb8fa52552259c37b76084b011654b8ea0f6230dc",
-      "encoded_id": "nft1vnhfzu86m7r23np63l4m37jj2539nsmmwcyykqgk2juw5rmzxrwqvs6qkk",
-      "name": "Plot #0469",
-      "minted_at": 1686982350
-    },
-    {
-      "launcher_id": "69bf900e6f9dd56d8485b7b450ba63cb647b67266740a8c619fcfa3ea94912e5",
-      "encoded_id": "nft1dxleqrn0nh2kmpy9k769pwnredj8keexvaq233selnara22fztjs52ggqz",
-      "name": "Plot #0470",
-      "minted_at": 1686982350
-    },
-    {
-      "launcher_id": "6dd1c32e4ba09ca70ec189974566ab60eafbc36e08b076b05c80a638f14e6c2a",
-      "encoded_id": "nft1dhguxtjt5zw2wrkp3xt52e4tvr40hsmwpzc8dvzusznr3u2wds4qwrf7tu",
-      "name": "Plot #0467",
-      "minted_at": 1686982350
-    },
-    {
-      "launcher_id": "b37333a6d4b9514190596387ee9ed226f6efee311e79535a5bbf43086899fec3",
-      "encoded_id": "nft1kden8fk5h9g5ryzevwr7a8kjymmwlm33reu4xkjmhapss6yelmpsmxtkkg",
-      "name": "Plot #0454",
-      "minted_at": 1686982350
-    },
-    {
-      "launcher_id": "b54e29248d0d45af22a1d7d522665442f386918636469012d51e032895633be6",
-      "encoded_id": "nft1k48zjfydp4z67g4p6l2jyej5gtecdyvxxerfqyk4rcpj39tr80nqz9xjxd",
-      "name": "Plot #0474",
-      "minted_at": 1686982350
-    },
-    {
       "launcher_id": "f9ad825a95af60f065677d2213b83633caf2834a5855d1059dfe7fa707869497",
       "encoded_id": "nft1lxkcyk544as0qet8053p8wpkx0909q62tp2azpvalel6wpuxjjtsqxnr42",
       "name": "Plot #0462",
       "minted_at": 1686982350
-    },
-    {
-      "launcher_id": "313b04714655b302b29317928d2fc77c3360d713387cdb6854ec98a9bf934073",
-      "encoded_id": "nft1xyasgu2x2kes9v5nz7fg6t780sekp4cn8p7dk6z5ajv2n0ungpesmkp5l6",
-      "name": "Plot #0478",
-      "minted_at": 1686982546
-    },
-    {
-      "launcher_id": "48a380dca95bb2ed5406a2c57c13708620072ab3a65f0fdd60ef3a3d203c9d8e",
-      "encoded_id": "nft1fz3cph9ftwew64qx5tzhcymsscsqw24n5e0slhtqauar6gpunk8q0q8ey5",
-      "name": "Plot #0483",
-      "minted_at": 1686982546
-    },
-    {
-      "launcher_id": "9d61f9e985a7f62c8bd991878110be36c3fbd3d23dae5023806cdf963c93072a",
-      "encoded_id": "nft1n4sln6v95lmzez7ejxrczy97xmplh57j8kh9qguqdn0ev0ynqu4q6q4wef",
-      "name": "Plot #0480",
-      "minted_at": 1686982546
-    },
-    {
-      "launcher_id": "75a1c18a63f3f8a99cfd048d89ab6e1be67f081395583b5eeecbb18e40c4ff94",
-      "encoded_id": "nft1wksurznr70u2n88aqjxcn2mwr0n87zqnj4vrkhhwewccusxyl72qav2xj2",
-      "name": "Plot #0540",
-      "minted_at": 1686982866
-    },
-    {
-      "launcher_id": "c9568d6002366487bc69c14f06fd2eb715f6388657405e6869cfb85c0b34500b",
-      "encoded_id": "nft1e9tg6cqzxejg00rfc98sdlfwku2lvwyx2aq9u6rfe7u9cze52q9s7n6e0d",
-      "name": "Plot #0542",
-      "minted_at": 1686982866
     },
     {
       "launcher_id": "4b5b67c1216289b29dc1f491a36b57b57612e6e88e190b954a985797af25c73c",
@@ -5533,58 +2209,10 @@
       "minted_at": 1686983038
     },
     {
-      "launcher_id": "6502ae7f395f14bc90bd1e8a23fe20efc051c26131f3baae009e23fd22241de6",
-      "encoded_id": "nft1v5p2uleetu2tey9ar69z8l3qalq9rsnpx8em4tsqnc3l6g3yrhnqryv6xy",
-      "name": "Plot #0571",
-      "minted_at": 1686983038
-    },
-    {
-      "launcher_id": "695492eff4812c803fdc6686d9b53a264d5e83887b5bedcf543e96054922dbc9",
-      "encoded_id": "nft1d92f9ml5sykgq07uv6rdndf6yex4aqug0dd7mn6586tq2jfzm0yselsn9f",
-      "name": "Plot #0566",
-      "minted_at": 1686983038
-    },
-    {
-      "launcher_id": "fa49e4f21e77667c781e85088b71753a94917f0899cf7ca29459b8f8f9b9161f",
-      "encoded_id": "nft1lfy7fus7wan8c7q7s5ygkut4822fzlcgn88heg55txu037dezc0sl8t86z",
-      "name": "Plot #0573",
-      "minted_at": 1686983038
-    },
-    {
-      "launcher_id": "9820a567ae1e07a5328af0ec2d838ad9139c85d1c3eff2403a59cd00dd9b4199",
-      "encoded_id": "nft1nqs22eawrcr62v527rkzmqu2myfeepw3c0hlysp6t8xsphvmgxvsz9fcqa",
-      "name": "Plot #0586",
-      "minted_at": 1686983202
-    },
-    {
       "launcher_id": "cae7ba9dc860f4234f8de616bc26ac7c4507d826ab26964708a9ef8e2bab28d0",
       "encoded_id": "nft1etnm48wgvr6zxnuducttcf4v03zs0kpx4vnfv3cg48hcu2at9rgqzajnm3",
       "name": "Plot #0588",
       "minted_at": 1686983202
-    },
-    {
-      "launcher_id": "457db2c2b5d0ceaaa8180c3cc0d85cd02c9236f24711f9a2f19f6c2866979ab1",
-      "encoded_id": "nft1g47m9s446r8242qcps7vpkzu6qkfydhjguglngh3nakzse5hn2cszqckr3",
-      "name": "Plot #0617",
-      "minted_at": 1686983361
-    },
-    {
-      "launcher_id": "8066cb820625d7e9ec3f1cbaf1e765c506d9bf4120cab884b00e0a558a0d76b0",
-      "encoded_id": "nft1spnvhqsxyht7nmplrja0rem9c5rdn06pyr9t3p9spc99tzsdw6cqqvv0ps",
-      "name": "Plot #0624",
-      "minted_at": 1686983361
-    },
-    {
-      "launcher_id": "d507c172f64a7dc5f1fe6ff7a6a4aeac70735f7f654f0825b412c2546c1735fa",
-      "encoded_id": "nft165ruzuhkff7utu07dlm6df9w43c8xhmlv48ssfd5ztp9gmqhxhaqflkgs3",
-      "name": "Plot #0604",
-      "minted_at": 1686983361
-    },
-    {
-      "launcher_id": "1a78dc0618361624b0048114fa3dfb56e6097b3f4805793cd125eb47bb52a039",
-      "encoded_id": "nft1rfudcpscxctzfvqysy20500m2mnqj7elfqzhj0x3yh450w6j5qus9nwxxf",
-      "name": "Plot #0629",
-      "minted_at": 1686983536
     },
     {
       "launcher_id": "d2215ba971dcc7416d9d16271aef37da624c15d81c2126bbeb20095cdd069cbb",
@@ -5593,75 +2221,9 @@
       "minted_at": 1686983536
     },
     {
-      "launcher_id": "f0b8ec0b781536cb6fdbf61ca965a5622f596e3a41acfe1b38e3534667cf5296",
-      "encoded_id": "nft17zuwczmcz5mvkm7m7cw2jed9vgh4jm36gxk0uxecudf5ve7022tqysvsjc",
-      "name": "Plot #0626",
-      "minted_at": 1686983536
-    },
-    {
-      "launcher_id": "02b8649dc32f0a7c148404a81c0ce281c430a5f564f2e0768dfe88b2ad7c61ea",
-      "encoded_id": "nft1q2uxf8wr9u98c9yyqj5pcr8zs8zrpf04vnewqa5dl6yt9ttuv84q9m9l78",
-      "name": "Plot #0675",
-      "minted_at": 1686983676
-    },
-    {
-      "launcher_id": "8e811db0af44f4272233858166cb8e0781068ad0b726ebb94ea5b38d48035ad4",
-      "encoded_id": "nft136q3mv90gn6zwg3nskqkdjuwq7qsdzkskunwhw2w5kec6jqrtt2qkwwczm",
-      "name": "Plot #0661",
-      "minted_at": 1686983676
-    },
-    {
-      "launcher_id": "ff141a0e58ba7d13f29dd133b8cdbc6588144449f98e652d8a834fd619fafd2f",
-      "encoded_id": "nft1lu2p5rjchf738u5a6yem3nduvkypg3zflx8x2tv2sd8avx06l5hs9vpnq8",
-      "name": "Plot #0656",
-      "minted_at": 1686983676
-    },
-    {
-      "launcher_id": "32bb1936ddb8c4ef1ca851a01a3d659ecdcbed9447b51146a6814cfbf300f7f4",
-      "encoded_id": "nft1x2a3jdkahrzw789g2xsp50t9nmxuhmv5g763z34xs9x0hucq7l6qvcfzvr",
-      "name": "Plot #0697",
-      "minted_at": 1686983865
-    },
-    {
-      "launcher_id": "629fbf3c528f66afad56282b8f6dc4ae674a713529c4c7151acad08726c42a6a",
-      "encoded_id": "nft1v20m70zj3an2lt2k9q4c7mwy4en55uf498zvw9g6etggwfky9f4q4t2umu",
-      "name": "Plot #0677",
-      "minted_at": 1686983865
-    },
-    {
-      "launcher_id": "8f5aa3d91259dbd7332a762a95dd5852c509fcffa6ef3c267ed2a59403928a79",
-      "encoded_id": "nft13ad28kgjt8dawve2wc4fth2c2tzsnl8l5mhncfn762jegquj3fus5jgzku",
-      "name": "Plot #0686",
-      "minted_at": 1686983865
-    },
-    {
-      "launcher_id": "c953b8f788099658f637ad8fb266463a6b9f5357b2ced8c88c7e80fca23aaf04",
-      "encoded_id": "nft1e9fm3augpxt93a3h4k8myejx8f4e756hkt8d3jyv06q0eg364uzq8y7hk2",
-      "name": "Plot #0683",
-      "minted_at": 1686983865
-    },
-    {
-      "launcher_id": "7aa38901c1969bcc085a6baf831e49943aae384bb61278bfd5c4cba780b5a647",
-      "encoded_id": "nft1023cjqwpj6duczz6dwhcx8jfjsa2uwztkcf83074cn960q945ersgs5ngd",
-      "name": "Plot #0717",
-      "minted_at": 1686984051
-    },
-    {
-      "launcher_id": "7bf842ccd8ddcfe0475c2232143350f09fbd2ae548cf4a76a20a6106c648eb84",
-      "encoded_id": "nft100uy9nxcmh87q36uygepgv6s7z0m62h9fr855a4zpfssd3jgawzqx2gywl",
-      "name": "Plot #0706",
-      "minted_at": 1686984051
-    },
-    {
       "launcher_id": "bae2ee1805b1edeed2561ac6bd0b9412ad6e108be8c5151a78f7b2ad53ce1e6d",
       "encoded_id": "nft1ht3wuxq9k8k7a5jkrtrt6zu5z2kkuyytarz32xnc77e2657wreks7xtp7q",
       "name": "Plot #0723",
-      "minted_at": 1686984051
-    },
-    {
-      "launcher_id": "c58c85d27d3f74d7714710e1e369047aa8d36eb7e7baa167d6bc1583da483c26",
-      "encoded_id": "nft1ckxgt5na8a6dwu28zrs7x6gy025dxm4hu7a2ze7khs2c8kjg8snq9twt5a",
-      "name": "Plot #0722",
       "minted_at": 1686984051
     },
     {
@@ -5671,33 +2233,9 @@
       "minted_at": 1686984051
     },
     {
-      "launcher_id": "f4229e0bae4c7b609755446bc5446241f7726a96168aa92841cad23e1b4967fd",
-      "encoded_id": "nft17s3fuzawf3akp964g34u23rzg8mhy65kz692j2zpetfrux6fvl7s782fz5",
-      "name": "Plot #0716",
-      "minted_at": 1686984051
-    },
-    {
-      "launcher_id": "00d5eb7efdd9c23f0b0524cce03486afac2c576bd6f82483c20d067916855f44",
-      "encoded_id": "nft1qr27klham8pr7zc9ynxwqdyx47kzc4mt6muzfq7zp5r8j959tazq9c9438",
-      "name": "Plot #0738",
-      "minted_at": 1686984266
-    },
-    {
       "launcher_id": "a5684fc8bac1afba0467627ac5bb23c8a7842d8da6eecf2fa0cbf2874be39060",
       "encoded_id": "nft1545ylj96cxhm5pr8vfavtwerezncgtvd5mhv7taqe0egwjlrjpsq3t2wda",
       "name": "Plot #0744",
-      "minted_at": 1686984266
-    },
-    {
-      "launcher_id": "a9a8a0e4579392f9b700e8095a9cc42dc8ac379569f41dbc28f9c878361c163a",
-      "encoded_id": "nft14x52pezhjwf0ndcqaqy448xy9hy2cdu4d86pm0pgl8y8sdsuzcaq2vyufu",
-      "name": "Plot #0742",
-      "minted_at": 1686984266
-    },
-    {
-      "launcher_id": "e1e037f0d75f4d1ec7c0edf8b47a19532f95cc8a52352e4c7c78d710eda5cdee",
-      "encoded_id": "nft1u8sr0uxhtax3a37qahutg7se2vhetny22g6junru0rt3pmd9ehhqcl6j7q",
-      "name": "Plot #0728",
       "minted_at": 1686984266
     },
     {
@@ -5707,28 +2245,10 @@
       "minted_at": 1686984266
     },
     {
-      "launcher_id": "04b1921a2b66b1e83728ec0e345bc8b8eceeafcbf72848a56496e38e03a86472",
-      "encoded_id": "nft1qjceyx3tv6c7sdegas8rgk7ghrkwat7t7u5y3ftyjm3cuqagv3eqtpuz40",
-      "name": "Plot #0755",
-      "minted_at": 1686984451
-    },
-    {
       "launcher_id": "a3733a6fe077a1d739c0a74f0250182b7b9558da958ec7538b8fe60a8de48e96",
       "encoded_id": "nft15den5mlqw7sawwwq5a8sy5qc9dae2kx6jk8vw5ut3lnq4r0y36tq8hykx9",
       "name": "Plot #0763",
       "minted_at": 1686984451
-    },
-    {
-      "launcher_id": "cb711a9ee3b7639aea44b2cce28cdf75815f7a3d7e5916df230b563a3086643b",
-      "encoded_id": "nft1edc348hrka3e46jyktxw9rxlwkq4773a0ev3dherpdtr5vyxvsasncvtfu",
-      "name": "Plot #0775",
-      "minted_at": 1686984451
-    },
-    {
-      "launcher_id": "5910c7ae98c4f244ea8aeace9712a094b8a34f449ba649797b960551dd1cc163",
-      "encoded_id": "nft1tygv0t5ccneyf652at8fwy4qjju2xn6ynwnyj7tmjcz4rhguc93sendjf2",
-      "name": "Plot #0792",
-      "minted_at": 1686984659
     },
     {
       "launcher_id": "91b334edddc8924b23ab3b15a59d481df5161a83f04ca0b710c858f8a2797000",
@@ -5743,81 +2263,15 @@
       "minted_at": 1686984659
     },
     {
-      "launcher_id": "cf3c0e9b03fb8e687a8ae4d3c0c19977023a2afcf5073b06da50cd375398108c",
-      "encoded_id": "nft1eu7qaxcrlw8xs752unfupsvewupr52hu75rnkpk62rxnw5uczzxqt5vsrd",
-      "name": "Plot #0785",
-      "minted_at": 1686984659
-    },
-    {
-      "launcher_id": "9cbe2c3add52b784c96188c6ed79504029421bc26afa9251e995d8342f7514bf",
-      "encoded_id": "nft1njlzcwka22mcfjtp3rrw672sgq55yx7zdtafy50fjhvrgtm4zjlss8ldte",
-      "name": "Plot #0817",
-      "minted_at": 1686984862
-    },
-    {
-      "launcher_id": "271aa35c04980efc82c01dfaf795f8c949620c4c6ff7a5be50c8cd449376e8e9",
-      "encoded_id": "nft1yud2xhqynq80eqkqrha0090ce9ykyrzvdlm6t0jserx5fymkar5s4dquqd",
-      "name": "Plot #0838",
-      "minted_at": 1686985003
-    },
-    {
-      "launcher_id": "0b57d825162af93d59416c79f21b41c65df6714d33d5be6848b9a57b2b0bb3fe",
-      "encoded_id": "nft1pdtasfgk9tun6k2pd3ulyx6pcewlvu2dx02mu6zghxjhk2ctk0lqtgmw40",
-      "name": "Plot #0861",
-      "minted_at": 1686985169
-    },
-    {
-      "launcher_id": "640c6bb08b0ce76791afb2893327f04c98fe35eb7d57c39464feaa06528deb19",
-      "encoded_id": "nft1vsxxhvytpnnk0yd0k2ynxflsfjv0ud0t04tu89ryl64qv55davvs3mrla7",
-      "name": "Plot #0864",
-      "minted_at": 1686985169
-    },
-    {
-      "launcher_id": "7da5c8da7d0fc7ac4f02bac2848ca08eb5c92e77537bb52d6cb28e296172965e",
-      "encoded_id": "nft10kju3knaplr6cnczhtpgfr9q366ujtnh2dam2ttvk28zjctjje0qvss4mf",
-      "name": "Plot #0863",
-      "minted_at": 1686985169
-    },
-    {
-      "launcher_id": "00b39efdfb9ce5125d8635b007b4895ee08358aa8f5151123e2c3c19d5db2cc9",
-      "encoded_id": "nft1qzeeal0mnnj3yhvxxkcq0dyftmsgxk923ag4zy379s7pn4wm9nys4g4hd4",
-      "name": "Plot #0895",
-      "minted_at": 1686985373
-    },
-    {
-      "launcher_id": "30ed75797963126e62a63d6ffdfa4fecc103e429722aa2fb791572cb5094fa9c",
-      "encoded_id": "nft1xrkh27tevvfxuc4x84hlm7j0anqs8epfwg4297mez4evk5y5l2wqc89zw9",
-      "name": "Plot #0882",
-      "minted_at": 1686985373
-    },
-    {
       "launcher_id": "40021c69ae7b7c7c613d2f5b490205b18087dd441d27c34b3772b2b3adf99320",
       "encoded_id": "nft1gqppc6dw0d78ccfa9ad5jqs9kxqg0h2yr5nuxjehw2et8t0ejvsqyqr8gf",
       "name": "Plot #0923",
       "minted_at": 1686985543
     },
     {
-      "launcher_id": "b6c8322e6d217bfa3ee3e2daa175af4c837805e80ad36daa7413964c818d7634",
-      "encoded_id": "nft1kmyrytndy9al50hrutd2zad0fjphsp0gptfkm2n5zwtyeqvdwc6qnumvww",
-      "name": "Plot #0906",
-      "minted_at": 1686985543
-    },
-    {
-      "launcher_id": "cfa61b0cce79f2988e492c80efad35d18837f5a319c18fd37037ef4700abeb94",
-      "encoded_id": "nft1e7npkrxw08ef3rjf9jqwltf46xyr0adrr8qcl5msxlh5wq9taw2qsqutvj",
-      "name": "Plot #0917",
-      "minted_at": 1686985543
-    },
-    {
       "launcher_id": "0a75a02646f6c0177817ac6de2a0aa1473a77db01684cb17fb1b4ad3bf0437e5",
       "encoded_id": "nft1pf66qfjx7mqpw7qh43k79g92z3e6wldsz6zvk9lmrd9d80cyxljsuvmzdl",
       "name": "Plot #0932",
-      "minted_at": 1686985736
-    },
-    {
-      "launcher_id": "c7034b08078cade5636cc37d5f13fe3d26dc7d47bdb90e084892802f46f765e3",
-      "encoded_id": "nft1cup5kzq83jk72cmvcd747yl785ndcl28hkusuzzgj2qz73hhvh3s2hycvv",
-      "name": "Plot #0936",
       "minted_at": 1686985736
     },
     {
@@ -5830,18 +2284,6 @@
       "launcher_id": "46f26a0ef86fc43e8bdfe2cd28816ca0ef8ff1c334663c903460fdeb72328b3a",
       "encoded_id": "nft1gmex5rhcdlzraz7lutxj3qtv5rhcluwrx3nreyp5vr77ku3j3vaq60ylvw",
       "name": "Plot #0980",
-      "minted_at": 1686986158
-    },
-    {
-      "launcher_id": "86ad7fcc89e6da8663a99879887d344f11ae6efbb1dca221879c562550b59fba",
-      "encoded_id": "nft1s6khlnyfumdgvcafnpucslf5fug6umhmk8w2ygv8n3tz2594n7aqsg3a0h",
-      "name": "Plot #0990",
-      "minted_at": 1686986158
-    },
-    {
-      "launcher_id": "894c4d3b7be49545ef68163438fff16d6a2245d39159ee62e5c5d5aa0bd6d5e5",
-      "encoded_id": "nft139xy6wmmuj25tmmgzc6r3ll3d44zy3wnj9v7uch9ch265z7k6hjssk6vf3",
-      "name": "Plot #0989",
       "minted_at": 1686986158
     }
   ],
