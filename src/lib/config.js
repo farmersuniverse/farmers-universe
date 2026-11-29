@@ -26,6 +26,7 @@ export const WHITELIST_CUTOFF = "2025-09-25T00:00:00Z";
 
 export const V1_COLLECTIONS = {
   Plots: "col14r2wulg445p8samn0fnwyjcl3ezm0nex930j9sez9rzen5fvlkcsd2uhwa",
+  XPlots: "col1waw98xqcfp2e2q9445yh0fuqdxdwd3ssxs0h85sqhd7v78ndqggsq65d6w",
   Tractors: "col15mk0rct6ctzf4dtd8ppdkxr5rmqltspsmhcavajdakltz6muf2hs585u9e",
   Farmers: "col1mj392pfpsfhcyxaecscucld2w2ydn454k99xwpdfyfnwfz2632ashlsx4z",
 };
@@ -34,14 +35,17 @@ export const MIGRATION_TRACKS = [
   {
     key: "astro_plot",
     title: "Astro-Plot V2",
-    ratioLabel: "2 Plots V1 → 1 Astro-Plot V2",
+    ratioBadge: "2:1 / 4:1",
+    ratioLabel: "2 Plots V1, 4 XPLOTS, or 1 Plot + 2 XPLOTS → 1 Astro-Plot V2",
     inputCategory: "Plots",
+    categoryWeights: { Plots: 2, XPlots: 1 },
+    requiredWeight: 4,
     requiredCount: 2,
     season0Power: 100,
     previewImage: `https://gateway.pinata.cloud/ipfs/${IPFS_IMAGES_CID}/astro_plot_01.png`,
     accent: "emerald",
     description:
-      "Orbital biodome farm plot forged from 2 eligible V1 Plots. Core yield engine for Season 0.",
+      "Orbital biodome farm plot forged from 2 eligible V1 Plots (2 pts each), 4 eligible XPLOTS (1 pt each), or 1 Plot + 2 XPLOTS (4 pts total). Core yield engine for Season 0.",
   },
   {
     key: "astro_rover",

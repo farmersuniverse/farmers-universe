@@ -144,7 +144,7 @@ export default function App() {
 
   // Whitelist lookup & Auto-Batch state
   const [lookupAddress, setLookupAddress] = useState("");
-  const [userNfts, setUserNfts] = useState({ Plots: [], Tractors: [], Farmers: [], capsule: [] });
+  const [userNfts, setUserNfts] = useState({ Plots: [], XPlots: [], Tractors: [], Farmers: [], capsule: [] });
   const [scanLoading, setScanLoading] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);
 
@@ -337,7 +337,7 @@ export default function App() {
     setReservation(null);
 
     try {
-      const grouped = { Plots: [], Tractors: [], Farmers: [], capsule: [] };
+      const grouped = { Plots: [], XPlots: [], Tractors: [], Farmers: [], capsule: [] };
       let page = null;
       for (let i = 0; i < 15; i++) {
         const url = new URL(`https://api.mintgarden.io/address/${addr}/nfts`);
@@ -353,11 +353,13 @@ export default function App() {
           const lid = (nft.id || nft.launcher_id || "").toLowerCase();
           const match = whitelistIndex.byId.get(lid);
           if (match) {
+            if (!grouped[match.category]) grouped[match.category] = [];
             grouped[match.category].push({
               launcher_id: lid,
               encoded_id: nft.encoded_id || match.encoded_id,
               name: nft.name || match.name,
               thumbnail: nft.thumbnail_uri,
+              category: match.category,
             });
             continue;
           }
@@ -386,14 +388,45 @@ export default function App() {
     }
   }
 
-  const eligibleForCurrentTrack = userNfts[track.inputCategory] || [];
+  const eligibleForCurrentTrack = track.categoryWeights
+    ? Object.keys(track.categoryWeights).flatMap((cat) =>
+        (userNfts[cat] || []).map((n) => ({
+          ...n,
+          category: n.category || cat,
+          weight: track.categoryWeights[cat] || 1,
+        }))
+      )
+    : userNfts[track.inputCategory] || [];
 
-  // Auto-Batch: selects exact required batch size (2 Plots, 2 Tractors, 10 Farmers, or 2 Capsules)
+  const weightById = new Map(
+    eligibleForCurrentTrack.map((n) => [n.launcher_id, n.weight || 1])
+  );
+  const selectedWeight = track.categoryWeights
+    ? selectedIds.reduce((sum, id) => sum + (weightById.get(id) || 1), 0)
+    : selectedIds.length;
+  const requiredTarget = track.requiredWeight || track.requiredCount;
+  const isSelectionComplete = selectedWeight === requiredTarget;
+
+  function computeAutoBatch() {
+    if (track.categoryWeights) {
+      const plots = (userNfts.Plots || []).map((n) => n.launcher_id);
+      const xplots = (userNfts.XPlots || []).map((n) => n.launcher_id);
+      if (plots.length >= 2) return plots.slice(0, 2);
+      if (plots.length >= 1 && xplots.length >= 2) return [plots[0], ...xplots.slice(0, 2)];
+      if (xplots.length >= 4) return xplots.slice(0, 4);
+      return [];
+    }
+    return eligibleForCurrentTrack.length >= track.requiredCount
+      ? eligibleForCurrentTrack.slice(0, track.requiredCount).map((n) => n.launcher_id)
+      : [];
+  }
+
+  const autoBatchIds = computeAutoBatch();
+
+  // Auto-Batch: selects exact required batch (2 Plots / 1 Plot+2 XPLOTS / 4 XPLOTS, 2 Tractors, 10 Farmers, or 2 Capsules)
   function handleAutoBatch() {
-    const batch = eligibleForCurrentTrack
-      .slice(0, track.requiredCount)
-      .map((n) => n.launcher_id);
-    setSelectedIds(batch);
+    if (!autoBatchIds.length) return;
+    setSelectedIds(autoBatchIds);
     setReservation(null);
     setGeneratedOffer(null);
     setMigrateStatus(null);
@@ -405,6 +438,12 @@ export default function App() {
     setMigrateStatus(null);
     setSelectedIds((prev) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (track.categoryWeights) {
+        const currentW = prev.reduce((s, x) => s + (weightById.get(x) || 1), 0);
+        const addW = weightById.get(id) || 1;
+        if (currentW + addW > track.requiredWeight) return prev;
+        return [...prev, id];
+      }
       if (prev.length >= track.requiredCount) return prev;
       return [...prev, id];
     });
@@ -840,7 +879,7 @@ export default function App() {
                   <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                     {whitelistLoading
                       ? "..."
-                      : (whitelistIndex?.total || 14968).toLocaleString()}
+                      : (whitelistIndex?.total || 14797).toLocaleString()}
                   </div>
                 </div>
                 <div className="rounded-xl sm:rounded-2xl bg-white/90 border border-amber-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-2.5 sm:p-3 min-w-0">
@@ -964,7 +1003,7 @@ export default function App() {
                       <span
                         className={`text-[10px] sm:text-[11px] shrink-0 font-semibold px-1.5 sm:px-2 py-0.5 rounded-full ${acc.badgeLight} dark:bg-white/10 dark:text-slate-200`}
                       >
-                        {t.requiredCount}:1
+                        {t.ratioBadge || `${t.requiredCount}:1`}
                       </span>
                     </div>
                     <div className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mb-1.5 sm:mb-2 leading-snug">
@@ -993,10 +1032,12 @@ export default function App() {
                   </div>
                   <button
                     onClick={handleAutoBatch}
-                    disabled={eligibleForCurrentTrack.length < track.requiredCount}
+                    disabled={autoBatchIds.length === 0}
                     className="px-3.5 py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 hover:bg-emerald-200/80 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/25 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition touch-manipulation"
                   >
-                    Auto-Batch ({track.requiredCount})
+                    {track.categoryWeights
+                      ? `Auto-Batch (${requiredTarget} pts)`
+                      : `Auto-Batch (${track.requiredCount})`}
                   </button>
                 </div>
 
@@ -1032,7 +1073,7 @@ export default function App() {
                     <strong className="text-slate-900 dark:text-white">Sage Wallet</strong> to load
                     eligible{" "}
                     <strong className="text-slate-900 dark:text-white">
-                      {track.inputCategory}
+                      {track.categoryWeights ? "Plots / XPLOTS" : track.inputCategory}
                     </strong>{" "}
                     verified against{" "}
                     <a
@@ -1072,8 +1113,21 @@ export default function App() {
                             </div>
                           )}
                           <div className="p-2">
-                            <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
-                              {nft.name}
+                            <div className="flex items-center justify-between gap-1">
+                              <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                                {nft.name}
+                              </div>
+                              {track.categoryWeights && (
+                                <span
+                                  className={`text-[9px] shrink-0 font-bold px-1.5 py-0.5 rounded-full ${
+                                    nft.category === "Plots"
+                                      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                                      : "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
+                                  }`}
+                                >
+                                  {nft.category === "Plots" ? "2 pts" : "1 pt"}
+                                </span>
+                              )}
                             </div>
                             <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate">
                               {nft.launcher_id.slice(0, 12)}...
@@ -1095,7 +1149,9 @@ export default function App() {
                       <span>2-Step Burn-to-Mint</span>
                     </h3>
                     <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-                      {selectedIds.length} / {track.requiredCount} selected
+                      {track.categoryWeights
+                        ? `${selectedWeight} / ${requiredTarget} pts (${selectedIds.length} NFTs)`
+                        : `${selectedIds.length} / ${track.requiredCount} selected`}
                     </span>
                   </div>
 
@@ -1111,7 +1167,7 @@ export default function App() {
                     </p>
                     <button
                       onClick={handleReserve}
-                      disabled={busy || selectedIds.length !== track.requiredCount}
+                      disabled={busy || !isSelectionComplete}
                       className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white dark:bg-emerald-500 dark:from-emerald-500 dark:to-emerald-500 dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm shadow-emerald-500/20 touch-manipulation"
                     >
                       {busy && !reservation ? "Reserving..." : `Reserve 1 ${track.title}`}
