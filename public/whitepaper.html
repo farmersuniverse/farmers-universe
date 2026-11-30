@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmers Universe V2 — Official Whitepaper v1.0</title>
+  <meta name="description" content="Complete technical, economic, and gameplay specification of Farmers Universe V2 on Chia Network." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8faf9;
+      --surface: #ffffff;
+      --surface-alt: #f0f7f4;
+      --border: #d8e6df;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-soft: #d1fae5;
+      --accent-dark: #065f46;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --shadow: 0 12px 32px -12px rgba(6, 95, 70, 0.12);
+    }
+
+    html.dark {
+      --bg: #070d14;
+      --surface: #0f1722;
+      --surface-alt: #13212f;
+      --border: #1e3144;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-dark: #6ee7b7;
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    /* Language switching */
+    body[data-lang="en"] .lang-fr { display: none !important; }
+    body[data-lang="fr"] .lang-en { display: none !important; }
+
+    /* Top Sticky Action Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #14b8a6 55%, #f59e0b);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.28);
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.06); border-color: transparent; }
+    .lang-pill {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .lang-pill button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-pill button.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* Cover Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #1e1b4b 100%);
+      color: #f8fafc;
+      border-radius: 28px;
+      padding: 48px 40px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.26), transparent 65%);
+      pointer-events: none;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-hero {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #a7f3d0;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.08;
+      margin: 0 0 16px;
+      color: #ffffff;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .hero-stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1.2;
+    }
+    .hero-stat-lbl {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    /* TOC Card */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .toc-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 800;
+      margin: 0 0 14px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-grid a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .toc-grid a:hover { background: var(--surface-alt); color: var(--accent); }
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    /* Sections */
+    section.wp-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 36px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    section.wp-section h2 {
+      font-size: 1.75rem;
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+    section.wp-section h3 {
+      font-size: 1.18rem;
+      margin: 24px 0 10px;
+      color: var(--text);
+    }
+    section.wp-section p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+    section.wp-section strong { color: var(--text); }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      break-inside: avoid;
+    }
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .card p { margin: 0; font-size: 0.92rem; }
+
+    /* NFT Showcase Cards */
+    .nft-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+    }
+    .nft-img-wrap {
+      aspect-ratio: 1 / 1;
+      background: #0b1320;
+      overflow: hidden;
+      position: relative;
+    }
+    .nft-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .nft-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #6ee7b7;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+    }
+    .nft-body { padding: 14px 16px; flex: 1; }
+    .nft-body h4 { margin: 0 0 6px; font-size: 1rem; }
+    .nft-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      break-inside: avoid;
+    }
+    .callout-emerald { border-left: 4px solid var(--accent); background: var(--accent-soft); }
+    .callout-amber { border-left: 4px solid var(--amber); background: var(--amber-soft); }
+    .callout-sky { border-left: 4px solid var(--sky); background: var(--sky-soft); }
+    .callout-rose { border-left: 4px solid var(--rose); background: var(--rose-soft); }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .callout p { margin: 0; font-size: 0.92rem; color: var(--text); opacity: 0.9; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      text-align: left;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    /* Formulas */
+    .formula {
+      background: var(--surface-alt);
+      border: 1px dashed var(--accent);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      overflow-x: auto;
+      line-height: 1.7;
+      break-inside: avoid;
+    }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 20px 0;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Lists */
+    ul.clean {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    ul.clean li { margin-bottom: 7px; }
+
+    /* Roadmap Steps */
+    .roadmap {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .rm-step {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      align-items: start;
+      break-inside: avoid;
+    }
+    .rm-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .tag-done { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag-next { background: var(--amber-soft); color: var(--amber); }
+    .tag-future { background: var(--violet-soft); color: var(--violet); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 30px 22px; border-radius: 20px; }
+      section.wp-section { padding: 24px 20px; border-radius: 18px; }
+      .rm-step { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    /* Print / PDF Stylesheet */
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+    @media print {
+      html, html.dark {
+        --bg: #ffffff !important;
+        --surface: #ffffff !important;
+        --surface-alt: #f4f8f6 !important;
+        --border: #d0dfd7 !important;
+        --text: #0f172a !important;
+        --muted: #334155 !important;
+        --accent: #059669 !important;
+        --accent-soft: #e6f7f0 !important;
+        --accent-dark: #065f46 !important;
+        --sky-soft: #e8f4fd !important;
+        --amber-soft: #fef6df !important;
+        --violet-soft: #f2edfe !important;
+        --rose-soft: #ffecee !important;
+        --shadow: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero {
+        border-radius: 16px;
+        padding: 28px 28px;
+        margin-bottom: 18px;
+        break-after: avoid;
+      }
+      .toc { box-shadow: none; margin-bottom: 18px; padding: 16px 20px; }
+      section.wp-section {
+        box-shadow: none;
+        border-radius: 14px;
+        padding: 20px 22px;
+        margin-bottom: 16px;
+        border: 1px solid #d0dfd7;
+      }
+      section.wp-section h2 { font-size: 15pt; break-after: avoid; }
+      section.wp-section h3 { font-size: 12pt; break-after: avoid; }
+      .card, .nft-card, .callout, .table-wrap, .formula, .diagram-box, .rm-step {
+        break-inside: avoid;
+      }
+      a { color: #065f46; text-decoration: none; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+  <!-- Sticky Navigation & Export Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="https://farmersuniverse.com">
+        <span class="brand-logo">FU</span>
+        <span>
+          Farmers Universe V2
+          <span class="brand-sub">Official Whitepaper · v1.0</span>
+        </span>
+      </a>
+      <div class="actions">
+        <a class="btn" href="https://farmersuniverse.com">
+          <span class="lang-en">← Back to App</span>
+          <span class="lang-fr">← Retour au site</span>
+        </a>
+        <div class="lang-pill" role="group" aria-label="Language">
+          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="btn-fr" onclick="setLang('fr')">FR</button>
+        </div>
+        <button class="btn" id="btn-theme" onclick="toggleTheme()" title="Toggle Light / Dark">
+          🌓 <span class="lang-en">Theme</span><span class="lang-fr">Thème</span>
+        </button>
+        <button class="btn btn-primary" onclick="downloadPdf()">
+          ⬇ <span class="lang-en">Download PDF</span><span class="lang-fr">Télécharger en PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- COVER HERO -->
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="badge badge-hero">WHITEPAPER v1.0</span>
+        <span class="badge badge-hero">CHIA NETWORK · CHIP-0002</span>
+        <span class="badge badge-hero">100% SOFT-STAKING · ANTI-INFLATION</span>
+      </div>
+      <h1>
+        <span class="lang-en">Farmers Universe V2</span>
+        <span class="lang-fr">Farmers Universe V2</span>
+      </h1>
+      <p class="lead">
+        <span class="lang-en">A community-reborn orbital farming strategy game on Chia Network. Engineered from the lessons of FarmerVerse V1 with verifiable Burn-to-Mint scarcity, a fixed-emission 3-token economy, daily tactical postures, and trustless peer-to-peer Rescue Expeditions.</span>
+        <span class="lang-fr">Un jeu de stratégie agricole spatial communautaire sur Chia Network, bâti sur les leçons de FarmerVerse V1 : migration Burn-to-Mint vérifiable, économie anti-inflation à 3 CATs, boucle tactique quotidienne et Expéditions de Sauvetage 100 % on-chain.</span>
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val">14,204</div>
+          <div class="hero-stat-lbl"><span class="lang-en">Verified Eligible V1 NFTs</span><span class="lang-fr">NFTs V1 éligibles vérifiés</span></div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">2,712 max</div>
+          <div class="hero-stat-lbl"><span class="lang-en">Deflationary V2 Migration Cap</span><span class="lang-fr">Plafond déflationniste V2</span></div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">1,000 $CRED</div>
+          <div class="hero-stat-lbl"><span class="lang-en">Fixed Daily Pool (Chapter 1 · 30d)</span><span class="lang-fr">Enveloppe fixe / jour (Chap. 1 · 30j)</span></div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">100%</div>
+          <div class="hero-stat-lbl"><span class="lang-en">Non-Custodial Soft-Staking</span><span class="lang-fr">Soft-Staking (NFTs dans votre wallet)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc">
+      <div class="toc-title">
+        <span class="lang-en">Table of Contents</span>
+        <span class="lang-fr">Sommaire</span>
+      </div>
+      <ol class="toc-grid">
+        <li><a href="#s1"><span class="toc-num">01</span><span class="lang-en">Vision & Post-Mortem of V1</span><span class="lang-fr">Vision & Post-Mortem de la V1</span></a></li>
+        <li><a href="#s2"><span class="toc-num">02</span><span class="lang-en">Lore, Chapters & Soft-Staking</span><span class="lang-fr">Lore, Chapitres & Soft-Staking</span></a></li>
+        <li><a href="#s3"><span class="toc-num">03</span><span class="lang-en">V1 → V2 Burn-to-Mint & Supply</span><span class="lang-fr">Migration Burn-to-Mint & Supply</span></a></li>
+        <li><a href="#s4"><span class="toc-num">04</span><span class="lang-en">3-CAT Economy & Anti-Inflation</span><span class="lang-fr">Économie à 3 CATs & Anti-Inflation</span></a></li>
+        <li><a href="#s5"><span class="toc-num">05</span><span class="lang-en">Production, Synergies & Weather</span><span class="lang-fr">Production, Synergies & Météo</span></a></li>
+        <li><a href="#s6"><span class="toc-num">06</span><span class="lang-en">Anti-Whale Tiers & Anti-Cheat</span><span class="lang-fr">Paliers Anti-Whale & Anti-Triche</span></a></li>
+        <li><a href="#s7"><span class="toc-num">07</span><span class="lang-en">Daily Loop: Hull, Postures & Repair</span><span class="lang-fr">Boucle Quotidienne : État & Postures</span></a></li>
+        <li><a href="#s8"><span class="toc-num">08</span><span class="lang-en">Rescue Expeditions & Rare NFTs</span><span class="lang-fr">Expéditions & Objets Rares NFTs</span></a></li>
+        <li><a href="#s9"><span class="toc-num">09</span><span class="lang-en">Security & On-Chain Proofs</span><span class="lang-fr">Sécurité & Preuves On-Chain</span></a></li>
+        <li><a href="#s10"><span class="toc-num">10</span><span class="lang-en">Roadmap & Release Phases</span><span class="lang-fr">Feuille de Route & Déploiement</span></a></li>
+      </ol>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section id="s1" class="wp-section">
+      <div class="sec-kicker">01 · <span class="lang-en">Origins</span><span class="lang-fr">Origines</span></div>
+      <h2>
+        <span class="lang-en">Vision & Post-Mortem of FarmerVerse V1</span>
+        <span class="lang-fr">Vision & Post-Mortem de FarmerVerse V1</span>
+      </h2>
+      <p>
+        <span class="lang-en">Farmers Universe V2 was born directly from the community after the abandonment and rugpull of <strong>FarmerVerse V1</strong> on Chia Network. Rather than launching another speculative mint from scratch, V2 rescues legitimate V1 holders, compresses bloated V1 supply into scarce orbital assets, and replaces every broken V1 economic mechanic with mathematically bounded, transparent rules.</span>
+        <span class="lang-fr">Farmers Universe V2 est né directement de la communauté suite à l'abandon et au rugpull de <strong>FarmerVerse V1</strong> sur Chia Network. Plutôt que de lancer une énième vente spéculative, la V2 sauve les vrais holders V1, compresse drastiquement la supply et remplace chaque faille structurelle de la V1 par des règles mathématiques transparentes et durables.</span>
+      </p>
+
+      <h3><span class="lang-en">The 5 Structural Flaws of V1 — Permanently Eliminated</span><span class="lang-fr">Les 5 failles fatales de la V1 — définitivement éliminées</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="lang-en">FarmerVerse V1 Flaw</span><span class="lang-fr">Faille de la V1</span></th>
+              <th><span class="lang-en">Why It Failed</span><span class="lang-fr">Pourquoi ça a cassé</span></th>
+              <th><span class="lang-en">Farmers Universe V2 Solution</span><span class="lang-fr">Solution dans la V2</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span class="lang-en">Infinite fixed-rate buybacks</span><span class="lang-fr">Émission infinie à taux fixe</span></strong></td>
+              <td><span class="lang-en">Server bought resources for FBX at fixed prices without matching sinks, triggering unstoppable hyperinflation.</span><span class="lang-fr">Le serveur rachetait les ressources en FBX à taux fixe sans puits de destruction équivalents → hyperinflation mécanique.</span></td>
+              <td><strong><span class="lang-en">Fixed daily $CRED pool + Chapter halving + zero server buybacks.</span><span class="lang-fr">Enveloppe quotidienne fixe de $CRED + halving par Chapitre + zéro rachat serveur.</span></strong></td>
+            </tr>
+            <tr>
+              <td><strong><span class="lang-en">FHW vs. THW asymmetry</span><span class="lang-fr">Asymétrie FHW vs THW</span></strong></td>
+              <td><span class="lang-en">Livestock consumed FHW only; Tractors became worthless as THW flooded the market.</span><span class="lang-fr">L'élevage ne consommait pas de THW → effondrement du prix des Tracteurs face aux Fermiers.</span></td>
+              <td><strong><span class="lang-en">Balanced 1:1 macro ratio between $ENG and $BIO (1.008 ratio across max supply) with 1:1 sinks.</span><span class="lang-fr">Équilibre macro 1:1 parfait entre $ENG et $BIO (ratio 1,008 sur la supply max) et sinks 1:1.</span></strong></td>
+            </tr>
+            <tr>
+              <td><strong><span class="lang-en">Irreversible plot lock-in</span><span class="lang-fr">Parcelles irréversibles</span></strong></td>
+              <td><span class="lang-en">Plots converted into livestock buildings could never be reverted, freezing the economy.</span><span class="lang-fr">Impossible de reconvertir une parcelle animale en parcelle vierge, bloquant toute adaptation.</span></td>
+              <td><strong><span class="lang-en">Dynamic daily Postures switchable at any time between snapshots.</span><span class="lang-fr">3 Postures quotidiennes librement modifiables à tout moment entre deux snapshots.</span></strong></td>
+            </tr>
+            <tr>
+              <td><strong><span class="lang-en">16-CAT UTXO friction</span><span class="lang-fr">Friction UTXO des 16 CATs</span></strong></td>
+              <td><span class="lang-en">Daily on-chain drops of 16 tokens forced players to run manual CLI split scripts.</span><span class="lang-fr">Distribution on-chain quotidienne de 16 jetons obligeant des scripts CLI manuels.</span></td>
+              <td><strong><span class="lang-en">3 clean V2 CATs tracked off-chain daily, claimable on-chain on demand via Sage Wallet.</span><span class="lang-fr">3 CATs V2 suivis en registre off-chain au quotidien, réclamables à la demande via Sage Wallet.</span></strong></td>
+            </tr>
+            <tr>
+              <td><strong><span class="lang-en">Centralized custody rugpull</span><span class="lang-fr">Centralisation totale</span></strong></td>
+              <td><span class="lang-en">Assets and tokens deposited into a single dev wallet enabled an instant rugpull.</span><span class="lang-fr">Dépôts directs sur un wallet unique rendant le vol des fonds trivial.</span></td>
+              <td><strong><span class="lang-en">100% soft-staking (NFTs never leave your wallet) + trustless on-chain burn-to-credit.</span><span class="lang-fr">100 % soft-staking (vos NFTs ne quittent jamais votre wallet) + Burn-to-Credit sans garde centrale.</span></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="s2" class="wp-section">
+      <div class="sec-kicker">02 · <span class="lang-en">Universe</span><span class="lang-fr">Univers</span></div>
+      <h2>
+        <span class="lang-en">Lore, Chapter Progression & 100% Soft-Staking</span>
+        <span class="lang-fr">Lore, Format « Chapitres » & Soft-Staking 100 %</span>
+      </h2>
+      <p>
+        <span class="lang-en">The old world of FarmerVerse V1 is burning. Farmers Universe V2 follows the <strong>Expedition Log</strong> of surviving farmers turned space pioneers who evacuated their burning planet to cultivate fertile asteroid biodomes in orbit.</span>
+        <span class="lang-fr">La planète de FarmerVerse V1 est en feu. Farmers Universe V2 suit le <strong>Journal d'expédition</strong> des fermiers devenus astronautes qui ont évacué leur monde en ruine pour cultiver des biodômes orbitaux sur des astéroïdes fertiles.</span>
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h4><span class="lang-en">📖 Chapters — No Brutal Resets</span><span class="lang-fr">📖 Format « Chapitres » — sans reset brutal</span></h4>
+          <p>
+            <span class="lang-en">Traditional reset-heavy "Seasons" are replaced by continuous <strong>Chapters</strong> (starting with <strong>Chapter 1: 30 days</strong>). Your V2 fleet, rare items, and earned tokens persist across chapters while the story evolves and daily $CRED emission automatically halves down to preserve long-term scarcity.</span>
+            <span class="lang-fr">Les Saisons classiques avec remise à zéro sont remplacées par des <strong>Chapitres continus</strong> (démarrage avec le <strong>Chapitre 1 : 30 jours</strong>). Votre flotte V2, vos Objets Rares et vos jetons perdurent d'un chapitre à l'autre, tandis que l'enveloppe quotidienne de $CRED diminue automatiquement pour préserver sa rareté.</span>
+          </p>
+        </div>
+        <div class="card">
+          <h4><span class="lang-en">🔐 100% Non-Custodial Soft-Staking</span><span class="lang-fr">🔐 100 % Soft-Staking non-custodial</span></h4>
+          <p>
+            <span class="lang-en">Your V2 NFTs stay inside your own <strong>Sage Wallet</strong> at all times. You never deposit NFTs into a project-controlled wallet. You can trade, sell, or exit whenever you choose — verified ownership is checked passively on-chain at daily snapshots.</span>
+            <span class="lang-fr">Vos NFTs V2 restent en permanence dans votre propre <strong>Sage Wallet</strong>. Aucun dépôt, aucun verrouillage. Vous pouvez vendre, échanger ou quitter le jeu à tout moment : votre détention est vérifiée passivement on-chain lors des snapshots quotidiens.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="s3" class="wp-section">
+      <div class="sec-kicker">03 · <span class="lang-en">Migration & Assets</span><span class="lang-fr">Migration & Actifs</span></div>
+      <h2>
+        <span class="lang-en">V1 → V2 Burn-to-Mint & Deflationary Supply</span>
+        <span class="lang-fr">Migration Burn-to-Mint V1 → V2 & Supply Déflationniste</span>
+      </h2>
+      <p>
+        <span class="lang-en">Migration operates via atomic <strong>Chia Offers (CHIP-0002)</strong>: eligible V1 NFTs are permanently sent to the official Chia burn address in the exact same blockchain transaction that delivers your newly forged V2 NFT. No V2 migration NFT is ever sold for XCH — every single one must be forged by burning verified V1 assets.</span>
+        <span class="lang-fr">La migration fonctionne par <strong>Chia Offers atomiques (CHIP-0002)</strong> : vos NFTs V1 éligibles partent définitivement vers l'adresse de burn officielle dans la même transaction blockchain qui vous livre votre NFT V2. Aucun NFT de migration V2 n'est vendu contre du XCH : chacun doit être forgé par destruction d'actifs V1 vérifiés.</span>
+      </p>
+
+      <div class="callout callout-emerald">
+        <div class="callout-title"><span class="lang-en">Strict Anti-Rugpull Whitelist (14,204 Verified V1 NFTs)</span><span class="lang-fr">Whitelist anti-rugpull figée (14 204 NFTs V1 vérifiés)</span></div>
+        <p>
+          <span class="lang-en">Strict mint cutoff: <code>2025-09-25T00:00:00Z</code>. Excluded permanently: the V1 rugpull developer address (<code>1,346</code> NFTs), the developer V1-Plot-to-XPLOT collection vault (<code>593</code> Plots, preventing double-counting), and <code>744</code> unsold batch-minted XPLOTS still sitting untouched on developer mint addresses.</span>
+          <span class="lang-fr">Date de coupure stricte : <code>2025-09-25T00:00:00Z</code>. Sont exclus définitivement : l'adresse principale du dev rugpull (<code>1 346</code> NFTs), le coffre dev de collecte V1 Plots→XPLOTS (<code>593</code> Plots, empêchant tout double comptage) et les <code>744</code> XPLOTS invendus restés sur les adresses de mint du dev.</span>
+        </p>
+      </div>
+
+      <!-- SVG Diagram 1: Burn-to-Mint Flow -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Burn-to-Mint Conversion Diagram">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+            <marker id="arrow-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+            </marker>
+          </defs>
+          <!-- Row 1: Plots/XPlots -> Astro-Plot -->
+          <rect x="12" y="16" width="235" height="62" rx="12" fill="#e6f7f0" stroke="#059669" stroke-width="1.5"/>
+          <text x="130" y="42" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="#065f46">Plots V1 (2 pts) / XPLOTS (1 pt)</text>
+          <text x="130" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#334155">381 Plots + 1,175 XPLOTS → 4 pts exact</text>
+          <line x1="248" y1="47" x2="365" y2="47" stroke="#059669" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="307" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#059669">BURN 4 PTS</text>
+          <rect x="372" y="16" width="210" height="62" rx="12" fill="#065f46"/>
+          <text x="477" y="42" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="#ffffff">1 Astro-Plot V2</text>
+          <text x="477" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#a7f3d0">Max Supply: 484 · 100 pts · 14 $BIO</text>
+
+          <!-- Row 2: Tractors -> Astro-Rover -->
+          <rect x="12" y="100" width="235" height="62" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="130" y="126" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="#0369a1">Tractors V1</text>
+          <text x="130" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#334155">950 eligible → 2 Tractors per Rover</text>
+          <line x1="248" y1="131" x2="365" y2="131" stroke="#059669" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="307" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#059669">BURN 2:1</text>
+          <rect x="372" y="100" width="210" height="62" rx="12" fill="#0369a1"/>
+          <text x="477" y="126" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="#ffffff">1 Astro-Rover V2</text>
+          <text x="477" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#bae6fd">Max Supply: 475 · 120 pts · 10 $ENG</text>
+
+          <!-- Row 3: Farmers -> Escape Capsule -> Space-Farmer -->
+          <rect x="12" y="184" width="235" height="62" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="130" y="210" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="#92400e">Farmers V1</text>
+          <text x="130" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#334155">11,698 eligible → 10 Farmers per Pod</text>
+          <line x1="248" y1="215" x2="365" y2="215" stroke="#059669" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="307" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#059669">STEP A · 10:1</text>
+          <rect x="372" y="184" width="210" height="62" rx="12" fill="#b45309"/>
+          <text x="477" y="210" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="#ffffff">1 Escape Capsule V2</text>
+          <text x="477" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fde68a">Max: 1,169 · 25 pts · 1 $ENG / 1 $BIO</text>
+
+          <line x1="583" y1="215" x2="660" y2="215" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-v)"/>
+          <text x="622" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#7c3aed">STEP B · 2:1</text>
+          <rect x="668" y="184" width="200" height="62" rx="12" fill="#6d28d9"/>
+          <text x="768" y="210" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="#ffffff">1 Space-Farmer V2</text>
+          <text x="768" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#ddd6fe">Max: 584 · 250 pts · 6 $ENG / 4 $BIO</text>
+
+          <!-- Burn badge -->
+          <rect x="668" y="26" width="200" height="124" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="768" y="56" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="13.5" fill="#be123c">🔥 ATOMIC BURN</text>
+          <text x="768" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#475569">All V1 inputs &amp; Step-B Pods</text>
+          <text x="768" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#475569">routed permanently to:</text>
+          <text x="768" y="118" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#be123c">xch1qqqq...m6ks6e8mvy</text>
+          <text x="768" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#64748b">10% secondary XCH royalties</text>
+        </svg>
+        <div class="diagram-caption">
+          <span class="lang-en">Figure 1 — Deflationary Burn-to-Mint architecture compressing 14,204 V1 NFTs into at most 2,712 V2 orbital assets.</span>
+          <span class="lang-fr">Figure 1 — Architecture Burn-to-Mint déflationniste compressant 14 204 NFTs V1 en 2 712 actifs orbitaux V2 maximum.</span>
+        </div>
+      </div>
+
+      <!-- 4 NFT Cards with live IPFS HD artwork -->
+      <div class="grid-4">
+        <div class="nft-card">
+          <div class="nft-img-wrap">
+            <img src="https://gateway.pinata.cloud/ipfs/bafybeih76fyqqgjiyrlkyqyhedxzkwijq7aadh3wib53eu5brj2bjsdlfi/astro_plot_01.png" alt="Astro-Plot V2" />
+            <span class="nft-pill">MAX 484</span>
+          </div>
+          <div class="nft-body">
+            <h4>Astro-Plot V2</h4>
+            <div class="nft-meta">
+              <span><span class="lang-en">Forge: 2 Plots, 4 XPLOTS, or 1+2</span><span class="lang-fr">Forge : 2 Plots, 4 XPLOTS ou 1+2</span></span>
+              <span><strong>100 pts</strong> · 0 $ENG · <strong>14 $BIO</strong>/j</span>
+            </div>
+          </div>
+        </div>
+        <div class="nft-card">
+          <div class="nft-img-wrap">
+            <img src="https://gateway.pinata.cloud/ipfs/bafybeih76fyqqgjiyrlkyqyhedxzkwijq7aadh3wib53eu5brj2bjsdlfi/astro_rover_01.png" alt="Astro-Rover V2" />
+            <span class="nft-pill">MAX 475</span>
+          </div>
+          <div class="nft-body">
+            <h4>Astro-Rover V2</h4>
+            <div class="nft-meta">
+              <span><span class="lang-en">Forge: 2 Tractors V1</span><span class="lang-fr">Forge : 2 Tractors V1</span></span>
+              <span><strong>120 pts</strong> · <strong>10 $ENG</strong> · 0 $BIO/j</span>
+            </div>
+          </div>
+        </div>
+        <div class="nft-card">
+          <div class="nft-img-wrap">
+            <img src="https://gateway.pinata.cloud/ipfs/bafybeih76fyqqgjiyrlkyqyhedxzkwijq7aadh3wib53eu5brj2bjsdlfi/capsule_01.png" alt="Escape Capsule V2" />
+            <span class="nft-pill">MAX 1,169</span>
+          </div>
+          <div class="nft-body">
+            <h4>Escape Capsule V2</h4>
+            <div class="nft-meta">
+              <span><span class="lang-en">Forge: 10 Farmers V1</span><span class="lang-fr">Forge : 10 Farmers V1</span></span>
+              <span><strong>25 pts</strong> · 1 $ENG · 1 $BIO/j</span>
+            </div>
+          </div>
+        </div>
+        <div class="nft-card">
+          <div class="nft-img-wrap">
+            <img src="https://gateway.pinata.cloud/ipfs/bafybeih76fyqqgjiyrlkyqyhedxzkwijq7aadh3wib53eu5brj2bjsdlfi/space_farmer_03.png" alt="Space-Farmer V2" />
+            <span class="nft-pill">MAX 584</span>
+          </div>
+          <div class="nft-body">
+            <h4>Space-Farmer V2</h4>
+            <div class="nft-meta">
+              <span><span class="lang-en">Forge: 2 Escape Capsules V2</span><span class="lang-fr">Forge : 2 Escape Capsules V2</span></span>
+              <span><strong>250 pts</strong> · <strong>6 $ENG</strong> · <strong>4 $BIO</strong>/j</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        <span class="lang-en"><strong>Cosmetic HD Artwork:</strong> Each category includes 8 distinct 2D HD illustrated variants (32 total, pinned permanently on IPFS). All visual variants share identical gameplay stats — zero hidden pay-to-win rarity tiers. Production V2 NFTs carry <strong>10% perpetual on-chain royalties</strong> on secondary XCH/CAT sales (0 mojos on NFT-for-NFT migration swaps).</span>
+        <span class="lang-fr"><strong>Illustrations HD 100 % cosmétiques :</strong> Chaque catégorie compte 8 variantes illustrées 2D HD (32 visuels au total, épinglés sur IPFS). Toutes les variantes ont exactement les mêmes stats en jeu. Tous les NFTs V2 de production portent <strong>10 % de royalties perpétuelles on-chain</strong> sur les ventes secondaires XCH/CAT (0 mojo prélevé lors des swaps de migration).</span>
+      </p>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="s4" class="wp-section">
+      <div class="sec-kicker">04 · <span class="lang-en">Tokenomics</span><span class="lang-fr">Économie</span></div>
+      <h2>
+        <span class="lang-en">The 3-CAT Economy & 5 Anti-Inflation Locks</span>
+        <span class="lang-fr">Économie des 3 CATs V2 & les 5 verrous anti-inflation</span>
+      </h2>
+      <p>
+        <span class="lang-en">The 16 legacy V1 tokens are retired. Farmers Universe V2 runs an instant, zero-fee <strong>off-chain daily ledger</strong> paired with <strong>3 clean Chia CATs</strong> freely tradeable peer-to-peer on Dexie.</span>
+        <span class="lang-fr">Les 16 CATs de la V1 sont abandonnés. Farmers Universe V2 repose sur un <strong>registre off-chain quotidien sans friction</strong> couplé à <strong>3 CATs V2</strong> librement échangeables en P2P sur Dexie.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th><span class="lang-en">Role</span><span class="lang-fr">Rôle</span></th>
+              <th><span class="lang-en">Daily Earning (Off-Chain)</span><span class="lang-fr">Obtention (Off-chain)</span></th>
+              <th><span class="lang-en">On-Chain Claim</span><span class="lang-fr">Retrait On-Chain (Claim)</span></th>
+              <th><span class="lang-en">Re-Entry Into Game</span><span class="lang-fr">Retour en Jeu</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>$CRED</code></strong></td>
+              <td><span class="lang-en">Primary value currency (Expeditions, quick repairs, boosts).</span><span class="lang-fr">Monnaie principale (Expéditions, réparations rapides, boosts).</span></td>
+              <td><span class="lang-en">Pro-rata share of fixed daily pool (1,000 $CRED/day in Chapter 1).</span><span class="lang-fr">Part au prorata de l'enveloppe quotidienne fixe (1 000 $CRED/j au Chapitre 1).</span></td>
+              <td><strong><span class="lang-en">0% project tax</span><span class="lang-fr">0 % taxe projet</span></strong> <span class="lang-en">(Chia network fee only).</span><span class="lang-fr">(frais réseau Chia seuls).</span></td>
+              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) or atomic burn in Expeditions.</span><span class="lang-fr">Burn-to-Credit vérifié on-chain (1:1) ou burn direct en Expédition.</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>$ENG</code></strong></td>
+              <td><span class="lang-en">Mechanical energy & fleet power.</span><span class="lang-fr">Énergie & travail mécanique.</span></td>
+              <td><span class="lang-en">Generated daily by Rovers, Farmers, Capsules & synergies.</span><span class="lang-fr">Généré au snapshot par Rovers, Farmers, Capsules & synergies.</span></td>
+              <td><span class="lang-en">Network fee + <strong>degressive $XCH treasury tax</strong>.</span><span class="lang-fr">Frais réseau + <strong>taxe trésorerie en $XCH</strong> dégressive.</span></td>
+              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) into Reserve Balance.</span><span class="lang-fr">Burn-to-Credit (1:1) vers le Solde de Réserve.</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>$BIO</code></strong></td>
+              <td><span class="lang-en">Orbital biomass & organic yield.</span><span class="lang-fr">Biomasse spatiale.</span></td>
+              <td><span class="lang-en">Generated daily by Plots, Farmers, Capsules & synergies.</span><span class="lang-fr">Généré au snapshot par Plots, Farmers, Capsules & synergies.</span></td>
+              <td><span class="lang-en">Network fee + <strong>degressive $XCH treasury tax</strong>.</span><span class="lang-fr">Frais réseau + <strong>taxe trésorerie en $XCH</strong> dégressive.</span></td>
+              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) into Reserve Balance.</span><span class="lang-fr">Burn-to-Credit (1:1) vers le Solde de Réserve.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SVG Diagram 2: Circular Economy -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Farmers Universe V2 Anti-Inflation Circular Economy">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+            <marker id="ar-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+            </marker>
+            <marker id="ar-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+            </marker>
+          </defs>
+          <!-- Box 1: Soft-Staking Fleet -->
+          <rect x="14" y="20" width="175" height="82" rx="14" fill="#e6f7f0" stroke="#059669" stroke-width="1.5"/>
+          <text x="101" y="48" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13.5" fill="#065f46">1. V2 Fleet (Sage)</text>
+          <text x="101" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">100% Soft-Staking</text>
+          <text x="101" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Posture + Hull State</text>
+
+          <line x1="190" y1="61" x2="240" y2="61" stroke="#059669" stroke-width="2" marker-end="url(#ar2)"/>
+
+          <!-- Box 2: Daily Snapshot -->
+          <rect x="248" y="20" width="185" height="82" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="340" y="48" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13.5" fill="#0369a1">2. Random Snapshot</text>
+          <text x="340" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Fixed 1,000 $CRED/day pool</text>
+          <text x="340" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">+ $ENG &amp; $BIO (7-day Silos)</text>
+
+          <line x1="434" y1="61" x2="486" y2="61" stroke="#059669" stroke-width="2" marker-end="url(#ar2)"/>
+
+          <!-- Box 3: Sinks & Expeditions -->
+          <rect x="494" y="20" width="185" height="82" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="586" y="48" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13.5" fill="#5b21b6">3. Sinks &amp; Expeditions</text>
+          <text x="586" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Quick Repairs + Weekly</text>
+          <text x="586" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">Rescue Expeditions (Burn)</text>
+
+          <line x1="680" y1="61" x2="725" y2="61" stroke="#059669" stroke-width="2" marker-end="url(#ar2)"/>
+
+          <!-- Box 4: New NFTs + Secondary Market -->
+          <rect x="732" y="20" width="136" height="82" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="800" y="48" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" fill="#92400e">4. New NFTs</text>
+          <text x="800" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#334155">V2 Actors / Rares</text>
+          <text x="800" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#92400e" font-weight="700">10% $XCH Royalties</text>
+
+          <!-- Bottom Loop: Claim -> Dexie P2P -> Burn-to-Credit -->
+          <line x1="340" y1="103" x2="340" y2="148" stroke="#0284c7" stroke-width="2" marker-end="url(#ar-sky)"/>
+          <text x="275" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#0284c7">Claim ($XCH tax on ENG/BIO)</text>
+
+          <rect x="248" y="154" width="338" height="58" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+          <text x="417" y="179" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" fill="#0f172a">Open P2P Market (Dexie) · Zero Server Buyback</text>
+          <text x="417" y="198" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#475569">Small players sell $ENG/$BIO → Whales buy &amp; Burn-to-Credit (1:1)</text>
+
+          <path d="M 586 154 L 586 108" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#ar-amber)"/>
+          <text x="676" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#b45309">Burn-to-Credit → Reserve Balance</text>
+        </svg>
+        <div class="diagram-caption">
+          <span class="lang-en">Figure 2 — Closed-loop anti-inflation token flow: zero server buybacks, trustless Burn-to-Credit, and 100% $XCH project treasury.</span>
+          <span class="lang-fr">Figure 2 — Boucle économique fermée anti-inflation : zéro rachat serveur, Burn-to-Credit trustless et trésorerie 100 % $XCH.</span>
+        </div>
+      </div>
+
+      <ul class="clean">
+        <li><strong><span class="lang-en">Lock 1 — Fixed Daily $CRED Pool + Chapter Halving:</span><span class="lang-fr">Verrou 1 — Enveloppe fixe de $CRED + Halving :</span></strong> <span class="lang-en">Chapter 1 distributes exactly <code>1,000 $CRED / day</code> split proportionally across active players' daily scores. Every new Chapter reduces the daily pool automatically (e.g. -20% to -25%).</span><span class="lang-fr">Le Chapitre 1 distribue exactement <code>1 000 $CRED / jour</code> partagés au prorata des scores quotidiens. À chaque nouveau Chapitre, l'enveloppe baisse automatiquement (-20 % à -25 %).</span></li>
+        <li><strong><span class="lang-en">Lock 2 — Zero Server Buybacks:</span><span class="lang-fr">Verrou 2 — Zéro rachat serveur :</span></strong> <span class="lang-en">The game never converts $ENG or $BIO into $CRED or $XCH. Market prices are 100% peer-to-peer on Dexie.</span><span class="lang-fr">Le jeu ne rachète jamais $ENG ni $BIO contre du $CRED ou du $XCH. Le prix est 100 % libre sur Dexie.</span></li>
+        <li><strong><span class="lang-en">Lock 3 — 7-Day Production Silos:</span><span class="lang-fr">Verrou 3 — Silos plafonnés à 7 jours :</span></strong> <span class="lang-en">Each farm stores at most 7 days of nominal $ENG and $BIO production off-chain. Full silos halt new production until spent in-game or claimed on-chain.</span><span class="lang-fr">Chaque ferme stocke au maximum 7 jours de production nominale en $ENG et $BIO. Silo plein = production stoppée jusqu'à dépense ou claim.</span></li>
+        <li><strong><span class="lang-en">Lock 4 — Trustless Burn-to-Credit Re-Entry:</span><span class="lang-fr">Verrou 4 — Retour en jeu « Burn-to-Credit » 100 % trustless :</span></strong> <span class="lang-en">Players buying CATs on Dexie burn them directly to <code>xch1qqqq...</code> via a verified offer; after 1 block confirmation (~18s), their separate <strong>Reserve Balance</strong> (which never blocks daily silos) is credited 1:1. Zero pooled custody funds exist to rugpull.</span><span class="lang-fr">Pour réinjecter des CATs achetés sur Dexie sans jamais confier de fonds à un wallet central, le joueur les brûle vers <code>xch1qqqq...</code> ; après 1 bloc (~18s), son <strong>Solde de Réserve</strong> (distinct du Silo 7 jours) est crédité 1:1.</span></li>
+        <li><strong><span class="lang-en">Lock 5 — 100% $XCH Treasury Sustainability:</span><span class="lang-fr">Verrou 5 — Trésorerie 100 % $XCH :</span></strong> <span class="lang-en">Project operations are funded purely in $XCH from 10% secondary NFT royalties, degressive $XCH claim taxes on $ENG/$BIO, and player-paid Chia network fees on Expeditions.</span><span class="lang-fr">Le projet se finance exclusivement en $XCH via les 10 % de royalties, la taxe $XCH sur les claims $ENG/$BIO et les frais réseau payés par les joueurs en Expédition.</span></li>
+      </ul>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="s5" class="wp-section">
+      <div class="sec-kicker">05 · <span class="lang-en">Core Formulas</span><span class="lang-fr">Formules Exactes</span></div>
+      <h2>
+        <span class="lang-en">Production, Synergies & Deterministic Daily Weather</span>
+        <span class="lang-fr">Production, Synergies & Météo Quotidienne Déterministe</span>
+      </h2>
+
+      <h3><span class="lang-en">A. Base Values & Fleet Synergies</span><span class="lang-fr">A. Valeurs de base & Synergies de flotte</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="lang-en">Asset / Combination</span><span class="lang-fr">Actif / Combinaison</span></th>
+              <th><span class="lang-en">Base Score ($CRED)</span><span class="lang-fr">Score Base ($CRED)</span></th>
+              <th>$ENG / <span class="lang-en">day</span><span class="lang-fr">jour</span></th>
+              <th>$BIO / <span class="lang-en">day</span><span class="lang-fr">jour</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Astro-Plot V2</strong> (<code>P</code>)</td><td>100 pts</td><td>0</td><td>14</td></tr>
+            <tr><td><strong>Astro-Rover V2</strong> (<code>R</code>)</td><td>120 pts</td><td>10</td><td>0</td></tr>
+            <tr><td><strong>Space-Farmer V2</strong> (<code>F</code>)</td><td>250 pts</td><td>6</td><td>4</td></tr>
+            <tr><td><strong>Escape Capsule V2</strong> (<code>C</code>)</td><td>25 pts</td><td>1</td><td>1</td></tr>
+            <tr><td><strong>Full Set Bonus</strong> (1P + 1R + 1F)</td><td><strong>+150 pts</strong> (620 total)</td><td><strong>+4</strong> (20 total)</td><td><strong>+2</strong> (20 total)</td></tr>
+            <tr><td><strong>Automated Duo Bonus</strong> (1P + 1R leftover)</td><td>+50 pts</td><td>+2</td><td>+2</td></tr>
+            <tr><td><strong>Manual Duo Bonus</strong> (1P + 1F leftover)</td><td>+50 pts</td><td>+1</td><td>+2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-sky">
+        <div class="callout-title"><span class="lang-en">Macro-Economic 1:1 Proof</span><span class="lang-fr">Preuve d'équilibre macro-économique 1:1</span></div>
+        <p>
+          <span class="lang-en">Across the entire maximum V2 migration supply (484 Plots, 475 Rovers, 584 Farmers → 475 Full Sets + 9 Manual Duos + 100 standalone Farmers), maximum daily global output is <strong>10,163 $ENG/day</strong> vs. <strong>10,080 $BIO/day</strong> — an exact <strong>1.008 ratio</strong>. Because top whale wallets hold unbalanced mixes of Plots vs. Rovers/Farmers, organic peer-to-peer trading between $ENG and $BIO on Dexie is structurally guaranteed.</span>
+          <span class="lang-fr">Sur l'ensemble de la supply maximale de migration (484 Plots, 475 Rovers, 584 Farmers → 475 Full Sets + 9 Duos Manuels + 100 Farmers seuls), la production mondiale max atteint <strong>10 163 $ENG/jour</strong> contre <strong>10 080 $BIO/jour</strong> — soit un ratio de <strong>1,008</strong>. Les portefeuilles des plus grosses whales étant naturellement déséquilibrés entre Plots et Rovers/Farmers, le trading P2P entre $ENG et $BIO sur Dexie est mécaniquement garanti.</span>
+        </p>
+      </div>
+
+      <h3><span class="lang-en">B. Deterministic Daily Chia Weather</span><span class="lang-fr">B. Météo quotidienne déterministe Chia</span></h3>
+      <p>
+        <span class="lang-en">Computed <strong>once per day</strong> from the hash of the <strong>first Chia block confirmed after 00:00 UTC</strong>. Targeted <code>×1.25</code> multipliers apply strictly to their target category's base points and resources (never the entire fleet):</span>
+        <span class="lang-fr">Calculée <strong>une fois par jour</strong> à partir du hash du <strong>premier bloc Chia confirmé après 00:00 UTC</strong>. Le multiplicateur ciblé <code>×1,25</code> s'applique uniquement à la catégorie active (points + ressources de base), jamais à toute la flotte :</span>
+      </p>
+      <div class="grid-4">
+        <div class="card"><h4>☀️ Solar Flare Boost</h4><p><strong>×1.25</strong> <span class="lang-en">on Astro-Plot V2 (Points + $BIO)</span><span class="lang-fr">sur Astro-Plot V2 (Points + $BIO)</span></p></div>
+        <div class="card"><h4>⚡ Ion Storm Harvest</h4><p><strong>×1.25</strong> <span class="lang-en">on Astro-Rover V2 (Points + $ENG)</span><span class="lang-fr">sur Astro-Rover V2 (Points + $ENG)</span></p></div>
+        <div class="card"><h4>🌱 Zero-G Bloom</h4><p><strong>×1.25</strong> <span class="lang-en">on Space-Farmer V2 (Points + $ENG + $BIO)</span><span class="lang-fr">sur Space-Farmer V2 (Points + $ENG + $BIO)</span></p></div>
+        <div class="card"><h4>🌌 Cosmic Harmony</h4><p><strong>×1.15</strong> <span class="lang-en">on all base NFTs (Points + $ENG + $BIO)</span><span class="lang-fr">sur toute la base (Points + $ENG + $BIO)</span></p></div>
+      </div>
+
+      <div class="formula">
+ENG_raw = R×10×M(rover) + F×6×M(farmer) + C×1×M(capsule) + FullSets×4 + DuoAuto×2 + DuoMan×1<br/>
+BIO_raw = P×14×M(plot)  + F×4×M(farmer) + C×1×M(capsule) + FullSets×2 + DuoAuto×2 + DuoMan×2
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="s6" class="wp-section">
+      <div class="sec-kicker">06 · <span class="lang-en">Fair Play</span><span class="lang-fr">Équité</span></div>
+      <h2>
+        <span class="lang-en">Anti-Whale Diminishing Returns & Anti-Cheat</span>
+        <span class="lang-fr">Paliers Anti-Whale & Dispositif Anti-Triche</span>
+      </h2>
+      <p>
+        <span class="lang-en">To keep the $CRED competition exciting for small and mid-sized players while encouraging active NFT trading to assemble complete sets, progressive diminishing returns apply strictly to each wallet's <strong>Full Sets</strong> (<code>S = min(P, R, F)</code>):</span>
+        <span class="lang-fr">Pour préserver l'intérêt compétitif des petits et moyens joueurs tout en incitant les échanges de NFTs afin d'assembler des sets complets, des paliers dégressifs s'appliquent directement sur le nombre de <strong>Full Sets</strong> (<code>S = min(P, R, F)</code>) de chaque wallet :</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="lang-en">Full Set Bracket</span><span class="lang-fr">Tranche de Full Sets</span></th>
+              <th><span class="lang-en">$CRED Score Efficiency</span><span class="lang-fr">Efficacité Score $CRED</span></th>
+              <th><span class="lang-en">Base Points / Set</span><span class="lang-fr">Points base / Set</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Sets 1 – 5</strong></td><td><strong>100%</strong></td><td>620 pts</td></tr>
+            <tr><td><strong>Sets 6 – 15</strong></td><td><strong>75%</strong></td><td>465 pts</td></tr>
+            <tr><td><strong>Sets 16 – 30</strong></td><td><strong>50%</strong></td><td>310 pts</td></tr>
+            <tr><td><strong>Sets 31+</strong></td><td><strong>25%</strong></td><td>155 pts</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <span class="lang-en">Leftover NFTs outside complete Full Sets (Duos, standalone pieces, Escape Capsules) receive the wallet's current marginal bracket multiplier (capped so hoarding unbalanced pieces never outperforms assembling complete Full Sets).</span>
+        <span class="lang-fr">Les pièces excédentaires hors Full Sets (Duos, pièces isolées, Capsules) reçoivent le multiplicateur du palier courant du wallet (plafonné afin qu'accumuler des pièces isolées ne surpasse jamais l'assemblage de Full Sets complets).</span>
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>✍️ <span class="lang-en">Cryptographic Registration</span><span class="lang-fr">Inscription signée</span></h4>
+          <p><span class="lang-en">Joining Chapter 1 requires signing a challenge message with Sage Wallet / WalletConnect to prove cryptographic ownership of your <code>xch1...</code> address.</span><span class="lang-fr">L'inscription au Chapitre 1 exige une signature cryptographique via Sage Wallet / WalletConnect prouvant la propriété réelle de votre adresse <code>xch1...</code>.</span></p>
+        </div>
+        <div class="card">
+          <h4>⏱️ <span class="lang-en">Random Daily Snapshots & 24h Cooldown</span><span class="lang-fr">Snapshots aléatoires & Cooldown 24h</span></h4>
+          <p><span class="lang-en">One snapshot runs every 24h UTC at a secret random time. Any newly received V2 NFT must sit continuously in the wallet for <strong>24 hours</strong> before counting, eliminating NFT-lending exploits.</span><span class="lang-fr">Un snapshot tourne toutes les 24h UTC à une heure aléatoire secrète. Tout NFT V2 nouvellement reçu doit rester <strong>24 heures</strong> en détention continue avant d'être comptabilisé (anti-prêt).</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="s7" class="wp-section">
+      <div class="sec-kicker">07 · <span class="lang-en">Daily Gameplay</span><span class="lang-fr">Boucle Quotidienne</span></div>
+      <h2>
+        <span class="lang-en">Hull Condition, 3 Tactical Postures & Quick Repair</span>
+        <span class="lang-fr">Jauge d'État, 3 Postures Tactiques & Réparation Rapide</span>
+      </h2>
+      <p>
+        <span class="lang-en">Every registered farm maintains a <strong>Hull Condition Gauge (<code>H</code>, 0%–100%)</strong> and chooses one of <strong>3 Tactical Postures</strong> at any time between daily snapshots — turning daily weather into a meaningful strategic decision.</span>
+        <span class="lang-fr">Chaque ferme dispose d'une <strong>Jauge d'État (<code>H</code>, 0 % à 100 %)</strong> et choisit l'une des <strong>3 Postures Tactiques</strong> à tout moment entre deux snapshots — transformant la météo du jour en vraie décision stratégique.</span>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="lang-en">Posture</span><span class="lang-fr">Posture</span></th>
+              <th><span class="lang-en">Hull Impact / Day</span><span class="lang-fr">Impact État / j</span></th>
+              <th>$ENG &amp; $BIO</th>
+              <th><span class="lang-en">$CRED Score</span><span class="lang-fr">Score $CRED</span></th>
+              <th><span class="lang-en">Tactical Purpose</span><span class="lang-fr">Objectif tactique</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Production</strong></td>
+              <td><code>-5%</code></td>
+              <td><strong>100%</strong></td>
+              <td><strong>100%</strong></td>
+              <td><span class="lang-en">Maximize output on favorable weather days.</span><span class="lang-fr">Maximiser les gains les jours de bonne météo.</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Exploration</strong></td>
+              <td><code>-8%</code></td>
+              <td><strong>50%</strong></td>
+              <td><strong>50%</strong></td>
+              <td><span class="lang-en">Daily chance to loot a tradeable <strong>Rare Item NFT</strong> (guaranteed Pity at 14 days).</span><span class="lang-fr">Chance quotidienne de loot un <strong>Objet Rare NFT</strong> revendable (Pity garanti au 14e jour).</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Maintenance</strong></td>
+              <td><code>+20%</code> (max 100%)</td>
+              <td>0%</td>
+              <td><strong>25%</strong></td>
+              <td><span class="lang-en">Free repair on unfavorable weather days.</span><span class="lang-fr">Réparation gratuite les jours de météo défavorable.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula">
+Wear Efficiency (E):  E = 1.00 if H &gt;= 80%  |  E = H / 100 if H &lt; 80%<br/>
+Exploration Loot:     P_loot = min(25%, 2% + 1% × FullSets) × E   (100% Pity after 14 dry days)<br/>
+Quick Repair (to 100%):  ΔH = 100 − H,  U = max(1, Fleet_Score / 620)<br/>
+  • Resource Sink (1:1): ceil(0.15 × ΔH × U) $ENG + ceil(0.15 × ΔH × U) $BIO  (e.g. 3 $ENG + 3 $BIO / Set for 80→100%)<br/>
+  • $CRED Sink:          0.025 × ΔH × U $CRED                                  (e.g. 0.50 $CRED / Set for 80→100%)
+      </div>
+
+      <p>
+        <span class="lang-en"><strong>Healthy 4+1 Rhythm:</strong> Because no penalty applies above 80% condition, an active player can run 4 days of Production (<code>100 → 95 → 90 → 85 → 80%</code>) followed by 1 day of Maintenance (<code>80 → 100%</code>) at zero wear penalty — or stay in Production continuously by burning resources/$CRED on Quick Repairs.</span>
+        <span class="lang-fr"><strong>Rythme naturel 4j + 1j :</strong> Comme aucun malus ne s'applique au-dessus de 80 %, un joueur actif peut enchaîner 4 jours de Production (<code>100 → 95 → 90 → 85 → 80 %</code>) puis 1 jour de Maintenance (<code>80 → 100 %</code>) sans aucun malus — ou rester à 100 % en continu en brûlant des ressources/$CRED via la Réparation Rapide.</span>
+      </p>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="s8" class="wp-section">
+      <div class="sec-kicker">08 · <span class="lang-en">Endgame & Anti-Sybil</span><span class="lang-fr">Endgame & Anti-Sybil</span></div>
+      <h2>
+        <span class="lang-en">Rescue Expeditions & Rare Item NFTs</span>
+        <span class="lang-fr">Expéditions de Sauvetage & Objets Rares NFTs</span>
+      </h2>
+      <p>
+        <span class="lang-en">To discourage whales from splitting fleets across dozens of Sybil wallets to dodge diminishing returns, <strong>Rescue Expeditions</strong> — the <em>only</em> source of newly minted V2 NFTs after migration — require consolidated fleets on a single wallet (max 1 Expedition per week per wallet).</span>
+        <span class="lang-fr">Pour inciter les whales à consolider leur flotte sur un seul wallet plutôt que de multiplier les comptes (attaque Sybil), les <strong>Expéditions de Sauvetage</strong> — seul moyen de générer de nouveaux NFTs V2 après la migration — exigent des flottes regroupées (max 1 Expédition par semaine et par wallet).</span>
+      </p>
+
+      <div class="callout callout-amber">
+        <div class="callout-title"><span class="lang-en">100% Guaranteed NFT Reward · Zero $XCH Treasury Drain</span><span class="lang-fr">100 % NFT Garanti · Zéro déficit $XCH pour la trésorerie</span></div>
+        <p>
+          <span class="lang-en">Every Rescue Expedition always delivers a real on-chain NFT (either a new <strong>V2 Actor NFT</strong> or a tradeable <strong>Rare Item NFT</strong>). Accordingly, the Chia network &amp; minting fee in <code>$XCH</code> is paid directly by the player inside the launch Chia Offer.</span>
+          <span class="lang-fr">Chaque Expédition livre obligatoirement un vrai NFT on-chain (soit un <strong>NFT Acteur V2</strong>, soit un <strong>Objet Rare NFT</strong> revendable). Les frais réseau Chia et de mint en <code>$XCH</code> sont donc payés directement par le joueur dans la Chia Offer de lancement.</span>
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="lang-en">Tier</span><span class="lang-fr">Rang</span></th>
+              <th><span class="lang-en">Fleet Requirement</span><span class="lang-fr">Condition flotte</span></th>
+              <th><span class="lang-en">Burn Cost (+ $XCH fee)</span><span class="lang-fr">Coût Burn (+ frais $XCH)</span></th>
+              <th><span class="lang-en">Base Outcome & Pity</span><span class="lang-fr">Loot de base & Pity</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rank 1</strong></td>
+              <td>≥ <strong>5 Full Sets</strong></td>
+              <td><code>500 $ENG</code> + <code>500 $BIO</code> + <code>50 $CRED × D_dyn</code></td>
+              <td><strong>25%</strong> V2 Actor (Plot / Rover / Capsule) · <strong>75%</strong> Rare Item NFT + <strong>+10% Telemetry Pity</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Rank 2</strong></td>
+              <td>≥ <strong>15 Full Sets</strong></td>
+              <td><code>1,500 $ENG</code> + <code>1,500 $BIO</code> + <code>150 $CRED × D_dyn</code></td>
+              <td><strong>55%</strong> V2 Actor (incl. rare Space-Farmer) · <strong>45%</strong> High-Tier Rare Item NFT + <strong>+15% Telemetry Pity</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula">
+Dynamic Anti-Dilution Difficulty:  D_dyn = 1 + max(0, floor((Current_V2_Supply − 2712) / 250)) × 0.15<br/>
+Optional Rare Item Boost:          Burn 1–3 Rare Item NFTs atomically at launch (+10% Common / +20% Epic, max +35% item bonus)<br/>
+Telemetry Pity:                    Stacks after every non-Actor result until a V2 Actor NFT is minted, then resets to 0%.
+      </div>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section id="s9" class="wp-section">
+      <div class="sec-kicker">09 · <span class="lang-en">Verification</span><span class="lang-fr">Transparence</span></div>
+      <h2>
+        <span class="lang-en">Security & Public On-Chain Addresses</span>
+        <span class="lang-fr">Sécurité & Preuves On-Chain Vérifiables</span>
+      </h2>
+      <p>
+        <span class="lang-en">Every critical element of Farmers Universe V2 can be independently audited on the Chia blockchain and public repositories:</span>
+        <span class="lang-fr">Chaque brique critique de Farmers Universe V2 est vérifiable publiquement et indépendamment sur la blockchain Chia :</span>
+      </p>
+      <ul class="clean">
+        <li><strong><span class="lang-en">Official V2 Minter DID:</span><span class="lang-fr">DID Minter officiel V2 :</span></strong> <code>did:chia1wajl7rpt2frjvkrvf4tcuqswa9tzlu4lfmk60akwakx9mtgjlkwqa27ke7</code></li>
+        <li><strong><span class="lang-en">Official Chia Burn Address:</span><span class="lang-fr">Adresse officielle de burn Chia :</span></strong> <code>xch1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqm6ks6e8mvy</code></li>
+        <li><strong><span class="lang-en">Public V2 Distributor Treasury:</span><span class="lang-fr">Trésorerie distributeur publique V2 :</span></strong> <code>xch1xhljmqtfu22yydh8wk777hmg0xwf734n9ms32rkek29t75mr3kxs54ccms</code></li>
+        <li><strong><span class="lang-en">Public Frozen V1 Whitelist (14,204 NFTs):</span><span class="lang-fr">Whitelist publique figée (14 204 NFTs) :</span></strong> <a href="https://farmersuniverse.com/farmers_universe_V1_whitelist.json" target="_blank" rel="noreferrer"><code>farmersuniverse.com/farmers_universe_V1_whitelist.json</code></a></li>
+        <li><strong><span class="lang-en">Live Activity Explorer:</span><span class="lang-fr">Explorateur d'activité en direct :</span></strong> <span class="lang-en">Real-time tracking of every V1 NFT burned and every V2 NFT distributed on <code>farmersuniverse.com</code>.</span><span class="lang-fr">Suivi temps réel de chaque NFT V1 brûlé et de chaque NFT V2 distribué sur <code>farmersuniverse.com</code>.</span></li>
+      </ul>
+    </section>
+
+    <!-- SECTION 10 -->
+    <section id="s10" class="wp-section">
+      <div class="sec-kicker">10 · <span class="lang-en">Execution</span><span class="lang-fr">Feuille de route</span></div>
+      <h2>
+        <span class="lang-en">Implementation Roadmap</span>
+        <span class="lang-fr">Feuille de Route de Déploiement</span>
+      </h2>
+      <div class="roadmap">
+        <div class="rm-step">
+          <span class="rm-tag tag-done">LIVE · ✅</span>
+          <div>
+            <strong><span class="lang-en">Foundation — Migration & Live Explorer</span><span class="lang-fr">Socle — Burn-to-Mint & Explorateur Live</span></strong>
+            <p style="margin:4px 0 0;font-size:0.9rem;">
+              <span class="lang-en">Frozen anti-rugpull V1 + XPLOTS whitelist (14,204 NFTs), atomic CHIP-0002 Burn-to-Mint Offers with Sage Wallet, 4-point Astro-Plot conversion, live V1/V2 Explorer, 10% perpetual royalties configured, and Wave 2 ("2nd Rescue") expansion minting.</span>
+              <span class="lang-fr">Whitelist anti-rugpull V1 + XPLOTS figée (14 204 NFTs), swaps atomiques CHIP-0002 avec Sage Wallet, règle 4 points Astro-Plot, Explorateur live, 10 % de royalties perpétuelles configurées et minting de la 2e vague (« 2nd Rescue »).</span>
+            </p>
+          </div>
+        </div>
+        <div class="rm-step">
+          <span class="rm-tag tag-next">PHASE 1 · NEXT</span>
+          <div>
+            <strong><span class="lang-en">Chapter 1 — 30-Day Orbital Expedition (Off-Chain Soft-Staking)</span><span class="lang-fr">Chapitre 1 — Expédition Orbitale 30 jours (Off-Chain Soft-Staking)</span></strong>
+            <p style="margin:4px 0 0;font-size:0.9rem;">
+              <span class="lang-en">Signed Sage Wallet registration, daily Chia block-hash weather (00:00 UTC), random daily snapshots with 24h anti-lending cooldown, full fleet dashboard (Hull Condition, 3 Postures, 7-day Silos, Quick Repairs, 1,000 $CRED/day fixed pool, Exploration Pity & live leaderboard).</span>
+              <span class="lang-fr">Inscription signée Sage Wallet, météo quotidienne (00:00 UTC), snapshots aléatoires avec cooldown 24h anti-prêt, tableau de bord complet de la ferme (Jauge d'État, 3 Postures, Silos 7j, Réparation rapide, enveloppe fixe 1 000 $CRED/j, Pity Exploration et classement live).</span>
+            </p>
+          </div>
+        </div>
+        <div class="rm-step">
+          <span class="rm-tag tag-future">PHASE 2</span>
+          <div>
+            <strong><span class="lang-en">On-Chain CATs, Claims, Burn-to-Credit & Rescue Expeditions</span><span class="lang-fr">CATs On-Chain, Claims, Burn-to-Credit & Expéditions de Sauvetage</span></strong>
+            <p style="margin:4px 0 0;font-size:0.9rem;">
+              <span class="lang-en">Issuance of $CRED, $ENG, $BIO CATs and Rare Item NFTs; on-demand Claims (0% tax on $CRED, degressive $XCH tax on $ENG/$BIO); trustless Burn-to-Credit re-entry; Rank 1 & Rank 2 Rescue Expeditions with dynamic difficulty and automatic Chapter halving.</span>
+              <span class="lang-fr">Émission des 3 CATs ($CRED, $ENG, $BIO) et de la collection des Objets Rares NFTs ; module de Claims à la demande (0 % sur $CRED, taxe $XCH dégressive sur $ENG/$BIO) ; Burn-to-Credit trustless ; Expéditions Rang 1 & Rang 2 avec difficulté dynamique et halving automatique à chaque nouveau Chapitre.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Farmers Universe V2</strong> · Official Whitepaper v1.0 · Published November 2026 · Built for the Chia Network community<br/>
+      <span class="lang-en">Website: <a href="https://farmersuniverse.com">farmersuniverse.com</a> · Contact: contact@farmersuniverse.com</span>
+      <span class="lang-fr">Site officiel : <a href="https://farmersuniverse.com">farmersuniverse.com</a> · Contact : contact@farmersuniverse.com</span>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      const normalized = lang === 'fr' ? 'fr' : 'en';
+      document.body.setAttribute('data-lang', normalized);
+      document.documentElement.setAttribute('lang', normalized);
+      document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
+      document.getElementById('btn-fr').classList.toggle('active', normalized === 'fr');
+      try { localStorage.setItem('fu_wp_lang', normalized); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('fu_wp_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function downloadPdf() {
+      const wasDark = document.documentElement.classList.contains('dark');
+      if (wasDark) document.documentElement.classList.remove('dark');
+      window.print();
+      if (wasDark) setTimeout(() => document.documentElement.classList.add('dark'), 300);
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      const savedLang = (() => { try { return localStorage.getItem('fu_wp_lang'); } catch (e) { return null; } })();
+      setLang(qLang || savedLang || 'en');
+      const savedTheme = (() => { try { return localStorage.getItem('fu_wp_theme'); } catch (e) { return null; } })();
+      if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+</body>
+</html>

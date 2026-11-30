@@ -785,6 +785,12 @@ export default function App() {
             >
               Season 0
             </button>
+            <a
+              href="/whitepaper.html"
+              className="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300 transition"
+            >
+              Whitepaper
+            </a>
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -933,7 +939,7 @@ export default function App() {
         </section>
 
         {/* Mobile Tab Switcher */}
-        <div className="grid grid-cols-3 md:hidden gap-1.5">
+        <div className="grid grid-cols-4 md:hidden gap-1.5">
           <button
             onClick={() => setActiveTab("migrate")}
             className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
@@ -969,6 +975,12 @@ export default function App() {
           >
             Season 0
           </button>
+          <a
+            href="/whitepaper.html"
+            className="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate text-center bg-white/90 border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700 dark:bg-space-900 dark:border-white/10 dark:text-slate-400 dark:hover:text-emerald-300"
+          >
+            Whitepaper
+          </a>
         </div>
 
         {/* TAB 1: BURN-TO-MINT MIGRATION */}
