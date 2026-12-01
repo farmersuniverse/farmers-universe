@@ -269,7 +269,7 @@ export default function Chapter1Hub({
     setBusyAction(`posture:${newPosture}`);
     setBannerMsg(null);
     try {
-      const { nonce, signature } = await requestSignedNonce("posture");
+      const { nonce, signature, pubkey } = await requestSignedNonce("posture");
       const resp = await fetch(`${API_BASE_URL}/api/chapter/posture`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -278,6 +278,7 @@ export default function Chapter1Hub({
           posture: newPosture,
           nonce,
           signature,
+          pubkey,
         }),
       });
       const data = await resp.json();
@@ -295,7 +296,7 @@ export default function Chapter1Hub({
     setBusyAction(`repair:${method}`);
     setBannerMsg(null);
     try {
-      const { nonce, signature } = await requestSignedNonce("repair");
+      const { nonce, signature, pubkey } = await requestSignedNonce("repair");
       const resp = await fetch(`${API_BASE_URL}/api/chapter/repair`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -304,6 +305,7 @@ export default function Chapter1Hub({
           method,
           nonce,
           signature,
+          pubkey,
         }),
       });
       const data = await resp.json();
