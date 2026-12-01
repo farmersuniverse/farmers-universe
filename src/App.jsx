@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import QRCode from "qrcode";
 import ExplorerTab from "./components/ExplorerTab.jsx";
+import Chapter1Hub from "./components/Chapter1Hub.jsx";
 import {
   API_BASE_URL,
   BURN_ADDRESS,
@@ -739,8 +740,7 @@ export default function App() {
             </div>
             <div className="min-w-0">
               <div className="font-bold tracking-tight text-slate-900 dark:text-white leading-tight text-sm sm:text-base truncate">
-                Farmers Universe{" "}
-                <span className="text-emerald-600 dark:text-emerald-400">V2</span>
+                Farmers <span className="text-emerald-600 dark:text-emerald-400">Universe</span>
               </div>
               <div className="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 truncate">
                 Chia Network · Exclusive Sage Wallet CHIP-0002
@@ -757,7 +757,7 @@ export default function App() {
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              Burn-to-Mint V2
+              Migration
             </button>
             <button
               onClick={() => setActiveTab("explorer")}
@@ -776,14 +776,14 @@ export default function App() {
               )}
             </button>
             <button
-              onClick={() => setActiveTab("season0")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition ${
-                activeTab === "season0"
+              onClick={() => setActiveTab("chapter1")}
+              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition inline-flex items-center gap-1.5 ${
+                activeTab === "chapter1"
                   ? "bg-white text-amber-700 border border-amber-200 shadow-sm dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30 dark:shadow-none"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              Season 0
+              <span>Chapter 1</span>
             </button>
             <a
               href="/whitepaper.html"
@@ -874,7 +874,7 @@ export default function App() {
               <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed">
                 Atomic 2-step Burn-to-Mint powered by Chia Offers &amp; Sage Wallet
                 (CHIP-0002). Burn eligible V1 NFTs directly to the official Chia burn
-                address and claim your HD orbital V2 fleet for Season 0.
+                address and claim your HD orbital V2 fleet for Chapter 1.
               </p>
 
               <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1 sm:pt-2">
@@ -902,7 +902,7 @@ export default function App() {
                 </div>
                 <div className="rounded-xl sm:rounded-2xl bg-white/90 border border-teal-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-2.5 sm:p-3 min-w-0">
                   <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
-                    Season 0
+                    Chapter 1
                   </div>
                   <div className="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400">
                     0 XCH
@@ -966,14 +966,14 @@ export default function App() {
             )}
           </button>
           <button
-            onClick={() => setActiveTab("season0")}
+            onClick={() => setActiveTab("chapter1")}
             className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
-              activeTab === "season0"
+              activeTab === "chapter1"
                 ? "bg-amber-100 border-amber-400 text-amber-800 dark:bg-amber-500/20 dark:border-amber-500/40 dark:text-amber-300"
                 : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
             }`}
           >
-            Season 0
+            Chapter 1
           </button>
           <a
             href="/whitepaper.html"
@@ -1338,149 +1338,14 @@ export default function App() {
           <ExplorerTab nowSec={nowSec} onCopy={copyTextToClipboard} />
         )}
 
-        {/* TAB 3: SEASON 0 */}
-        {activeTab === "season0" && (
-          <section className="grid lg:grid-cols-2 gap-5 sm:gap-6">
-            {/* Live On-Chain Weather & Free Registration */}
-            <div className="min-w-0 rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white/90 shadow-lg shadow-emerald-900/5 dark:border-white/10 dark:bg-space-900/80 dark:shadow-none p-4 sm:p-6 space-y-4 sm:space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Trophy className="w-5 h-5 shrink-0 text-amber-500 dark:text-amber-400" />
-                  <span>Season 0 — 30-Day Orbital Sprint</span>
-                </h2>
-                <span className="px-3 py-1 rounded-full shrink-0 bg-emerald-100 border border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300 text-xs font-bold">
-                  FREE · 0 XCH
-                </span>
-              </div>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                100% deterministic on-chain scoring derived from your V2 orbital fleet
-                (Astro-Plot + Space-Farmer + Astro-Rover) and the weekly Chia block-hash
-                weather multiplier.
-              </p>
-
-              {/* Live Weather Card */}
-              <div className="rounded-2xl bg-gradient-to-br from-sky-50 to-amber-50/70 border border-sky-200/80 dark:from-space-950 dark:to-space-950 dark:border-white/10 p-4 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-1">
-                  <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    Live On-Chain Chia Weather
-                  </div>
-                  <div className="text-xs font-mono font-semibold text-sky-700 dark:text-cyan-300">
-                    Block #{weather?.chia_block_height?.toLocaleString() || "..."}
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 pt-1">
-                  <span className="text-3xl shrink-0">{weather?.weather?.icon || "🌌"}</span>
-                  <div className="min-w-0">
-                    <div className="font-bold text-slate-900 dark:text-white">
-                      {weather?.weather?.name || "Loading Chia peak..."}
-                    </div>
-                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                      Multiplier: ×{weather?.weather?.multiplier || "1.25"} · Category:{" "}
-                      {weather?.weather?.bonusCategory || "all"}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Free Registration Form */}
-              <form onSubmit={handleSeason0Register} className="space-y-3">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Register Chia Wallet for Season 0 (0 XCH)
-                </label>
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    type="text"
-                    required
-                    value={s0Address}
-                    onChange={(e) => setS0Address(e.target.value)}
-                    placeholder="xch1..."
-                    className="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white dark:bg-space-950 dark:border-white/10 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-amber-400 dark:focus:bg-space-950 transition"
-                  />
-                  <button
-                    type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-sm hover:brightness-105 transition shadow-sm shadow-orange-500/20 shrink-0 touch-manipulation"
-                  >
-                    Register
-                  </button>
-                </div>
-                {s0Status && (
-                  <div
-                    className={`rounded-xl p-3 text-xs border font-medium break-words ${
-                      s0Status.type === "success"
-                        ? "bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-200"
-                        : "bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/40 dark:text-rose-200"
-                    }`}
-                  >
-                    {s0Status.text}
-                  </div>
-                )}
-              </form>
-            </div>
-
-            {/* Deterministic Score Simulator */}
-            <div className="min-w-0 rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white/90 shadow-lg shadow-emerald-900/5 dark:border-white/10 dark:bg-space-900/80 dark:shadow-none p-4 sm:p-6 space-y-4 sm:space-y-5">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                Deterministic Yield Score Simulator
-              </h3>
-              <div className="space-y-3.5 sm:space-y-4">
-                {[
-                  { key: "astro_plot", label: "Astro-Plots V2 (100 pts)" },
-                  { key: "astro_rover", label: "Astro-Rovers V2 (120 pts)" },
-                  { key: "space_farmer", label: "Space-Farmers V2 (250 pts)" },
-                ].map((item) => (
-                  <div key={item.key} className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                      {item.label}
-                    </span>
-                    <input
-                      type="number"
-                      min={0}
-                      max={100}
-                      value={simCounts[item.key]}
-                      onChange={(e) =>
-                        setSimCounts((prev) => ({
-                          ...prev,
-                          [item.key]: Math.max(0, Number(e.target.value) || 0),
-                        }))
-                      }
-                      className="w-20 sm:w-24 shrink-0 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-right font-mono text-base sm:text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white dark:bg-space-950 dark:border-white/10 dark:text-white dark:focus:bg-space-950"
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200 dark:bg-space-950 dark:border-emerald-500/30 p-4 sm:p-5 space-y-2">
-                <div className="flex justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-                  <span>Base Fleet Power</span>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-white shrink-0">
-                    {simulatedSeason0Score.base} pts
-                  </span>
-                </div>
-                <div className="flex justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-                  <span>
-                    Full-Set Synergy ({simulatedSeason0Score.fullSets} sets × 150)
-                  </span>
-                  <span className="font-mono font-semibold text-teal-700 dark:text-cyan-300 shrink-0">
-                    +{simulatedSeason0Score.synergy} pts
-                  </span>
-                </div>
-                <div className="flex justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-                  <span>Weekly Weather Multiplier</span>
-                  <span className="font-mono font-semibold text-amber-600 dark:text-amber-300 shrink-0">
-                    ×{weather?.weather?.multiplier || 1.25}
-                  </span>
-                </div>
-                <div className="pt-3 mt-2 border-t border-emerald-200 dark:border-white/10 flex justify-between items-baseline gap-2">
-                  <span className="text-sm font-bold text-slate-900 dark:text-white">
-                    Projected Season 0 Score
-                  </span>
-                  <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono shrink-0">
-                    {simulatedSeason0Score.total.toLocaleString()}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </section>
+        {/* TAB 3: CHAPTER 1 HUB (Mission Control, Expedition Gear & Leaderboard) */}
+        {activeTab === "chapter1" && (
+          <Chapter1Hub
+            walletAddress={wallet.address}
+            walletConnected={wallet.connected}
+            onConnectWallet={handleConnectSage}
+            onNavigateMigrate={() => setActiveTab("migrate")}
+          />
         )}
       </main>
 
@@ -1568,7 +1433,7 @@ export default function App() {
 
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Contributions directly fund the V2 distributor wallet for Chia mainnet NFT
-              minting, zero-fee Burn-to-Mint swaps, and Season 0 operations.
+              minting, zero-fee Burn-to-Mint swaps, and Chapter 1 operations.
             </p>
 
             {/* Live Distributor Balance */}

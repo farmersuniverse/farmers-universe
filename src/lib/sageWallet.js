@@ -13,6 +13,7 @@ const OPTIONAL_METHODS = [
   "chia_getAddress",
   "chia_send",
   "chia_getNfts",
+  "chia_signMessageByAddress",
 ];
 
 // Minimal Bech32m encoder (BIP-350) so 64-hex NFT launcher IDs can always be encoded to nft1...
@@ -157,8 +158,8 @@ export async function initSageWalletClient() {
   signClient = await SignClient.init({
     projectId: WALLETCONNECT_PROJECT_ID,
     metadata: {
-      name: "Farmers Universe V2",
-      description: "Farmers Universe V1 -> V2 Burn-to-Mint & Season 0 on Chia Network",
+      name: "Farmers Universe",
+      description: "Farmers Universe — Orbital Survival, Chapter 1 & Burn-to-Mint on Chia Network",
       url: "https://farmersuniverse.com",
       icons: [
         "https://gateway.pinata.cloud/ipfs/bafybeih76fyqqgjiyrlkyqyhedxzkwijq7aadh3wib53eu5brj2bjsdlfi/astro_plot_01.png",
@@ -394,6 +395,25 @@ export async function sendXchDonation({ address, amountXch }) {
     address,
     amount: amountMojos,
     fee: 0,
-    memos: [utf8ToHex("Farmers Universe V2 XCH Support")],
+    memos: [utf8ToHex("Farmers Universe XCH Support")],
   });
+}
+
+/**
+ * Request Sage Wallet (`chia_signMessageByAddress`) to sign an anti-replay Commander challenge.
+ */
+export async function signCommanderMessage({ address, message }) {
+  if (!address || !address.startsWith("xch1")) {
+    throw new Error("Connect Sage Wallet with a valid xch1 address first.");
+  }
+  const res = await sageRequest("chia_signMessageByAddress", {
+    address,
+    message,
+  });
+  const signature = typeof res === "string" ? res : res?.signature || null;
+  const pubkey = typeof res === "object" ? res?.publicKey || res?.pubkey || "" : "";
+  if (!signature) {
+    throw new Error("Sage Wallet did not return a signature.");
+  }
+  return { signature, pubkey };
 }
