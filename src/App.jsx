@@ -374,16 +374,23 @@ export default function App() {
             });
             continue;
           }
-          // Step B: detect official V2 Escape Capsules minted under our verified V2 Minter DID
-          const minterDid = String(nft.minter_did || nft.minter_did_encoded_id || "").toLowerCase();
+          // Step B: detect official Escape Capsules minted under our verified Minter DID
+          // MintGarden returns creator_id (hex DID), creator_encoded_id (did:chia:1...), and collection_id
+          const creatorIdHex = String(nft.creator_id || "").trim().toLowerCase().replace(/^0x/, "");
+          const creatorEncoded = String(
+            nft.creator_encoded_id || nft.minter_did || nft.minter_did_encoded_id || ""
+          ).trim().toLowerCase();
+          const colId = String(nft.collection_id || "").trim().toLowerCase();
           const isOfficialV2 =
-            minterDid === OFFICIAL_V2_DID.toLowerCase() ||
-            minterDid === OFFICIAL_V2_DID_HEX.toLowerCase();
+            creatorIdHex === OFFICIAL_V2_DID_HEX.toLowerCase() ||
+            creatorEncoded === OFFICIAL_V2_DID.toLowerCase() ||
+            creatorEncoded === "did:chia:1wajl7rpt2frjvkrvf4tcuqswa9tzlu4lfmk60akwakx9mtgjlkwqquhwvj" ||
+            colId === "col1aayhnez2aw7ezu66kraeyjzpg7zevs3rs2hrtnhklwv9u295uf0shgrn90";
           if (isOfficialV2 && String(nft.name || "").toLowerCase().includes("capsule")) {
             grouped.capsule.push({
               launcher_id: lid,
               encoded_id: nft.encoded_id || lid,
-              name: nft.name || "Escape Capsule V2",
+              name: nft.name || "Escape Capsule",
               thumbnail: nft.thumbnail_uri,
             });
           }
