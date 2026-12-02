@@ -32,6 +32,7 @@ import {
   OFFICIAL_V2_DID,
   OFFICIAL_V2_DID_HEX,
   WHITELIST_CUTOFF,
+  resolveAssetImage,
 } from "./lib/config.js";
 import {
   cancelSagePairing,
@@ -1114,7 +1115,7 @@ export default function App() {
                         >
                           {nft.thumbnail ? (
                             <img
-                              src={nft.thumbnail}
+                              src={resolveAssetImage(nft.thumbnail)}
                               alt={nft.name}
                               className="w-full aspect-square object-cover"
                               loading="lazy"
@@ -1200,7 +1201,7 @@ export default function App() {
                       </div>
                       {reservation.image_uri && (
                         <img
-                          src={reservation.image_uri}
+                          src={resolveAssetImage(reservation.image_uri)}
                           alt={reservation.target_v2_name}
                           className="w-full rounded-xl aspect-square object-cover border border-emerald-200 dark:border-white/10"
                         />

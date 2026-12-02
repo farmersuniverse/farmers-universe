@@ -19,6 +19,7 @@ import {
   API_BASE_URL,
   BURN_ADDRESS,
   OFFICIAL_V2_DID,
+  resolveAssetImage,
 } from "../lib/config.js";
 
 const CATEGORY_META = {
@@ -434,7 +435,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
                           <img
-                            src={item.image_uri}
+                            src={resolveAssetImage(item.image_uri)}
                             alt={item.name}
                             className="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-white/10 shrink-0"
                             loading="lazy"
@@ -595,7 +596,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                             className="shrink-0 group relative"
                           >
                             <img
-                              src={swap.image_uri}
+                              src={resolveAssetImage(swap.image_uri)}
                               alt={swap.name}
                               className="w-16 h-16 rounded-xl object-cover border border-emerald-200 dark:border-white/15 group-hover:scale-105 transition"
                               loading="lazy"
@@ -793,7 +794,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                       className="relative aspect-square overflow-hidden bg-slate-100 dark:bg-space-900 block"
                     >
                       <img
-                        src={nft.image_uri}
+                        src={resolveAssetImage(nft.image_uri)}
                         alt={nft.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                         loading="lazy"
@@ -965,7 +966,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                       >
                         {item.target_v2_image_uri ? (
                           <img
-                            src={item.target_v2_image_uri}
+                            src={resolveAssetImage(item.target_v2_image_uri)}
                             alt={item.target_v2_name}
                             className="w-7 h-7 rounded-lg object-cover border border-emerald-200 dark:border-white/15 shrink-0"
                             loading="lazy"

@@ -19,7 +19,7 @@ import {
   ArrowRight,
   Calculator,
 } from "lucide-react";
-import { API_BASE_URL } from "../lib/config.js";
+import { API_BASE_URL, resolveAssetImage } from "../lib/config.js";
 import { signCommanderMessage } from "../lib/sageWallet.js";
 
 const RARITY_STYLES = {
@@ -1008,7 +1008,7 @@ export default function Chapter1Hub({
                 >
                   <div className={`relative aspect-square bg-gradient-to-b ${st.glow} overflow-hidden`}>
                     <img
-                      src={item.image_uri}
+                      src={resolveAssetImage(item.image_uri)}
                       alt={item.name}
                       loading="lazy"
                       className="w-full h-full object-cover hover:scale-105 transition duration-500"

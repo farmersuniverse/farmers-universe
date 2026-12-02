@@ -42,7 +42,7 @@ export const MIGRATION_TRACKS = [
     requiredWeight: 4,
     requiredCount: 2,
     season0Power: 100,
-    previewImage: `https://gateway.pinata.cloud/ipfs/${IPFS_IMAGES_CID}/astro_plot_01.png`,
+    previewImage: "/images/actors/astro_plot_01.webp",
     accent: "emerald",
     description:
       "Orbital biodome farm plot forged from 2 eligible V1 Plots (2 pts each), 4 eligible XPLOTS (1 pt each), or 1 Plot + 2 XPLOTS (4 pts total). Core yield engine for Season 0.",
@@ -54,7 +54,7 @@ export const MIGRATION_TRACKS = [
     inputCategory: "Tractors",
     requiredCount: 2,
     season0Power: 120,
-    previewImage: `https://gateway.pinata.cloud/ipfs/${IPFS_IMAGES_CID}/astro_rover_01.png`,
+    previewImage: "/images/actors/astro_rover_01.webp",
     accent: "sky",
     description:
       "Heavy-duty space harvester forged from 2 eligible V1 Tractors to work orbital regolith.",
@@ -66,7 +66,7 @@ export const MIGRATION_TRACKS = [
     inputCategory: "Farmers",
     requiredCount: 10,
     season0Power: 25,
-    previewImage: `https://gateway.pinata.cloud/ipfs/${IPFS_IMAGES_CID}/capsule_01.png`,
+    previewImage: "/images/actors/capsule_01.webp",
     accent: "amber",
     description:
       "Emergency survival pod evacuating 10 eligible V1 Farmers from the burning planet.",
@@ -78,9 +78,49 @@ export const MIGRATION_TRACKS = [
     inputCategory: "capsule",
     requiredCount: 2,
     season0Power: 250,
-    previewImage: `https://gateway.pinata.cloud/ipfs/${IPFS_IMAGES_CID}/space_farmer_03.png`,
+    previewImage: "/images/actors/space_farmer_03.webp",
     accent: "violet",
     description:
       "Awaken 1 elite Space-Farmer V2 by combining 2 V2 Escape Capsules (20 V1 Farmers total).",
   },
 ];
+
+const LOCAL_ACTOR_BASENAMES = new Set([
+  "astro_plot_01", "astro_plot_02", "astro_plot_03", "astro_plot_04",
+  "astro_plot_05", "astro_plot_06", "astro_plot_07", "astro_plot_08",
+  "astro_rover_01", "astro_rover_02", "astro_rover_03", "astro_rover_04",
+  "astro_rover_05", "astro_rover_06", "astro_rover_07", "astro_rover_08",
+  "capsule_01", "capsule_02", "capsule_03", "capsule_04",
+  "capsule_05", "capsule_06", "capsule_07", "capsule_08",
+  "space_farmer_01", "space_farmer_02", "space_farmer_03", "space_farmer_04",
+  "space_farmer_05", "space_farmer_06", "space_farmer_07", "space_farmer_08",
+]);
+
+const LOCAL_GEAR_BASENAMES = new Set([
+  "epic_01_quantum_seed_vault",
+  "epic_02_helios_core_reactor",
+  "rare_01_ion_irrigation_drone",
+  "rare_02_plasma_harvester_scythe",
+  "rare_03_cryo_nutrient_matrix",
+  "rare_04_orbital_solar_sail",
+  "rare_05_nanobot_hull_welder",
+  "common_01_regolith_fertilizer_pod",
+  "common_02_hydro_sprayer_pack",
+  "common_03_exo_gardening_gloves",
+  "common_04_bioluminescent_spore_jar",
+  "common_05_solar_charge_cell",
+  "common_06_titanium_trowel_kit",
+  "common_07_micro_dome_patch_kit",
+  "common_08_asteroid_soil_sensor",
+]);
+
+export function resolveAssetImage(uri) {
+  if (!uri || typeof uri !== "string") return "";
+  if (uri.startsWith("/images/")) return uri;
+  const clean = uri.split("?")[0].split("#")[0];
+  const file = clean.slice(clean.lastIndexOf("/") + 1);
+  const stem = file.replace(/\.(png|jpe?g|webp)$/i, "");
+  if (LOCAL_ACTOR_BASENAMES.has(stem)) return `/images/actors/${stem}.webp`;
+  if (LOCAL_GEAR_BASENAMES.has(stem)) return `/images/gear/${stem}.webp`;
+  return uri;
+}

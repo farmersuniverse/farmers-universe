@@ -162,7 +162,7 @@ export async function initSageWalletClient() {
       description: "Farmers Universe — Orbital Survival, Chapter 1 & Burn-to-Mint on Chia Network",
       url: "https://farmersuniverse.com",
       icons: [
-        "https://gateway.pinata.cloud/ipfs/bafybeih76fyqqgjiyrlkyqyhedxzkwijq7aadh3wib53eu5brj2bjsdlfi/astro_plot_01.png",
+        "https://farmersuniverse.com/images/icon.png",
       ],
     },
   });
