@@ -111,7 +111,16 @@ export default function App() {
       return "light";
     }
   });
-  const [activeTab, setActiveTab] = useState("migrate");
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("tab") || window.location.hash.replace(/^#/, "") || "").toLowerCase();
+      if (q === "migrate" || q === "explorer" || q === "chapter1") return q;
+    } catch {
+      // ignore
+    }
+    return "chapter1";
+  });
   const [selectedTrack, setSelectedTrack] = useState("astro_plot");
 
   useEffect(() => {
@@ -751,6 +760,17 @@ export default function App() {
 
           <nav className="hidden md:flex items-center gap-1 shrink-0 bg-emerald-50/90 dark:bg-space-900/90 p-1 rounded-xl border border-emerald-200/80 dark:border-white/10">
             <button
+              onClick={() => setActiveTab("chapter1")}
+              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition inline-flex items-center gap-1.5 ${
+                activeTab === "chapter1"
+                  ? "bg-white text-amber-700 border border-amber-200 shadow-sm dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30 dark:shadow-none"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+              <span>Chapter 1</span>
+            </button>
+            <button
               onClick={() => setActiveTab("migrate")}
               className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition ${
                 activeTab === "migrate"
@@ -775,16 +795,6 @@ export default function App() {
                   {stats.pending_confirmation}
                 </span>
               )}
-            </button>
-            <button
-              onClick={() => setActiveTab("chapter1")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition inline-flex items-center gap-1.5 ${
-                activeTab === "chapter1"
-                  ? "bg-white text-amber-700 border border-amber-200 shadow-sm dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30 dark:shadow-none"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-              }`}
-            >
-              <span>Chapter 1</span>
             </button>
             <a
               href="/whitepaper.html"
@@ -858,7 +868,53 @@ export default function App() {
           </div>
         )}
 
-        {/* Hero */}
+        {/* Mobile Tab Switcher */}
+        <div className="grid grid-cols-4 md:hidden gap-1.5">
+          <button
+            onClick={() => setActiveTab("chapter1")}
+            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
+              activeTab === "chapter1"
+                ? "bg-amber-100 border-amber-400 text-amber-800 dark:bg-amber-500/20 dark:border-amber-500/40 dark:text-amber-300"
+                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
+            }`}
+          >
+            Chapter 1
+          </button>
+          <button
+            onClick={() => setActiveTab("migrate")}
+            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
+              activeTab === "migrate"
+                ? "bg-emerald-100 border-emerald-400 text-emerald-800 dark:bg-emerald-500/20 dark:border-emerald-500/40 dark:text-emerald-300"
+                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
+            }`}
+          >
+            Migration
+          </button>
+          <button
+            onClick={() => setActiveTab("explorer")}
+            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation flex items-center justify-center gap-1 truncate ${
+              activeTab === "explorer"
+                ? "bg-sky-100 border-sky-400 text-sky-800 dark:bg-sky-500/20 dark:border-sky-500/40 dark:text-sky-300"
+                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
+            }`}
+          >
+            <span>Explorer</span>
+            {(stats?.pending_confirmation || 0) > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500 text-white">
+                {stats.pending_confirmation}
+              </span>
+            )}
+          </button>
+          <a
+            href="/whitepaper.html"
+            className="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate text-center bg-white/90 border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700 dark:bg-space-900 dark:border-white/10 dark:text-slate-400 dark:hover:text-emerald-300"
+          >
+            Whitepaper
+          </a>
+        </div>
+
+        {/* Migration Hero (only shown on Migration tab) */}
+        {activeTab === "migrate" && (
         <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-white via-emerald-50/70 to-amber-50/80 shadow-xl shadow-emerald-900/5 dark:border-white/10 dark:bg-gradient-to-br dark:from-space-900 dark:via-space-900 dark:to-space-800 dark:shadow-none p-4 sm:p-6 md:p-10 transition-colors">
           <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
             <div className="space-y-3.5 sm:space-y-4 min-w-0">
@@ -938,51 +994,7 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* Mobile Tab Switcher */}
-        <div className="grid grid-cols-4 md:hidden gap-1.5">
-          <button
-            onClick={() => setActiveTab("migrate")}
-            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
-              activeTab === "migrate"
-                ? "bg-emerald-100 border-emerald-400 text-emerald-800 dark:bg-emerald-500/20 dark:border-emerald-500/40 dark:text-emerald-300"
-                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
-            }`}
-          >
-            Burn-to-Mint
-          </button>
-          <button
-            onClick={() => setActiveTab("explorer")}
-            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation flex items-center justify-center gap-1 truncate ${
-              activeTab === "explorer"
-                ? "bg-sky-100 border-sky-400 text-sky-800 dark:bg-sky-500/20 dark:border-sky-500/40 dark:text-sky-300"
-                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
-            }`}
-          >
-            <span>Explorer</span>
-            {(stats?.pending_confirmation || 0) > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500 text-white">
-                {stats.pending_confirmation}
-              </span>
-            )}
-          </button>
-          <button
-            onClick={() => setActiveTab("chapter1")}
-            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
-              activeTab === "chapter1"
-                ? "bg-amber-100 border-amber-400 text-amber-800 dark:bg-amber-500/20 dark:border-amber-500/40 dark:text-amber-300"
-                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
-            }`}
-          >
-            Chapter 1
-          </button>
-          <a
-            href="/whitepaper.html"
-            className="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate text-center bg-white/90 border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700 dark:bg-space-900 dark:border-white/10 dark:text-slate-400 dark:hover:text-emerald-300"
-          >
-            Whitepaper
-          </a>
-        </div>
+        )}
 
         {/* TAB 1: BURN-TO-MINT MIGRATION */}
         {activeTab === "migrate" && (

@@ -142,6 +142,12 @@ export default function Chapter1Hub({
   const [loading, setLoading] = useState(true);
   const [busyAction, setBusyAction] = useState("");
   const [bannerMsg, setBannerMsg] = useState(null);
+  const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+
+  useEffect(() => {
+    const t = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
+    return () => clearInterval(t);
+  }, []);
 
   // Interactive simulator counts
   const [sim, setSim] = useState({
@@ -246,11 +252,17 @@ export default function Chapter1Hub({
       });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || "Registration failed.");
+      const v1Left = data?.fleet?.v1_eligible?.total || 0;
+      const v2Now = data?.fleet?.v2_total_owned || 0;
       setBannerMsg({
         type: "success",
         text:
           statusData?.chapter?.status === "pre_launch"
-            ? "Commander wallet registered for Chapter 1 Pre-Launch! Your fleet & starting posture are locked in for Day 1."
+            ? v2Now === 0 && v1Left > 0
+              ? `Commander wallet pre-registered! You have ${v1Left} legacy V1/XPLOT NFT(s) ready to migrate — migrate them before Friday Dec 4 · 13:00 Paris (12:00 UTC) so your Space Farm clears the 24h cooldown for Day 1!`
+              : v1Left > 0
+                ? `Commander wallet pre-registered! Your Space Farm is locked in for Saturday 13:00 Paris (12:00 UTC) — and you still have ${v1Left} legacy NFT(s) you can migrate to boost your daily $CRED and Expedition Gear odds.`
+                : "Commander wallet pre-registered for Chapter 1! Your Space Farm & starting posture are locked in for Saturday Dec 5 · 13:00 Paris (12:00 UTC)."
             : "Commander wallet registered for Chapter 1! You will be included in the next daily random snapshot.",
       });
       await Promise.all([fetchPublicData(), fetchPlayer(walletAddress, true)]);
@@ -337,6 +349,25 @@ export default function Chapter1Hub({
   const hull = player ? player.hull_condition : 100;
   const hullGreen = hull >= 80;
 
+  const scheduledLaunchAt = chapter?.scheduled_launch_at || 1796472000; // Sat Dec 5 2026 12:00 UTC (13:00 Paris)
+  const countdownRem = Math.max(0, scheduledLaunchAt - nowSec);
+  const cdDays = Math.floor(countdownRem / 86400);
+  const cdHours = Math.floor((countdownRem % 86400) / 3600);
+  const cdMins = Math.floor((countdownRem % 3600) / 60);
+  const cdSecs = countdownRem % 60;
+
+  const v2OwnedTotal =
+    playerData?.fleet?.v2_total_owned ??
+    ((playerData?.fleet?.total_owned?.astro_plot || 0) +
+      (playerData?.fleet?.total_owned?.astro_rover || 0) +
+      (playerData?.fleet?.total_owned?.space_farmer || 0) +
+      (playerData?.fleet?.total_owned?.capsule || 0) +
+      (playerData?.fleet?.gear_all?.length || 0));
+  const v1EligibleTotal = playerData?.fleet?.v1_eligible?.total || 0;
+  const hasFleetChecked = Boolean(playerData && playerData.fleet);
+  const isEligibleToRegister =
+    playerData?.fleet?.eligible_to_register ?? (v2OwnedTotal > 0 || v1EligibleTotal > 0);
+
   return (
     <section className="space-y-5 sm:space-y-6">
       {/* Chapter 1 Hero Status Banner */}
@@ -380,7 +411,7 @@ export default function Chapter1Hub({
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {isPreLaunch
-                ? "Migrate your fleet, register your Sage Wallet, and set your starting posture now. Daily $CRED emissions, hull wear, and random snapshots stay paused at zero until the official community launch switch is activated."
+                ? "Welcome to Farmers Universe! Migrate your legacy NFTs to grow your Space Farm, pre-register your Commander wallet below, and pick your starting posture. Emissions, hull wear, and daily random snapshots start automatically on Saturday, Dec 5 at 13:00 Paris (12:00 UTC)."
                 : isActive
                   ? "Daily random snapshots are live! Adapt your posture to Chia on-chain weather, maintain your hull above 80%, equip Expedition Gear on your Full Sets, and earn your share of the fixed 1,000 $CRED daily pool."
                   : "Chapter 1 has concluded after 30 days of orbital farming. Final balances and Expedition Gear vouchers remain secured for Chapter 2."}
@@ -420,18 +451,123 @@ export default function Chapter1Hub({
           </div>
         </div>
 
-        {isPreLaunch && onNavigateMigrate && (
-          <div className="mt-4 pt-4 border-t border-amber-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs font-medium text-amber-900 dark:text-amber-200">
-              Still holding legacy assets? Migrate now so your 24h anti-loan cooldown completes before Day 1 launch.
+        {isPreLaunch && (
+          <div className="mt-5 pt-5 border-t border-amber-200/80 dark:border-white/10 space-y-4">
+            {/* Live Auto-Launch Countdown */}
+            <div className="rounded-2xl bg-slate-900 text-white dark:bg-space-950 border border-amber-400/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>Automatic Launch Countdown</span>
+                </div>
+                <div className="text-base sm:text-lg font-extrabold text-white">
+                  Saturday, Dec 5 · 13:00 Paris (12:00 UTC)
+                </div>
+                <div className="text-xs text-slate-300">
+                  Migrate before <span className="font-bold text-amber-300">Friday, Dec 4 · 13:00 Paris (12:00 UTC)</span> to clear the 24h anti-loan cooldown for Day 1.
+                </div>
+              </div>
+              <div className="grid grid-cols-4 gap-2 shrink-0">
+                {[
+                  { label: "Days", val: String(cdDays).padStart(2, "0") },
+                  { label: "Hours", val: String(cdHours).padStart(2, "0") },
+                  { label: "Min", val: String(cdMins).padStart(2, "0") },
+                  { label: "Sec", val: String(cdSecs).padStart(2, "0") },
+                ].map((u) => (
+                  <div
+                    key={u.label}
+                    className="rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-center min-w-[58px]"
+                  >
+                    <div className="text-xl sm:text-2xl font-black font-mono text-amber-300 leading-none">
+                      {u.val}
+                    </div>
+                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
+                      {u.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <button
-              onClick={onNavigateMigrate}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm"
-            >
-              <span>Go to Migration</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+
+            {/* 2-Step Onboarding Banner: Migrate First -> Pre-Register */}
+            <div className="grid md:grid-cols-2 gap-3.5">
+              <div className="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white p-4 sm:p-5 shadow-md shadow-emerald-600/20 flex flex-col justify-between gap-3.5">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">
+                    <span>Step 1 · Migrate First</span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black leading-snug">
+                    Build a Bigger Space Farm, Aim for Exclusive Expedition Gear NFTs
+                  </h3>
+                  <p className="text-xs sm:text-sm text-emerald-50 leading-relaxed">
+                    Migrate your legacy Plots, XPlots, Tractors &amp; Farmers first. The larger your Space Farm &amp; Full Sets, the bigger your daily share of <span className="font-bold text-white">1,000 $CRED</span> and the higher your daily odds of looting the <span className="font-bold text-amber-200">104 exclusive Expedition Gear NFTs</span> (+15% to +35% permanent boost).
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {onNavigateMigrate && (
+                    <button
+                      onClick={onNavigateMigrate}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 text-xs sm:text-sm font-black transition shadow-sm"
+                    >
+                      <span>Migrate My NFTs Now</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  )}
+                  <button
+                    onClick={() => setSubTab("gear")}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/35 hover:bg-emerald-950/50 border border-white/25 text-white text-xs font-bold transition"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    <span>See 104 Gear NFTs</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-white/95 dark:bg-space-950/85 border border-amber-300/80 dark:border-amber-400/35 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3.5">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 text-[11px] font-bold uppercase tracking-wider">
+                    <span>Step 2 · Pre-Register (0 XCH)</span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug">
+                    Lock In Your Commander Wallet Before Saturday
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Open exclusively to wallets holding at least <span className="font-bold text-slate-900 dark:text-white">1 eligible legacy V1 / XPLOT NFT or 1 Farmers Universe NFT</span>. Sign a free message with Sage Wallet — 100% soft-staking, your NFTs never leave your wallet.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {!walletConnected ? (
+                    <button
+                      onClick={onConnectWallet}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 text-white text-xs sm:text-sm font-black transition shadow-sm"
+                    >
+                      <Wallet className="w-4 h-4" />
+                      <span>Connect Sage Wallet &amp; Pre-Register</span>
+                    </button>
+                  ) : playerData?.registered ? (
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Commander Registered · Ready for Launch</span>
+                    </span>
+                  ) : (
+                    <button
+                      onClick={handleRegister}
+                      disabled={busyAction === "register" || (hasFleetChecked && !isEligibleToRegister)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 disabled:opacity-50 text-white text-xs sm:text-sm font-black transition shadow-sm"
+                    >
+                      <Shield className="w-4 h-4" />
+                      <span>
+                        {busyAction === "register"
+                          ? "Waiting for Sage signature..."
+                          : hasFleetChecked && !isEligibleToRegister
+                            ? "Requires ≥ 1 V1/XPLOT or Farmers Universe NFT"
+                            : "Sign & Pre-Register Now (0 XCH)"}
+                      </span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </div>
@@ -568,13 +704,67 @@ export default function Chapter1Hub({
                 </p>
 
                 {walletConnected && walletAddress ? (
-                  <div className="rounded-2xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-white/10 p-3.5 space-y-2">
+                  <div className="rounded-2xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-white/10 p-3.5 space-y-2.5">
                     <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                       Connected Sage Wallet
                     </div>
                     <div className="text-xs font-mono text-slate-900 dark:text-white break-all">
                       {walletAddress}
                     </div>
+                    {hasFleetChecked && (
+                      <div className="pt-1">
+                        {v2OwnedTotal > 0 ? (
+                          <div className="rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-3 py-2 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
+                            <div className="font-bold flex items-center gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                              <span>Eligible · {v2OwnedTotal} Farmers Universe NFT(s) detected</span>
+                            </div>
+                            {v1EligibleTotal > 0 && (
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                <span>+ {v1EligibleTotal} legacy V1/XPLOT NFT(s) still ready to migrate!</span>
+                                {onNavigateMigrate && (
+                                  <button
+                                    onClick={onNavigateMigrate}
+                                    className="font-bold underline hover:text-emerald-700 dark:hover:text-emerald-100"
+                                  >
+                                    Migrate more →
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        ) : v1EligibleTotal > 0 ? (
+                          <div className="rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-500/35 px-3 py-2 text-xs text-amber-900 dark:text-amber-200 space-y-1.5">
+                            <div className="font-bold flex items-center gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                              <span>Eligible to Pre-Register · {v1EligibleTotal} legacy V1/XPLOT NFT(s) detected</span>
+                            </div>
+                            <div className="text-[11px]">
+                              You can pre-register now! Remember to migrate your legacy NFTs before Friday 13:00 Paris (12:00 UTC) so your Space Farm scores on Day 1.
+                            </div>
+                            {onNavigateMigrate && (
+                              <button
+                                onClick={onNavigateMigrate}
+                                className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 underline"
+                              >
+                                <span>Migrate my legacy NFTs now</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </button>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/35 px-3 py-2 text-xs text-rose-900 dark:text-rose-200 space-y-1">
+                            <div className="font-bold flex items-center gap-1.5">
+                              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                              <span>0 eligible V1/XPLOT or Farmers Universe NFTs detected</span>
+                            </div>
+                            <div className="text-[11px]">
+                              Pre-registration requires at least 1 eligible legacy V1 / XPLOT NFT or 1 Farmers Universe NFT in your wallet.
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -601,14 +791,19 @@ export default function Chapter1Hub({
               {walletConnected && walletAddress && (
                 <button
                   onClick={handleRegister}
-                  disabled={busyAction === "register"}
-                  className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 disabled:opacity-60 text-white dark:text-space-950 font-black text-sm shadow-md shadow-orange-500/20 transition"
+                  disabled={
+                    busyAction === "register" ||
+                    (!playerData?.registered && hasFleetChecked && !isEligibleToRegister)
+                  }
+                  className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 disabled:opacity-50 text-white dark:text-space-950 font-black text-sm shadow-md shadow-orange-500/20 transition"
                 >
                   {busyAction === "register"
                     ? "Waiting for Sage Wallet signature..."
                     : playerData?.registered
                       ? "Re-Verify & Sync My Fleet (0 XCH)"
-                      : "Sign & Register for Chapter 1 (0 XCH)"}
+                      : hasFleetChecked && !isEligibleToRegister
+                        ? "Requires ≥ 1 V1/XPLOT or Farmers Universe NFT"
+                        : "Sign & Pre-Register for Chapter 1 (0 XCH)"}
                 </button>
               )}
             </div>
