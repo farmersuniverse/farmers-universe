@@ -18,9 +18,12 @@ import {
   Award,
   ArrowRight,
   Calculator,
+  Gift,
+  Copy,
+  ExternalLink,
 } from "lucide-react";
 import { API_BASE_URL, resolveAssetImage } from "../lib/config.js";
-import { signCommanderMessage } from "../lib/sageWallet.js";
+import { signCommanderMessage, takeOfferInSage } from "../lib/sageWallet.js";
 
 const RARITY_STYLES = {
   Epic: {
@@ -60,7 +63,7 @@ const POSTURE_CARDS = [
     hullDelta: "-8% Hull / day",
     resText: "50% $ENG & $BIO",
     credText: "50% $CRED Score",
-    perk: "Daily chance to loot an Expedition Gear NFT (14-day guaranteed pity).",
+    perk: "Daily chance to loot an Expedition Gear NFT (14-day pity), claimable on-chain at 0 XCH via Sage Wallet.",
   },
   {
     key: "maintenance",
@@ -143,6 +146,7 @@ export default function Chapter1Hub({
   const [busyAction, setBusyAction] = useState("");
   const [bannerMsg, setBannerMsg] = useState(null);
   const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+  const [claimOffers, setClaimOffers] = useState({}); // { [voucherId]: { offer, expires_at, copied } }
 
   useEffect(() => {
     const t = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
@@ -329,6 +333,125 @@ export default function Chapter1Hub({
     } finally {
       setBusyAction("");
     }
+  }
+
+  async function handleGenerateClaimOffer(voucher) {
+    setBusyAction(`claim:${voucher.id}`);
+    setBannerMsg(null);
+    try {
+      const { nonce, signature, pubkey } = await requestSignedNonce("claim_gear");
+      const resp = await fetch(`${API_BASE_URL}/api/chapter/claim-gear`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          wallet_address: walletAddress,
+          voucher_id: voucher.id,
+          nonce,
+          signature,
+          pubkey,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "Could not generate 0-XCH claim offer.");
+      if (data.already_claimed) {
+        setBannerMsg({
+          type: "success",
+          text: `${data.gear_name || "Expedition Gear"} is already claimed on-chain! Refreshing your fleet.`,
+        });
+        await Promise.all([fetchPublicData(), fetchPlayer(walletAddress, true)]);
+        return;
+      }
+      setClaimOffers((prev) => ({
+        ...prev,
+        [voucher.id]: {
+          offer: data.offer,
+          expires_at: data.expires_at,
+          copied: false,
+        },
+      }));
+      setBannerMsg({
+        type: "success",
+        text: `Private 0-XCH Chia Offer ready for ${data.gear_name || "your Expedition Gear"}! Click "Accept in Sage Wallet" (or copy the offer into Sage) within 40 minutes.`,
+      });
+    } catch (err) {
+      setBannerMsg({ type: "error", text: err?.message || "Claim offer signature cancelled or failed." });
+    } finally {
+      setBusyAction("");
+    }
+  }
+
+  async function handleAcceptClaimInSage(voucher) {
+    const entry = claimOffers[voucher.id];
+    if (!entry?.offer) return;
+    setBusyAction(`take:${voucher.id}`);
+    setBannerMsg(null);
+    try {
+      await takeOfferInSage({ offer: entry.offer, feeMojos: 0 });
+      setBannerMsg({
+        type: "success",
+        text: "Offer submitted in Sage Wallet! Wait ~30–60s for Chia block confirmation, then click Verify On-Chain Claim.",
+      });
+    } catch (err) {
+      setBannerMsg({
+        type: "error",
+        text: err?.message || "Sage Wallet offer acceptance cancelled or failed. You can also copy the offer string manually.",
+      });
+    } finally {
+      setBusyAction("");
+    }
+  }
+
+  async function handleVerifyClaim(voucher) {
+    setBusyAction(`verify:${voucher.id}`);
+    setBannerMsg(null);
+    try {
+      const resp = await fetch(`${API_BASE_URL}/api/chapter/claim-gear/verify`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          wallet_address: activeWallet,
+          voucher_id: voucher.id,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "Verification failed.");
+      if (data.claimed) {
+        setClaimOffers((prev) => {
+          const next = { ...prev };
+          delete next[voucher.id];
+          return next;
+        });
+        setBannerMsg({
+          type: "success",
+          text: `${voucher.gear_name || "Expedition Gear"} confirmed on-chain in your wallet! It will auto-equip onto your Full Set after the 24h cooldown.`,
+        });
+        await Promise.all([fetchPublicData(), fetchPlayer(activeWallet, true)]);
+      } else {
+        setBannerMsg({
+          type: "error",
+          text: "Not confirmed on-chain yet. If you just accepted the offer in Sage Wallet, wait ~30–60s for the next Chia block and retry.",
+        });
+      }
+    } catch (err) {
+      setBannerMsg({ type: "error", text: err?.message || "Could not verify on-chain claim." });
+    } finally {
+      setBusyAction("");
+    }
+  }
+
+  function handleCopyClaimOffer(voucherId) {
+    const entry = claimOffers[voucherId];
+    if (!entry?.offer) return;
+    navigator.clipboard?.writeText(entry.offer).catch(() => {});
+    setClaimOffers((prev) => ({
+      ...prev,
+      [voucherId]: { ...prev[voucherId], copied: true },
+    }));
+    setTimeout(() => {
+      setClaimOffers((prev) =>
+        prev[voucherId] ? { ...prev, [voucherId]: { ...prev[voucherId], copied: false } } : prev
+      );
+    }, 2500);
   }
 
   const chapter = statusData?.chapter;
@@ -1079,6 +1202,144 @@ export default function Chapter1Hub({
                     );
                   })}
                 </div>
+              </div>
+
+              {/* Expedition Gear Loot Vault (0-XCH On-Chain Claim) */}
+              <div className="rounded-2xl sm:rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50/60 via-white to-emerald-50/40 dark:border-amber-400/25 dark:from-space-900 dark:via-space-900 dark:to-amber-950/20 p-5 sm:p-6 space-y-4 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Gift className="w-5 h-5 text-amber-500" />
+                    <span>Expedition Gear Loot Vault (0 XCH Claim)</span>
+                  </h3>
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200">
+                    Private Sage Offer · 0 XCH Cost
+                  </span>
+                </div>
+
+                {(playerData.loot_vouchers || []).length === 0 ? (
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    No Exploration loot dropped yet. Switch your posture to <span className="font-bold">Exploration</span> during Chapter 1 for a daily chance (with a guaranteed 14-day pity) to win one of the 104 Expedition Gear NFTs — each looted NFT appears here for instant <span className="font-bold text-emerald-700 dark:text-emerald-300">0 XCH on-chain claim</span> via a private Sage Wallet Chia Offer (you only pay your own Chia network fee).
+                  </p>
+                ) : (
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {(playerData.loot_vouchers || []).map((v) => {
+                      const style = RARITY_STYLES[v.rarity] || RARITY_STYLES.Common;
+                      const offerEntry = claimOffers[v.id];
+                      const offerRemSec = offerEntry?.expires_at ? Math.max(0, offerEntry.expires_at - nowSec) : 0;
+                      const offerValid = Boolean(offerEntry?.offer && offerRemSec > 0);
+                      const isClaimed = v.status === "claimed";
+                      return (
+                        <div
+                          key={v.id}
+                          className={`rounded-2xl border bg-white/95 dark:bg-space-950/85 p-4 space-y-3 shadow-sm ${style.ring}`}
+                        >
+                          <div className="flex items-start gap-3">
+                            {v.image_uri && (
+                              <img
+                                src={resolveAssetImage(v.image_uri)}
+                                alt={v.gear_name || v.item_id}
+                                className="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-white/10 shrink-0"
+                                loading="lazy"
+                              />
+                            )}
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${style.badge}`}>
+                                  {v.rarity} {v.yield_bonus_pct ? `+${v.yield_bonus_pct}%` : ""}
+                                </span>
+                                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                  {v.day_date}
+                                </span>
+                              </div>
+                              <div className="font-black text-sm text-slate-900 dark:text-white truncate">
+                                {v.gear_name || v.item_id}
+                              </div>
+                              {v.gear_encoded_id && (
+                                <a
+                                  href={`https://mintgarden.io/nfts/${v.gear_encoded_id}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 text-[11px] font-mono text-sky-600 dark:text-cyan-300 hover:underline"
+                                >
+                                  <span>{v.gear_encoded_id.slice(0, 14)}…{v.gear_encoded_id.slice(-6)}</span>
+                                  <ExternalLink className="w-3 h-3" />
+                                </a>
+                              )}
+                            </div>
+                          </div>
+
+                          {isClaimed ? (
+                            <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-3 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                              <span className="inline-flex items-center gap-1.5">
+                                <CheckCircle2 className="w-4 h-4" />
+                                <span>Claimed On-Chain</span>
+                              </span>
+                              <span className="text-[11px] font-normal">Auto-equips after 24h cooldown</span>
+                            </div>
+                          ) : !offerValid ? (
+                            <div className="space-y-2">
+                              <button
+                                type="button"
+                                disabled={!walletConnected || busyAction === `claim:${v.id}`}
+                                onClick={() => handleGenerateClaimOffer(v)}
+                                className="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 disabled:opacity-50 text-white font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-sm transition"
+                              >
+                                <Gift className="w-4 h-4" />
+                                <span>
+                                  {busyAction === `claim:${v.id}`
+                                    ? "Signing & preparing 0-XCH offer..."
+                                    : walletConnected
+                                      ? "Claim On-Chain (0 XCH Chia Offer)"
+                                      : "Connect Sage Wallet to Claim"}
+                                </span>
+                              </button>
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                                Generates a private 0-XCH Chia Offer valid 40 min (never posted on Dexie). You only pay your Chia network fee in Sage.
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="space-y-2.5 rounded-xl bg-slate-50 dark:bg-space-900 border border-emerald-300/70 dark:border-emerald-500/35 p-3">
+                              <div className="flex items-center justify-between text-[11px] font-semibold">
+                                <span className="text-emerald-700 dark:text-emerald-300">Private 0-XCH Offer Ready</span>
+                                <span className="font-mono text-amber-700 dark:text-amber-300">
+                                  Expires in {Math.floor(offerRemSec / 60)}m {String(offerRemSec % 60).padStart(2, "0")}s
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                <button
+                                  type="button"
+                                  disabled={busyAction === `take:${v.id}`}
+                                  onClick={() => handleAcceptClaimInSage(v)}
+                                  className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
+                                >
+                                  <Wallet className="w-3.5 h-3.5" />
+                                  <span>{busyAction === `take:${v.id}` ? "Waiting for Sage..." : "Accept in Sage (0 XCH)"}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopyClaimOffer(v.id)}
+                                  className="py-2 px-3 rounded-xl bg-white dark:bg-space-950 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 font-bold text-xs inline-flex items-center gap-1.5 hover:border-emerald-400 transition"
+                                >
+                                  <Copy className="w-3.5 h-3.5" />
+                                  <span>{offerEntry.copied ? "Copied!" : "Copy Offer"}</span>
+                                </button>
+                              </div>
+                              <button
+                                type="button"
+                                disabled={busyAction === `verify:${v.id}`}
+                                onClick={() => handleVerifyClaim(v)}
+                                className="w-full py-1.5 px-3 rounded-lg bg-amber-100/80 dark:bg-amber-500/15 hover:bg-amber-200/80 dark:hover:bg-amber-500/25 text-amber-900 dark:text-amber-200 font-bold text-[11px] inline-flex items-center justify-center gap-1.5 transition"
+                              >
+                                <RefreshCw className={`w-3 h-3 ${busyAction === `verify:${v.id}` ? "animate-spin" : ""}`} />
+                                <span>{busyAction === `verify:${v.id}` ? "Checking Chia blockchain..." : "Verify On-Chain Claim"}</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           )}
