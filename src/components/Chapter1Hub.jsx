@@ -882,7 +882,10 @@ export default function Chapter1Hub({
                               <span>0 eligible V1/XPLOT or Farmers Universe NFTs detected</span>
                             </div>
                             <div className="text-[11px]">
-                              Pre-registration requires at least 1 eligible legacy V1 / XPLOT NFT or 1 Farmers Universe NFT in your wallet.
+                              Pre-registration requires at least 1 eligible legacy V1 / XPLOT NFT or 1 Farmers Universe NFT on this <span className="font-mono">xch1</span> address.
+                            </div>
+                            <div className="text-[11px] text-rose-800/90 dark:text-rose-200/85 pt-0.5 border-t border-rose-200/70 dark:border-rose-500/25">
+                              <strong>Sage Wallet HD tip:</strong> if your NFTs don&apos;t show up here, they may sit on an older receive address of the same wallet. Check an NFT&apos;s owner <span className="font-mono">xch1</span> address on MintGarden or consolidate your NFTs onto this main registered address.
                             </div>
                           </div>
                         )}

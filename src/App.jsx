@@ -157,6 +157,7 @@ export default function App() {
   const [lookupAddress, setLookupAddress] = useState("");
   const [userNfts, setUserNfts] = useState({ Plots: [], XPlots: [], Tractors: [], Farmers: [], capsule: [] });
   const [scanLoading, setScanLoading] = useState(false);
+  const [lastScannedInfo, setLastScannedInfo] = useState(null);
   const [selectedIds, setSelectedIds] = useState([]);
 
   // 2-step Burn-to-Mint reservation state
@@ -344,12 +345,14 @@ export default function App() {
     }
     setWalletError("");
     setScanLoading(true);
+    setLastScannedInfo(null);
     setSelectedIds([]);
     setReservation(null);
 
     try {
       const grouped = { Plots: [], XPlots: [], Tractors: [], Farmers: [], capsule: [] };
       let page = null;
+      let unknownAddress = false;
       for (let i = 0; i < 15; i++) {
         const url = new URL(`https://api.mintgarden.io/address/${addr}/nfts`);
         url.searchParams.set("type", "owned");
@@ -357,6 +360,10 @@ export default function App() {
         if (page) url.searchParams.set("page", page);
 
         const r = await fetch(url.toString());
+        if (r.status === 404 && i === 0) {
+          unknownAddress = true;
+          break;
+        }
         if (!r.ok) break;
         const d = await r.json();
         const items = d.items || [];
@@ -399,6 +406,13 @@ export default function App() {
         page = d.next;
       }
       setUserNfts(grouped);
+      const totalFound =
+        grouped.Plots.length +
+        grouped.XPlots.length +
+        grouped.Tractors.length +
+        grouped.Farmers.length +
+        grouped.capsule.length;
+      setLastScannedInfo({ address: addr, totalFound, unknownAddress });
     } catch (err) {
       setWalletError(`Wallet scan failed: ${err?.message || err}`);
     } finally {
@@ -1093,6 +1107,38 @@ export default function App() {
                     {scanLoading ? "Scanning..." : "Scan V1"}
                   </button>
                 </div>
+
+                {lastScannedInfo && lastScannedInfo.totalFound === 0 && (
+                  <div className="rounded-2xl border border-amber-300/90 bg-amber-50/90 dark:border-amber-500/35 dark:bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-950 dark:text-amber-200 space-y-1.5">
+                    <div className="font-bold flex items-center gap-2">
+                      <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-300 shrink-0" />
+                      <span>
+                        {lastScannedInfo.unknownAddress
+                          ? "This xch1 address has no NFTs on-chain yet."
+                          : "0 eligible V1/XPLOT or Escape Capsule NFTs found on this xch1 address."}
+                      </span>
+                    </div>
+                    <p className="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
+                      <strong>Using Sage Wallet or Chia Wallet?</strong> Chia wallets use HD address rotation, so your
+                      legacy V1 NFTs often sit on an <strong>older receive address</strong> of the same wallet. Open any
+                      of your V1 NFTs in Sage Wallet (or on{" "}
+                      <a
+                        href="https://mintgarden.io"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline font-semibold"
+                      >
+                        MintGarden.io
+                      </a>
+                      ), copy its exact owner <code className="font-mono">xch1...</code> address, and scan that address
+                      above.
+                    </p>
+                    <p className="text-[11px] text-amber-800/90 dark:text-amber-300/80">
+                      Tip for Chapter 1: keep all your migrated Farmers Universe NFTs on the single{" "}
+                      <code className="font-mono">xch1...</code> address you register in Mission Control.
+                    </p>
+                  </div>
+                )}
 
                 {/* Eligible NFT Grid */}
                 {eligibleForCurrentTrack.length === 0 ? (
