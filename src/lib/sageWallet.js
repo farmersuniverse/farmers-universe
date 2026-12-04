@@ -6,8 +6,9 @@ import QRCode from "qrcode";
 import { WALLETCONNECT_PROJECT_ID } from "./config.js";
 
 const CHIA_CHAIN = "chia:mainnet";
-const REQUIRED_METHODS = ["chia_takeOffer"];
-const OPTIONAL_METHODS = [
+// Sage Wallet approves only requiredNamespaces.chia.methods when requiredNamespaces.chia is set
+// (ignoring optionalNamespaces.chia.methods), so every WalletConnect method we use must be required.
+const REQUIRED_METHODS = [
   "chia_takeOffer",
   "chia_createOffer",
   "chia_getAddress",
@@ -15,6 +16,12 @@ const OPTIONAL_METHODS = [
   "chia_getNfts",
   "chia_signMessageByAddress",
 ];
+const OPTIONAL_METHODS = [...REQUIRED_METHODS];
+
+function sessionHasRequiredMethods(session) {
+  const approved = new Set(session?.namespaces?.chia?.methods || []);
+  return REQUIRED_METHODS.every((m) => approved.has(m));
+}
 
 // Minimal Bech32m encoder (BIP-350) so 64-hex NFT launcher IDs can always be encoded to nft1...
 // Sage Wallet's `chia_createOffer` treats 64-hex as a CAT assetId and requires `nft1...` for NFTs.
@@ -185,7 +192,25 @@ export async function restoreSageSession() {
     const sessions = client.session.getAll();
     const chiaSessions = sessions.filter((s) => (s?.namespaces?.chia?.accounts || []).length > 0);
     if (chiaSessions.length === 0) return null;
-    const latest = chiaSessions[chiaSessions.length - 1];
+
+    const validSessions = chiaSessions.filter(sessionHasRequiredMethods);
+    const staleSessions = chiaSessions.filter((s) => !sessionHasRequiredMethods(s));
+
+    for (const stale of staleSessions) {
+      client
+        .disconnect({
+          topic: stale.topic,
+          reason: { code: 6000, message: "Upgrading WalletConnect permissions" },
+        })
+        .catch(() => {});
+    }
+
+    if (validSessions.length === 0) {
+      activeSession = null;
+      return null;
+    }
+
+    const latest = validSessions[validSessions.length - 1];
     activeSession = latest;
     const accounts = latest?.namespaces?.chia?.accounts || [];
     const fingerprint = accounts[0]?.split(":")[2] || null;
@@ -317,6 +342,12 @@ export async function disconnectSageWallet() {
 export async function sageRequest(method, params = {}) {
   if (!signClient || !activeSession) {
     throw new Error("Sage Wallet is not connected.");
+  }
+  const approvedMethods = activeSession?.namespaces?.chia?.methods || [];
+  if (approvedMethods.length > 0 && !approvedMethods.includes(method)) {
+    throw new Error(
+      `Your Sage Wallet session is missing permission for ${method}. Please click Disconnect and reconnect Sage Wallet once.`
+    );
   }
   return signClient.request({
     topic: activeSession.topic,
