@@ -380,6 +380,7 @@ export async function createBurnToMintOffer({
   v1LauncherIds,
   targetV2EncodedId,
   targetV2LauncherId,
+  feeMojos = 0,
 }) {
   const offeredSource = v1EncodedIds?.length ? v1EncodedIds : v1LauncherIds || [];
   const requestedSource = targetV2EncodedId || targetV2LauncherId;
@@ -402,7 +403,7 @@ export async function createBurnToMintOffer({
   const res = await sageRequest("chia_createOffer", {
     offerAssets,
     requestAssets,
-    fee: 0,
+    fee: Math.max(0, Math.round(Number(feeMojos) || 0)),
   });
 
   const offer = typeof res === "string" ? res : res?.offer;

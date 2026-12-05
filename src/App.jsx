@@ -168,6 +168,8 @@ export default function App() {
   const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
   const [migrateStatus, setMigrateStatus] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [mempoolState, setMempoolState] = useState(null);
+  const [swapFeeXch, setSwapFeeXch] = useState("0");
 
   // Season 0 state
   const [s0Address, setS0Address] = useState("");
@@ -193,6 +195,41 @@ export default function App() {
     const id = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
     return () => clearInterval(id);
   }, []);
+
+  // Poll live Chia Mainnet mempool congestion when on the Migration tab (client-side only, 0 Worker/D1 load)
+  useEffect(() => {
+    if (activeTab !== "migrate") return;
+    let cancelled = false;
+    const fetchMempool = async () => {
+      try {
+        const r = await fetch("https://api.coinset.org/get_blockchain_state", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        });
+        if (!r.ok || cancelled) return;
+        const d = await r.json();
+        const bs = d?.blockchain_state;
+        if (!bs || cancelled) return;
+        const maxCost = Number(bs.mempool_max_total_cost || 0);
+        const cost = Number(bs.mempool_cost || 0);
+        const fillPct = maxCost > 0 ? Math.min(100, Math.round((cost / maxCost) * 100)) : 0;
+        setMempoolState({
+          fillPct,
+          txCount: Number(bs.mempool_size || 0),
+          congested: fillPct >= 75,
+        });
+      } catch {
+        // ignore transient Coinset errors
+      }
+    };
+    fetchMempool();
+    const timer = setInterval(fetchMempool, 60000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [activeTab]);
 
   // Poll on-chain settlement every 10s while an Option 1 Offer is active
   useEffect(() => {
@@ -560,7 +597,8 @@ export default function App() {
     setBusy(true);
     setMigrateStatus(null);
     try {
-      await takeOfferInSage({ offer: generatedOffer.offer, feeMojos: 0 });
+      const feeMojos = Math.max(0, Math.round((Number(swapFeeXch) || 0) * 1e12));
+      await takeOfferInSage({ offer: generatedOffer.offer, feeMojos });
       setMigrateStatus({
         type: "success",
         text: "Offer accepted in Sage Wallet! Waiting for Chia Mainnet block confirmation...",
@@ -624,11 +662,13 @@ export default function App() {
         (id) => encodedByLauncher.get(id) || whitelistIndex?.byId?.get(id)?.encoded_id || id
       );
 
+      const feeMojos = Math.max(0, Math.round((Number(swapFeeXch) || 0) * 1e12));
       const offer = await createBurnToMintOffer({
         v1EncodedIds,
         v1LauncherIds: selectedIds,
         targetV2EncodedId: reservation.target_v2_encoded_id,
         targetV2LauncherId: reservation.target_v2_launcher_id,
+        feeMojos,
       });
 
       const resp = await fetch(`${API_BASE_URL}/api/migrate`, {
@@ -1020,6 +1060,27 @@ export default function App() {
         {/* TAB 1: BURN-TO-MINT MIGRATION */}
         {activeTab === "migrate" && (
           <section className="space-y-5 sm:space-y-6">
+            {/* Live Chia Mempool Congestion Alert (shown automatically when >= 75% full) */}
+            {mempoolState?.congested && (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50/95 dark:border-amber-500/40 dark:bg-amber-500/10 p-3.5 sm:p-4 flex items-start gap-3 shadow-sm">
+                <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <div className="space-y-1 text-xs sm:text-sm text-amber-950 dark:text-amber-100 min-w-0">
+                  <div className="font-bold flex flex-wrap items-center gap-2">
+                    <span>Chia Network Mempool Congested ({mempoolState.fillPct}% full)</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-200/80 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
+                      {mempoolState.txCount} pending txs
+                    </span>
+                  </div>
+                  <p className="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
+                    Chia Mainnet is currently experiencing heavy traffic. <strong>0 XCH swaps</strong> (especially 10-Farmer Escape Capsule batches) may stall or be dropped by Chia nodes and automatically unlock after ~10 min (your NFTs are never lost).
+                  </p>
+                  <p className="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
+                    <strong>Tip for instant confirmation:</strong> submit <strong>1 swap at a time</strong> (wait for block confirmation before starting the next) and select a small Chia network fee below (<strong>0.002–0.008 XCH</strong>) in Sage Wallet.
+                  </p>
+                </div>
+              </div>
+            )}
+
             {/* Migration Track Selector */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
               {MIGRATION_TRACKS.map((t) => {
@@ -1273,6 +1334,53 @@ export default function App() {
                       )}
                       <div className="text-[11px] font-mono text-slate-700 dark:text-slate-300 break-all">
                         Target V2: {reservation.target_v2_encoded_id}
+                      </div>
+
+                      {/* Optional Chia Network Fee Selector (paid directly to Chia farmers, 0 goes to Farmers Universe) */}
+                      <div className="rounded-xl bg-white/80 dark:bg-space-950/70 border border-emerald-200/80 dark:border-white/10 p-2.5 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                          <span className="font-semibold text-slate-700 dark:text-slate-300">
+                            Chia Network Fee (Sage)
+                          </span>
+                          {mempoolState?.congested && (
+                            <span className="font-semibold text-amber-700 dark:text-amber-300">
+                              Mempool {mempoolState.fillPct}% · Fee recommended
+                            </span>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-4 gap-1.5">
+                          {[
+                            { val: "0", label: "0 XCH" },
+                            { val: "0.002", label: "0.002" },
+                            { val: "0.005", label: "0.005" },
+                            { val: "0.008", label: "0.008" },
+                          ].map((opt) => {
+                            const selected = swapFeeXch === opt.val;
+                            const isSuggested =
+                              mempoolState?.congested &&
+                              ((track.key === "capsule" && opt.val === "0.008") ||
+                                (track.key !== "capsule" && opt.val === "0.002"));
+                            return (
+                              <button
+                                key={opt.val}
+                                type="button"
+                                onClick={() => setSwapFeeXch(opt.val)}
+                                className={`py-1.5 px-1 rounded-lg text-[11px] font-mono font-bold border transition touch-manipulation ${
+                                  selected
+                                    ? "bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500 dark:text-space-950 dark:border-emerald-400"
+                                    : isSuggested
+                                    ? "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-200 dark:border-amber-500/40"
+                                    : "bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-300 dark:bg-space-900 dark:text-slate-300 dark:border-white/10"
+                                }`}
+                              >
+                                {opt.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                          100% goes to Chia blockchain farmers. Use 0 XCH when mempool is calm, or 0.002–0.008 XCH during congestion.
+                        </div>
                       </div>
 
                       {/* Option 1: One-Click Generated Offer (works with OR without WalletConnect!) */}
