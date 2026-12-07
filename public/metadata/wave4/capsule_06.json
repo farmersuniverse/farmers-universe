@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Escape Capsule — Atmospheric Exit Pod",
+  "description": "Blasted off a cracking launchpad during the 4th Rescue emergency lift-off. Ten V1 Farmers strapped into this Thruster Rescue Capsule, knowing the worsening void leaves only 1 survivor out of every 30 V1 Farmers (3 Escape Capsules) to become a Space-Farmer.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Escape Capsule"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Atmospheric Exit Pod"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 25
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 146
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 30 (3 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "capsule",
+    "variant_index": 6,
+    "image_filename": "capsule_06.png",
+    "image_sha256": "b0795f526fdbf0c4aff8be49d8fa4dda899a1e9247f3292ffd4c5a9b1e4e65f2",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Plot — Orbital Veggie Terrarium",
+  "description": "Self-contained biosphere preserved aboard the 3rd Rescue fleet. This Orbital Veggie Terrarium carries the last heirloom seeds from the old valley into First Orbit to keep humanity fed during Chapter 1.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Plot"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Orbital Veggie Terrarium"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 100
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 60
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_plot",
+    "variant_index": 8,
+    "image_filename": "astro_plot_08.png",
+    "image_sha256": "19b719cff8276938346b04733f51ae0573aa9595bd3f745465c9b6b70bb50729",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Rover — Lunar Hazard Harvester",
+  "description": "Shielded hazard rig reinforced for the 3rd Rescue crossing. This Lunar Hazard Harvester shrugs off ion storms and keeps $ENG turbines spinning when orbital weather turns fierce.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Rover"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Lunar Hazard Harvester"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 120
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 59
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_rover",
+    "variant_index": 4,
+    "image_filename": "astro_rover_04.png",
+    "image_sha256": "9975aa6a50df157c92199175ca4a67584d6323e66afb1c4ce2a1e37d94315735",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

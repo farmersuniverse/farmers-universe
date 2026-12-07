@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Space-Farmer — Veteran Energy-Scythe",
+  "description": "Survived the brutal 4th Rescue passage where only 1 in 30 V1 Farmers (3 Escape Capsules) reaches orbit. This Nebula Scout guides orbital convoys and multiplies Chapter 1 Space Farm output.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Space-Farmer"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Veteran Energy-Scythe"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 250
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 73
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 30 (3 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "space_farmer",
+    "variant_index": 7,
+    "image_filename": "space_farmer_07.png",
+    "image_sha256": "61852fdaf829e55597a48ebe67e07269aabd27931ae24f170e961bbe9585adcb",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

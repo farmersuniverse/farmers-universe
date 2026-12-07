@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Plot — Warm Harvest Module",
+  "description": "Thermal biodome deployed by the 3rd Rescue fleet after crossing the debris belt. Inside the Warm Harvest Module, amber heaters keep heirloom seedlings thriving through orbital eclipses to fuel $BIO production.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Plot"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Warm Harvest Module"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 100
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 61
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_plot",
+    "variant_index": 4,
+    "image_filename": "astro_plot_04.png",
+    "image_sha256": "17f3dcb33e35b3986e3d53e7bcf89c85bedc9c11aa42316697089bdddd475cb4",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

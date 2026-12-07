@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Plot — Bioluminescent Crater Dome",
+  "description": "Recovered during the 3rd Rescue convoy as the fractured homeworld faded behind the fleet. This Bioluminescent Crater Dome anchors into First Orbit asteroid regolith, pulsing with living spores to sustain $BIO harvests and Chapter 1 Space Farms.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Plot"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Bioluminescent Crater Dome"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 100
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 61
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_plot",
+    "variant_index": 1,
+    "image_filename": "astro_plot_01.png",
+    "image_sha256": "ee5d5b106d48b5c8d62ba058edc6f2168a8468699c8893215453b66ee01a57b6",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

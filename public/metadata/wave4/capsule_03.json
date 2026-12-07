@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Escape Capsule — Planetary Fracture Escape",
+  "description": "Jettisoned in the desperate 4th Rescue wave under failing atmospheric shields. Ten V1 Farmers clung to this Potted Sprout Ark — as time runs out, the passage grows deadlier and 3 Escape Capsules (30 V1 Farmers) are now required to forge 1 surviving Space-Farmer.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Escape Capsule"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Planetary Fracture Escape"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 25
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 146
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 30 (3 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "capsule",
+    "variant_index": 3,
+    "image_filename": "capsule_03.png",
+    "image_sha256": "3e2309e1fb3ec5091e716e869e0648c3d8b0cf20766300937e40f26aa28538bd",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

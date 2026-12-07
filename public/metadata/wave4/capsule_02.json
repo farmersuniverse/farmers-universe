@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Escape Capsule — Potted Sprout Ark",
+  "description": "Fired through thickening orbital shrapnel during the 4th Rescue exodus. Carrying ten V1 Farmers inside its Conical Hull Lander, this capsule reflects the harsh new reality: only 1 in 30 evacuated V1 Farmers (3 Escape Capsules) now survives the crossing to become a Space-Farmer.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Escape Capsule"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Potted Sprout Ark"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 25
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 146
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 30 (3 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "capsule",
+    "variant_index": 2,
+    "image_filename": "capsule_02.png",
+    "image_sha256": "f18ea6560025ac95b9555c4c85e4f0cd6becbe7160e43445c3c70195ccd24cba",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Plot — Nebula Bloom Dome",
+  "description": "Long-range greenhouse rescued in the 3rd Rescue wave and moored along the outer orbital ring. Its Nebula Bloom Dome thrives under cosmic dust clouds, generating dense $BIO yields for Chapter 1 crews.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Plot"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Nebula Bloom Dome"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 100
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 60
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_plot",
+    "variant_index": 5,
+    "image_filename": "astro_plot_05.png",
+    "image_sha256": "5f24b301fe0e46b7cfcffb1187b521a6dc8bdedcbfcf1ed76470718bd892f701",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

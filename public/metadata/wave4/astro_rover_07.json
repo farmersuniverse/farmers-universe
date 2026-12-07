@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Rover — Thruster Cargo Rig",
+  "description": "Thruster-assisted cargo rover deployed with the 3rd Rescue fleet. Built to leap between low-gravity outposts, the Thruster Cargo Rig keeps $ENG conduits flowing across First Orbit.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Rover"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Thruster Cargo Rig"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 120
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 59
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_rover",
+    "variant_index": 7,
+    "image_filename": "astro_rover_07.png",
+    "image_sha256": "4f11d19c5f8c8f01ecfaafe48d3193cd1dc2a5946a8a6c3ff099f946cc29f408",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Space-Farmer — Station Commander",
+  "description": "One survivor out of 30 V1 Farmers evacuated across three battered 4th Rescue Escape Capsules. Forged by the deadliest leg of the exodus, this Station Commander anchors Chapter 1 Full Sets and leads humanity's orbital farms against the void.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Space-Farmer"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Station Commander"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 250
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 73
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 30 (3 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "space_farmer",
+    "variant_index": 2,
+    "image_filename": "space_farmer_02.png",
+    "image_sha256": "da4d7236dd81c563d9cb7b336a96838272ec724cde07b88aba83dc380592f11f",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Rover — Beacon Solar Hauler",
+  "description": "Signal-equipped orbital hauler from the 3rd Rescue convoy. The Beacon Solar Hauler links distant Astro-Plots into synchronized harvesting lanes, boosting fleet $ENG output.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Rover"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Beacon Solar Hauler"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 120
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 59
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_rover",
+    "variant_index": 5,
+    "image_filename": "astro_rover_05.png",
+    "image_sha256": "8449e59bcad9cf4a0dd156c13bbdba07b8e260dffa1af558d0f5be6ae4905320",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

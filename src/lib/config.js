@@ -61,27 +61,27 @@ export const MIGRATION_TRACKS = [
   },
   {
     key: "capsule",
-    title: "Escape Capsule V2",
-    ratioLabel: "Step A: 10 Farmers V1 → 1 Escape Capsule V2",
+    title: "Escape Capsule",
+    ratioLabel: "Step A: 10 Farmers V1 → 1 Escape Capsule",
     inputCategory: "Farmers",
     requiredCount: 10,
     season0Power: 25,
     previewImage: "/images/actors/capsule_01.webp",
     accent: "amber",
     description:
-      "Emergency survival pod evacuating 10 eligible V1 Farmers from the burning planet.",
+      "Emergency survival pod evacuating 10 eligible V1 Farmers through the collapsing orbital lanes. As the exodus grows deadlier, 3 Capsules (30 V1 Farmers) are now needed to forge 1 surviving Space-Farmer.",
   },
   {
     key: "space_farmer",
-    title: "Space-Farmer V2",
-    ratioLabel: "Step B: 2 Escape Capsules V2 → 1 Space-Farmer V2",
+    title: "Space-Farmer",
+    ratioLabel: "Step B: 3 Escape Capsules → 1 Space-Farmer",
     inputCategory: "capsule",
-    requiredCount: 2,
+    requiredCount: 3,
     season0Power: 250,
     previewImage: "/images/actors/space_farmer_03.webp",
     accent: "violet",
     description:
-      "Awaken 1 elite Space-Farmer V2 by combining 2 V2 Escape Capsules (20 V1 Farmers total).",
+      "As time runs out, evacuation grows ever more perilous: only 1 in 30 V1 Farmers now survives the crossing. Combine 3 Escape Capsules (30 V1 Farmers) to awaken 1 Space-Farmer.",
   },
 ];
 

@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Escape Capsule — Conical Hull Lander",
+  "description": "Hurled above the dust storm during the hazardous 4th Rescue crossing. This Emerald Life-Support Pod carries ten V1 Farmers through collapsing orbital lanes, where 3 Escape Capsules (30 V1 Farmers) are now required to bring 1 Space-Farmer safely home.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Escape Capsule"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Conical Hull Lander"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 25
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 146
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 30 (3 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "capsule",
+    "variant_index": 7,
+    "image_filename": "capsule_07.png",
+    "image_sha256": "eab1665952cdf926d19e7c13b5128fe6e9c319b44af0fb1fc23914d5c9d6fe4a",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

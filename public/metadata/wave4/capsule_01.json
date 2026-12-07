@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Escape Capsule — Solar Flare Pod",
+  "description": "Launched during the perilous 4th Rescue as debris storms closed around the collapsing homeworld. Ten V1 Farmers boarded this Emergency Lifeboat Pod — as evacuation odds worsen, three Escape Capsules (30 V1 Farmers) must now be merged so a single survivor reaches First Orbit as a Space-Farmer.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Escape Capsule"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Solar Flare Pod"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 25
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 147
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 30 (3 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "capsule",
+    "variant_index": 1,
+    "image_filename": "capsule_01.png",
+    "image_sha256": "8838fe7ab802b18e3f9de0266d96ad08153b0c4ff22f9103944bcfcc2f5b6807",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Plot — Emerald Crystal Plot",
+  "description": "Emerald mineral strata extracted during the 3rd Rescue and sealed beneath pressurized domes. The Emerald Crystal Plot radiates steady chlorophyll energy to supercharge Space Farm $BIO silos.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Plot"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Emerald Crystal Plot"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 100
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 60
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_plot",
+    "variant_index": 7,
+    "image_filename": "astro_plot_07.png",
+    "image_sha256": "e04365b0ec6233134aa0733a2030654cdaff23df17b728ce8060730d80e9b659",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

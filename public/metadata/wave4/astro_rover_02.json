@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Rover — Chroma Laser Crawler",
+  "description": "Precision harvester commissioned during the 3rd Rescue mobilization. Its Chroma Laser Crawler trims dense regolith crops cleanly at orbital speed, driving steady $ENG generation.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Rover"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Chroma Laser Crawler"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 120
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 60
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_rover",
+    "variant_index": 2,
+    "image_filename": "astro_rover_02.png",
+    "image_sha256": "2d223e7d07c6c22d9cfb2a182356680827383cd58d2829b80f857401fa8e4aec",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

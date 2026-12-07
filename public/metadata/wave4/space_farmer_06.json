@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Space-Farmer — Holo-Console Engineer",
+  "description": "Pulled alive from the wreckage of three 4th Rescue Escape Capsules, the single survivor among 30 V1 Farmers. This Star-Cloak Cultivator channels hard-won resilience into peak Chapter 1 Full Set production.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Space-Farmer"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Holo-Console Engineer"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 250
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 73
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 30 (3 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "space_farmer",
+    "variant_index": 6,
+    "image_filename": "space_farmer_06.png",
+    "image_sha256": "414f980976e07bdcc14cbba4ea404224fb38f3bbffa0d2da02a154ae1bd9e50c",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}

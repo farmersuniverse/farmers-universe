@@ -1,0 +1,63 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Rover — Deep-Space Six-Wheeler",
+  "description": "Six-wheeled frontier workhorse rescued in the 3rd Rescue wave. The Deep-Space Six-Wheeler hauls heavy biodome payloads across cratered terrain to sustain Chapter 1 operations.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Rover"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Deep-Space Six-Wheeler"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "4th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 120
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 60
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "astro_rover",
+    "variant_index": 3,
+    "image_filename": "astro_rover_03.png",
+    "image_sha256": "b112523094ae02a4946a183edb920e2e23fdd8826d04023df1f215291178c51b",
+    "voyage": "4th Rescue",
+    "wave": "wave4"
+  }
+}
