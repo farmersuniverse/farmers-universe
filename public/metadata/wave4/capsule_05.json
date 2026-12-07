@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Escape Capsule — Ember Shield Capsule",
-  "description": "Burned straight through radiation squalls in the 4th Rescue evacuation. Packed with ten V1 Farmers, this Solar Flare Pod endures brutal orbital attrition — now 3 Escape Capsules (30 V1 Farmers) are needed for 1 survivor to emerge as a Space-Farmer.",
+  "description": "Shielded against orbital shrapnel during the treacherous 4th Rescue crossing. Packed with ten V1 Farmers, this Ember Shield Capsule endures brutal attrition — now 3 Escape Capsules (30 V1 Farmers) are needed for 1 survivor to become a Space-Farmer.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [

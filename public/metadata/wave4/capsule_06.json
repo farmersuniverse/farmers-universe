@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Escape Capsule — Atmospheric Exit Pod",
-  "description": "Blasted off a cracking launchpad during the 4th Rescue emergency lift-off. Ten V1 Farmers strapped into this Thruster Rescue Capsule, knowing the worsening void leaves only 1 survivor out of every 30 V1 Farmers (3 Escape Capsules) to become a Space-Farmer.",
+  "description": "Fired through thickening debris storms during the 4th Rescue evacuation. Carrying ten V1 Farmers inside its Atmospheric Exit Pod, this vessel marks the harsh new reality: 3 Escape Capsules (30 V1 Farmers) must now be merged so 1 survivor reaches orbit as a Space-Farmer.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [

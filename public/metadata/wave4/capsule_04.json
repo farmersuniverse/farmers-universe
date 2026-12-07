@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Escape Capsule — Twin-Viewport Bio-Sphere",
-  "description": "Catapulted into high orbit during the 4th Rescue as the final launch corridors fractured. Each Twin-Viewport Bio-Sphere holds ten V1 Farmers; with the evacuation growing ever more perilous, 3 Escape Capsules (30 V1 Farmers) must combine to deliver 1 Space-Farmer alive.",
+  "description": "Catapulted into high orbit during the 4th Rescue as the final launch corridors collapsed. Each Twin-Viewport Bio-Sphere holds ten V1 Farmers; with the exodus growing more perilous by the day, 3 Escape Capsules (30 V1 Farmers) must now combine to deliver 1 Space-Farmer alive.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [

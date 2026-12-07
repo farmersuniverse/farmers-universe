@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Escape Capsule — Deep-Orbit Seed Vault",
-  "description": "Sealed at the brink of collapse during the 4th Rescue evacuation. Ten V1 Farmers entrusted their fate to this Deep-Orbit Seed Vault; as the exodus grows more perilous, it now takes 3 Escape Capsules (30 V1 Farmers) for 1 survivor to earn the rank of Space-Farmer.",
+  "description": "Sealed at the brink of collapse during the 4th Rescue evacuation. Ten V1 Farmers entrusted their fate to this Deep-Orbit Seed Vault; as the exodus grows deadlier, it now takes 3 Escape Capsules (30 V1 Farmers) for 1 survivor to earn the rank of Space-Farmer.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [

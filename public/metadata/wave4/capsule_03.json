@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Escape Capsule — Planetary Fracture Escape",
-  "description": "Jettisoned in the desperate 4th Rescue wave under failing atmospheric shields. Ten V1 Farmers clung to this Potted Sprout Ark — as time runs out, the passage grows deadlier and 3 Escape Capsules (30 V1 Farmers) are now required to forge 1 surviving Space-Farmer.",
+  "description": "Blasted off a cracking launchpad during the hazardous 4th Rescue lift-off. Ten V1 Farmers strapped into this Planetary Fracture Escape, knowing the worsening void leaves only 1 survivor out of every 30 V1 Farmers (3 Escape Capsules) to reach First Orbit as a Space-Farmer.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [

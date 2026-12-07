@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Escape Capsule — Potted Sprout Ark",
-  "description": "Fired through thickening orbital shrapnel during the 4th Rescue exodus. Carrying ten V1 Farmers inside its Conical Hull Lander, this capsule reflects the harsh new reality: only 1 in 30 evacuated V1 Farmers (3 Escape Capsules) now survives the crossing to become a Space-Farmer.",
+  "description": "Jettisoned in the desperate 4th Rescue wave under failing atmospheric shields. Ten V1 Farmers clung to this Potted Sprout Ark — as the evacuation grows ever deadlier, only 1 in 30 V1 Farmers (3 Escape Capsules) now survives the crossing to become a Space-Farmer.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [

@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Space-Farmer — Nebula Scout",
-  "description": "The lone survivor of thirty V1 Farmers who braved the 4th Rescue evacuation inside three Escape Capsules. Armed as a Plasma-Hoe Pioneer, they turn scarred asteroid rock into thriving Chapter 1 Space Farms.",
+  "description": "Survived the brutal 4th Rescue passage where only 1 in 30 V1 Farmers (3 Escape Capsules) reaches orbit. This Nebula Scout guides orbital convoys and multiplies Chapter 1 Space Farm output.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [

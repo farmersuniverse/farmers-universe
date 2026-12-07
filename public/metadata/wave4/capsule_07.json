@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Escape Capsule — Conical Hull Lander",
-  "description": "Hurled above the dust storm during the hazardous 4th Rescue crossing. This Emerald Life-Support Pod carries ten V1 Farmers through collapsing orbital lanes, where 3 Escape Capsules (30 V1 Farmers) are now required to bring 1 Space-Farmer safely home.",
+  "description": "Hurled above the dust storm during the perilous 4th Rescue passage. This Conical Hull Lander carries ten V1 Farmers through collapsing orbital lanes, where only 1 in 30 evacuated V1 Farmers (3 Escape Capsules) now survives to become a Space-Farmer.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [

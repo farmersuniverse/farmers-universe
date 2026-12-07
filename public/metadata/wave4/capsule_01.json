@@ -1,7 +1,7 @@
 {
   "format": "CHIP-0007",
   "name": "Escape Capsule — Solar Flare Pod",
-  "description": "Launched during the perilous 4th Rescue as debris storms closed around the collapsing homeworld. Ten V1 Farmers boarded this Emergency Lifeboat Pod — as evacuation odds worsen, three Escape Capsules (30 V1 Farmers) must now be merged so a single survivor reaches First Orbit as a Space-Farmer.",
+  "description": "Burned straight through radiation squalls during the perilous 4th Rescue evacuation. Ten V1 Farmers boarded this Solar Flare Pod — as time runs out and orbital lanes fracture, 3 Escape Capsules (30 V1 Farmers) are now required for 1 survivor to emerge as a Space-Farmer.",
   "minting_tool": "Farmers Universe Engine",
   "sensitive_content": false,
   "attributes": [
