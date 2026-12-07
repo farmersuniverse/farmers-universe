@@ -24,6 +24,7 @@ import {
 import QRCode from "qrcode";
 import ExplorerTab from "./components/ExplorerTab.jsx";
 import Chapter1Hub from "./components/Chapter1Hub.jsx";
+import WhitelistTab from "./components/WhitelistTab.jsx";
 import {
   API_BASE_URL,
   BURN_ADDRESS,
@@ -113,9 +114,13 @@ export default function App() {
   });
   const [activeTab, setActiveTab] = useState(() => {
     try {
+      const path = window.location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+      if (path === "migrate" || path === "explorer" || path === "chapter1" || path === "whitelist") {
+        return path;
+      }
       const params = new URLSearchParams(window.location.search);
       const q = (params.get("tab") || window.location.hash.replace(/^#/, "") || "").toLowerCase();
-      if (q === "migrate" || q === "explorer" || q === "chapter1") return q;
+      if (q === "migrate" || q === "explorer" || q === "chapter1" || q === "whitelist") return q;
     } catch {
       // ignore
     }
@@ -283,12 +288,19 @@ export default function App() {
         if (!cancelled && wlResp.status === "fulfilled" && wlResp.value.ok) {
           const wl = await wlResp.value.json();
           const byId = new Map();
+          const byEncodedId = new Map();
           for (const [cat, items] of Object.entries(wl)) {
             for (const item of items) {
-              byId.set(item.launcher_id.toLowerCase(), { ...item, category: cat });
+              const entry = { ...item, category: cat };
+              if (item.launcher_id) {
+                byId.set(item.launcher_id.toLowerCase(), entry);
+              }
+              if (item.encoded_id) {
+                byEncodedId.set(item.encoded_id.toLowerCase(), entry);
+              }
             }
           }
-          setWhitelistIndex({ raw: wl, byId, total: byId.size });
+          setWhitelistIndex({ raw: wl, byId, byEncodedId, total: byId.size });
         }
         if (!cancelled && statsResp.status === "fulfilled" && statsResp.value.ok) {
           setStats(await statsResp.value.json());
@@ -833,13 +845,24 @@ export default function App() {
             </button>
             <button
               onClick={() => setActiveTab("migrate")}
-              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition ${
+              className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${
                 activeTab === "migrate"
                   ? "bg-white text-emerald-700 border border-emerald-200 shadow-sm dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30 dark:shadow-none"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
               Migration
+            </button>
+            <button
+              onClick={() => setActiveTab("whitelist")}
+              className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition inline-flex items-center gap-1.5 ${
+                activeTab === "whitelist"
+                  ? "bg-white text-rose-700 border border-rose-200 shadow-sm dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30 dark:shadow-none"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Whitelist</span>
             </button>
             <button
               onClick={() => setActiveTab("explorer")}
@@ -930,7 +953,7 @@ export default function App() {
         )}
 
         {/* Mobile Tab Switcher */}
-        <div className="grid grid-cols-4 md:hidden gap-1.5">
+        <div className="grid grid-cols-3 sm:grid-cols-5 md:hidden gap-1.5">
           <button
             onClick={() => setActiveTab("chapter1")}
             className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
@@ -950,6 +973,16 @@ export default function App() {
             }`}
           >
             Migration
+          </button>
+          <button
+            onClick={() => setActiveTab("whitelist")}
+            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate ${
+              activeTab === "whitelist"
+                ? "bg-rose-100 border-rose-400 text-rose-800 dark:bg-rose-500/20 dark:border-rose-500/40 dark:text-rose-300"
+                : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
+            }`}
+          >
+            Whitelist
           </button>
           <button
             onClick={() => setActiveTab("explorer")}
@@ -1510,6 +1543,14 @@ export default function App() {
         {/* TAB 2: LIVE V1/V2 EXPLORER */}
         {activeTab === "explorer" && (
           <ExplorerTab nowSec={nowSec} onCopy={copyTextToClipboard} />
+        )}
+
+        {/* TAB: WHITELIST SCANNER */}
+        {activeTab === "whitelist" && (
+          <WhitelistTab
+            whitelistIndex={whitelistIndex}
+            whitelistLoading={whitelistLoading}
+          />
         )}
 
         {/* TAB 3: CHAPTER 1 HUB (Mission Control, Expedition Gear & Leaderboard) */}
