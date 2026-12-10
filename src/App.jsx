@@ -44,6 +44,7 @@ import {
   sendXchDonation,
   takeOfferInSage,
 } from "./lib/sageWallet.js";
+import { useI18n } from "./lib/i18n.jsx";
 
 async function copyTextToClipboard(text) {
   if (!text) return false;
@@ -104,7 +105,56 @@ const TRACK_ACCENTS = {
   },
 };
 
+const TRACK_ZH = {
+  astro_plot: {
+    title: "Astro-Plot V2（星际农田）",
+    ratioLabel: "2 块 V1 农田、4 块 XPLOTS，或 1 块农田 + 2 块 XPLOTS → 1 块 Astro-Plot V2",
+    shortRatioLabel: "2 V1 农田 / 4 XPLOTS → 1 Astro-Plot V2",
+    inputCategoryLabel: "Plots / XPLOTS",
+    description:
+      "轨道生态穹顶农田，由 2 块符合条件的 V1 农田（每块 2 分）、4 块符合条件的 XPLOTS（每块 1 分），或 1 块农田 + 2 块 XPLOTS（共 4 分）铸造而成。第 0 赛季核心产出引擎。",
+  },
+  astro_rover: {
+    title: "Astro-Rover V2（星际漫游车）",
+    ratioLabel: "2 台 V1 拖拉机 → 1 台 Astro-Rover V2",
+    shortRatioLabel: "2 台 V1 拖拉机 → 1 台 Astro-Rover V2",
+    inputCategoryLabel: "Tractors（拖拉机）",
+    description:
+      "由 2 台符合条件的 V1 拖拉机铸造而成的重型太空收割车，用于耕作轨道风化层。",
+  },
+  capsule: {
+    title: "Escape Capsule（逃生舱）",
+    ratioLabel: "步骤 A：10 名 V1 农夫 → 1 个 Escape Capsule（逃生舱）",
+    shortRatioLabel: "10 名 V1 农夫 → 1 个逃生舱",
+    inputCategoryLabel: "Farmers（农夫）",
+    description:
+      "紧急求生舱，将 10 名符合条件的 V1 农夫撤离崩塌中的轨道航线。随着撤离愈发凶险，现在需要 3 个逃生舱（30 名 V1 农夫）才能铸造 1 名幸存的 Space-Farmer（太空农夫）。",
+  },
+  space_farmer: {
+    title: "Space-Farmer（太空农夫）",
+    ratioLabel: "步骤 B：3 个逃生舱 → 1 名 Space-Farmer（太空农夫）",
+    shortRatioLabel: "3 个逃生舱 → 1 名太空农夫",
+    inputCategoryLabel: "Escape Capsules（逃生舱）",
+    description:
+      "随着时间所剩无几，撤离越发险象环生：如今每 30 名 V1 农夫中仅有 1 人能幸存穿越。合并 3 个 Escape Capsule（逃生舱，共 30 名 V1 农夫）即可唤醒 1 名 Space-Farmer（太空农夫）。",
+  },
+};
+
+function localizeTrack(t, tr) {
+  const zh = TRACK_ZH[t.key];
+  const enShortRatio = t.ratioLabel.replace("Step A: ", "").replace("Step B: ", "");
+  const enInputCategory = t.categoryWeights ? "Plots / XPLOTS" : t.inputCategory;
+  return {
+    title: tr(t.title, zh?.title || t.title),
+    ratioLabel: tr(t.ratioLabel, zh?.ratioLabel || t.ratioLabel),
+    shortRatioLabel: tr(enShortRatio, zh?.shortRatioLabel || enShortRatio),
+    inputCategoryLabel: tr(enInputCategory, zh?.inputCategoryLabel || enInputCategory),
+    description: tr(t.description, zh?.description || t.description),
+  };
+}
+
 export default function App() {
+  const { lang, isZh, toggleLang, tr } = useI18n();
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("fu-theme") === "dark" ? "dark" : "light";
@@ -194,6 +244,7 @@ export default function App() {
     () => MIGRATION_TRACKS.find((t) => t.key === selectedTrack) || MIGRATION_TRACKS[0],
     [selectedTrack]
   );
+  const trackLoc = useMemo(() => localizeTrack(track, tr), [track, tr]);
 
   // Tick timer for 5-minute reservation countdown
   useEffect(() => {
@@ -252,7 +303,10 @@ export default function App() {
         if (d.settled && !cancelled) {
           setMigrateStatus({
             type: "success",
-            text: `Burn-to-Mint confirmed on Chia Mainnet! (${generatedOffer.target_v2_name || "V2 NFT"} received & V1 burned)`,
+            text: tr(
+              `Burn-to-Mint confirmed on Chia Mainnet! (${generatedOffer.target_v2_name || "V2 NFT"} received & V1 burned)`,
+              `Chia 主网销毁铸造已确认！（已收到 ${generatedOffer.target_v2_name || "V2 NFT"}，V1 已销毁）`
+            ),
           });
           setGeneratedOffer(null);
           setReservation(null);
@@ -271,7 +325,7 @@ export default function App() {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [generatedOffer]);
+  }, [generatedOffer, tr]);
 
   // Load read-only whitelist snapshot + live Worker stats & Season 0 weather
   useEffect(() => {
@@ -366,7 +420,9 @@ export default function App() {
     } catch (err) {
       setPairingModal(null);
       if (!err?.cancelled) {
-        setWalletError(err?.message || "Sage Wallet connection failed.");
+        setWalletError(
+          err?.message || tr("Sage Wallet connection failed.", "Sage Wallet 连接失败。")
+        );
       }
     }
   }
@@ -385,11 +441,18 @@ export default function App() {
   async function handleScanWallet(addrInput) {
     const addr = (addrInput || lookupAddress).trim().toLowerCase();
     if (!/^xch1[0-9a-z]{58}$/.test(addr)) {
-      setWalletError("Enter a valid Chia xch1 address to scan eligible V1 NFTs.");
+      setWalletError(
+        tr(
+          "Enter a valid Chia xch1 address to scan eligible V1 NFTs.",
+          "请输入有效的 Chia xch1 地址以扫描符合条件的 V1 NFT。"
+        )
+      );
       return;
     }
     if (!whitelistIndex) {
-      setWalletError("Whitelist snapshot is still loading.");
+      setWalletError(
+        tr("Whitelist snapshot is still loading.", "白名单快照仍在加载中。")
+      );
       return;
     }
     setWalletError("");
@@ -463,7 +526,12 @@ export default function App() {
         grouped.capsule.length;
       setLastScannedInfo({ address: addr, totalFound, unknownAddress });
     } catch (err) {
-      setWalletError(`Wallet scan failed: ${err?.message || err}`);
+      setWalletError(
+        tr(
+          `Wallet scan failed: ${err?.message || err}`,
+          `钱包扫描失败：${err?.message || err}`
+        )
+      );
     } finally {
       setScanLoading(false);
     }
@@ -545,7 +613,7 @@ export default function App() {
         }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || "Reservation failed.");
+      if (!resp.ok) throw new Error(data.error || tr("Reservation failed.", "预订失败。"));
       setReservation(data);
     } catch (err) {
       setMigrateStatus({ type: "error", text: err?.message || String(err) });
@@ -569,7 +637,8 @@ export default function App() {
         }),
       });
       const data = await resp.json();
-      if (!resp.ok || !data.offer) throw new Error(data.error || "Offer generation failed.");
+      if (!resp.ok || !data.offer)
+        throw new Error(data.error || tr("Offer generation failed.", "Offer 生成失败。"));
       setGeneratedOffer(data);
     } catch (err) {
       setMigrateStatus({ type: "error", text: err?.message || String(err) });
@@ -603,7 +672,12 @@ export default function App() {
   async function handleTakeGeneratedOfferViaSage() {
     if (!generatedOffer?.offer) return;
     if (!wallet.connected) {
-      setWalletError("Connect Sage Wallet first, or use Copy / Download .offer to accept manually in Sage.");
+      setWalletError(
+        tr(
+          "Connect Sage Wallet first, or use Copy / Download .offer to accept manually in Sage.",
+          "请先连接 Sage Wallet，或使用复制 / 下载 .offer 文件在 Sage 中手动接受。"
+        )
+      );
       return;
     }
     setBusy(true);
@@ -613,7 +687,10 @@ export default function App() {
       await takeOfferInSage({ offer: generatedOffer.offer, feeMojos });
       setMigrateStatus({
         type: "success",
-        text: "Offer accepted in Sage Wallet! Waiting for Chia Mainnet block confirmation...",
+        text: tr(
+          "Offer accepted in Sage Wallet! Waiting for Chia Mainnet block confirmation...",
+          "已在 Sage Wallet 中接受 Offer！正在等待 Chia 主网区块确认..."
+        ),
       });
     } catch (err) {
       setMigrateStatus({ type: "error", text: err?.message || String(err) });
@@ -635,7 +712,10 @@ export default function App() {
       if (d.settled) {
         setMigrateStatus({
           type: "success",
-          text: `Burn-to-Mint confirmed on Chia Mainnet! (${generatedOffer.target_v2_name || "V2 NFT"} received & V1 burned)`,
+          text: tr(
+            `Burn-to-Mint confirmed on Chia Mainnet! (${generatedOffer.target_v2_name || "V2 NFT"} received & V1 burned)`,
+            `Chia 主网销毁铸造已确认！（已收到 ${generatedOffer.target_v2_name || "V2 NFT"}，V1 已销毁）`
+          ),
         });
         setGeneratedOffer(null);
         setReservation(null);
@@ -647,7 +727,10 @@ export default function App() {
       } else {
         setMigrateStatus({
           type: "info",
-          text: "Offer still pending on-chain. Accept it in Sage Wallet and wait ~30-60s for block confirmation.",
+          text: tr(
+            "Offer still pending on-chain. Accept it in Sage Wallet and wait ~30-60s for block confirmation.",
+            "Offer 仍在链上待确认。请在 Sage Wallet 中接受并等待约 30-60 秒以待区块确认。"
+          ),
         });
       }
     } catch (err) {
@@ -661,7 +744,12 @@ export default function App() {
   async function handleSignAndMigrate() {
     if (!reservation) return;
     if (!wallet.connected) {
-      setWalletError("Connect Sage Wallet via WalletConnect v2 first — or use Option 1 (Generate Offer) without connecting.");
+      setWalletError(
+        tr(
+          "Connect Sage Wallet via WalletConnect v2 first — or use Option 1 (Generate Offer) without connecting.",
+          "请先通过 WalletConnect v2 连接 Sage Wallet——或无需连接直接使用方案 1（生成 Offer）。"
+        )
+      );
       return;
     }
     setBusy(true);
@@ -693,11 +781,15 @@ export default function App() {
         }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || "Migration broadcast failed.");
+      if (!resp.ok)
+        throw new Error(data.error || tr("Migration broadcast failed.", "迁移广播失败。"));
 
       setMigrateStatus({
         type: "success",
-        text: `Burn-to-Mint broadcast on Chia Mainnet! TX: ${data.tx_id} — track confirmation live in the Explorer tab.`,
+        text: tr(
+          `Burn-to-Mint broadcast on Chia Mainnet! TX: ${data.tx_id} — track confirmation live in the Explorer tab.`,
+          `销毁铸造交易已广播至 Chia 主网！交易 ID：${data.tx_id} — 可在“浏览器”标签页实时追踪确认进度。`
+        ),
         showExplorerLink: true,
       });
       setGeneratedOffer(null);
@@ -753,7 +845,10 @@ export default function App() {
     if (!wallet.connected) {
       setDonateStatus({
         type: "info",
-        text: "Scan the QR code or copy the XCH address in Sage Wallet — or connect Sage Wallet first to send in 1 click.",
+        text: tr(
+          "Scan the QR code or copy the XCH address in Sage Wallet — or connect Sage Wallet first to send in 1 click.",
+          "请在 Sage Wallet 中扫描二维码或复制 XCH 地址——或先连接 Sage Wallet 一键发送。"
+        ),
       });
       return;
     }
@@ -763,7 +858,10 @@ export default function App() {
       await sendXchDonation({ address: DISTRIBUTOR_ADDRESS, amountXch: amt });
       setDonateStatus({
         type: "success",
-        text: `Thank you! Sent ${amt} XCH to the V2 distributor wallet.`,
+        text: tr(
+          `Thank you! Sent ${amt} XCH to the V2 distributor wallet.`,
+          `感谢支持！已向 V2 分发钱包发送 ${amt} XCH。`
+        ),
       });
       setTimeout(refreshTreasury, 4000);
     } catch (err) {
@@ -783,10 +881,14 @@ export default function App() {
         body: JSON.stringify({ wallet_address: s0Address }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || "Registration failed.");
+      if (!resp.ok)
+        throw new Error(data.error || tr("Registration failed.", "注册失败。"));
       setS0Status({
         type: "success",
-        text: `Registered ${data.wallet_address} for Season 0 (0 XCH fee)!`,
+        text: tr(
+          `Registered ${data.wallet_address} for Season 0 (0 XCH fee)!`,
+          `已为 ${data.wallet_address} 注册第 0 赛季（0 XCH 手续费）！`
+        ),
       });
     } catch (err) {
       setS0Status({ type: "error", text: err?.message || String(err) });
@@ -826,7 +928,7 @@ export default function App() {
                 Farmers <span className="text-emerald-600 dark:text-emerald-400">Universe</span>
               </div>
               <div className="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                Chia Network · Exclusive Sage Wallet CHIP-0002
+                {tr("Chia Network · Exclusive Sage Wallet CHIP-0002", "Chia 网络 · Sage Wallet CHIP-0002 专属")}
               </div>
             </div>
           </div>
@@ -841,7 +943,7 @@ export default function App() {
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-              <span>Chapter 1</span>
+              <span>{tr("Chapter 1", "第 1 章")}</span>
             </button>
             <button
               onClick={() => setActiveTab("migrate")}
@@ -851,7 +953,7 @@ export default function App() {
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
-              Migration
+              {tr("Migration", "迁移")}
             </button>
             <button
               onClick={() => setActiveTab("whitelist")}
@@ -862,7 +964,7 @@ export default function App() {
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Whitelist</span>
+              <span>{tr("Whitelist", "白名单")}</span>
             </button>
             <button
               onClick={() => setActiveTab("explorer")}
@@ -873,7 +975,7 @@ export default function App() {
               }`}
             >
               <Activity className="w-3.5 h-3.5" />
-              <span>Explorer</span>
+              <span>{tr("Explorer", "浏览器")}</span>
               {(stats?.pending_confirmation || 0) > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500 text-white">
                   {stats.pending_confirmation}
@@ -881,20 +983,38 @@ export default function App() {
               )}
             </button>
             <a
-              href="/whitepaper.html"
+              href={isZh ? "/whitepaper.html?lang=zh" : "/whitepaper.html"}
               className="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300 transition"
             >
-              Whitepaper
+              {tr("Whitepaper", "白皮书")}
             </a>
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Language Toggle (EN <-> 中文) */}
+            <button
+              onClick={toggleLang}
+              className="px-2.5 py-2 rounded-xl bg-emerald-100/80 hover:bg-emerald-200/80 border border-emerald-300/70 text-emerald-800 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-emerald-300 text-xs font-bold leading-4 transition touch-manipulation shrink-0"
+              title={tr("Switch to Simplified Chinese (中文)", "切换为英文 (EN)")}
+              aria-label={tr("Switch to Simplified Chinese", "切换为英文")}
+            >
+              {isZh ? "EN" : "中文"}
+            </button>
+
             {/* Theme Toggle (Light Sunny Default <-> Dark Space) */}
             <button
               onClick={toggleTheme}
               className="p-2 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300/70 text-amber-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-amber-300 transition touch-manipulation"
-              title={theme === "dark" ? "Switch to Sunny Light theme" : "Switch to Dark Space theme"}
-              aria-label={theme === "dark" ? "Switch to Sunny Light theme" : "Switch to Dark Space theme"}
+              title={
+                theme === "dark"
+                  ? tr("Switch to Sunny Light theme", "切换为明亮主题")
+                  : tr("Switch to Dark Space theme", "切换为深空暗色主题")
+              }
+              aria-label={
+                theme === "dark"
+                  ? tr("Switch to Sunny Light theme", "切换为明亮主题")
+                  : tr("Switch to Dark Space theme", "切换为深空暗色主题")
+              }
             >
               {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -904,7 +1024,7 @@ export default function App() {
               className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-amber-100/80 border border-amber-300 text-amber-800 hover:bg-amber-200/80 dark:bg-amber-500/15 dark:border-amber-400/40 dark:text-amber-300 dark:hover:bg-amber-500/25 text-xs sm:text-sm font-semibold transition touch-manipulation whitespace-nowrap"
             >
               <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-500/30 dark:fill-amber-400/30 shrink-0" />
-              <span className="hidden sm:inline">Donate XCH</span>
+              <span className="hidden sm:inline">{tr("Donate XCH", "捐赠 XCH")}</span>
               <span className="sm:hidden">XCH</span>
             </button>
 
@@ -915,7 +1035,7 @@ export default function App() {
               >
                 <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span className="hidden sm:inline">
-                  Sage #{wallet.fingerprint || "Connected"}
+                  Sage #{wallet.fingerprint || tr("Connected", "已连接")}
                 </span>
                 <span className="sm:hidden">Sage ✓</span>
               </button>
@@ -925,8 +1045,8 @@ export default function App() {
                 className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 dark:from-emerald-500 dark:to-cyan-500 text-white dark:text-space-950 font-semibold text-xs sm:text-sm hover:brightness-105 transition shadow-md shadow-emerald-500/25 touch-manipulation whitespace-nowrap"
               >
                 <Wallet className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                <span className="hidden sm:inline">Connect Sage Wallet</span>
-                <span className="sm:hidden">Connect</span>
+                <span className="hidden sm:inline">{tr("Connect Sage Wallet", "连接 Sage Wallet")}</span>
+                <span className="sm:hidden">{tr("Connect", "连接")}</span>
               </button>
             )}
           </div>
@@ -945,7 +1065,7 @@ export default function App() {
             <button
               onClick={() => setWalletError("")}
               className="p-1 rounded-lg hover:bg-amber-200/60 dark:hover:bg-white/10 shrink-0"
-              aria-label="Dismiss alert"
+              aria-label={tr("Dismiss alert", "关闭提示")}
             >
               <X className="w-4 h-4" />
             </button>
@@ -962,7 +1082,7 @@ export default function App() {
                 : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
             }`}
           >
-            Chapter 1
+            {tr("Chapter 1", "第 1 章")}
           </button>
           <button
             onClick={() => setActiveTab("migrate")}
@@ -972,7 +1092,7 @@ export default function App() {
                 : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
             }`}
           >
-            Migration
+            {tr("Migration", "迁移")}
           </button>
           <button
             onClick={() => setActiveTab("whitelist")}
@@ -982,7 +1102,7 @@ export default function App() {
                 : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
             }`}
           >
-            Whitelist
+            {tr("Whitelist", "白名单")}
           </button>
           <button
             onClick={() => setActiveTab("explorer")}
@@ -992,7 +1112,7 @@ export default function App() {
                 : "bg-white/90 border-slate-200 text-slate-600 dark:bg-space-900 dark:border-white/10 dark:text-slate-400"
             }`}
           >
-            <span>Explorer</span>
+            <span>{tr("Explorer", "浏览器")}</span>
             {(stats?.pending_confirmation || 0) > 0 && (
               <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500 text-white">
                 {stats.pending_confirmation}
@@ -1000,10 +1120,10 @@ export default function App() {
             )}
           </button>
           <a
-            href="/whitepaper.html"
+            href={isZh ? "/whitepaper.html?lang=zh" : "/whitepaper.html"}
             className="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition touch-manipulation truncate text-center bg-white/90 border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700 dark:bg-space-900 dark:border-white/10 dark:text-slate-400 dark:hover:text-emerald-300"
           >
-            Whitepaper
+            {tr("Whitepaper", "白皮书")}
           </a>
         </div>
 
@@ -1014,24 +1134,27 @@ export default function App() {
             <div className="space-y-3.5 sm:space-y-4 min-w-0">
               <div className="inline-flex items-center gap-1.5 sm:gap-2 max-w-full px-2.5 sm:px-3 py-1 rounded-full bg-emerald-100/90 border border-emerald-300/80 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-300 text-[11px] sm:text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">V1 Cutoff: {WHITELIST_CUTOFF}</span>
+                <span className="truncate">
+                  {tr("V1 Cutoff:", "V1 快照截止：")} {WHITELIST_CUTOFF}
+                </span>
               </div>
               <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-                Evacuate V1.{" "}
+                {tr("Evacuate V1.", "撤离 V1。")}{" "}
                 <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500 dark:from-emerald-400 dark:via-cyan-300 dark:to-amber-300 bg-clip-text text-transparent">
-                  Rebuild in Orbit.
+                  {tr("Rebuild in Orbit.", "轨道重建。")}
                 </span>
               </h1>
               <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed">
-                Atomic 2-step Burn-to-Mint powered by Chia Offers &amp; Sage Wallet
-                (CHIP-0002). Burn eligible V1 NFTs directly to the official Chia burn
-                address and claim your HD orbital V2 fleet for Chapter 1.
+                {tr(
+                  "Atomic 2-step Burn-to-Mint powered by Chia Offers & Sage Wallet (CHIP-0002). Burn eligible V1 NFTs directly to the official Chia burn address and claim your HD orbital V2 fleet for Chapter 1.",
+                  "基于 Chia Offers 与 Sage Wallet（CHIP-0002）的原子化两步销毁铸造。将符合条件的 V1 NFT 直接销毁至官方 Chia 销毁地址，即可领取你的高清轨道 V2 舰队，备战第 1 章。"
+                )}
               </p>
 
               <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1 sm:pt-2">
                 <div className="rounded-xl sm:rounded-2xl bg-white/90 border border-emerald-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-2.5 sm:p-3 min-w-0">
                   <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
-                    Whitelisted V1
+                    {tr("Whitelisted V1", "白名单 V1")}
                   </div>
                   <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                     {whitelistLoading
@@ -1041,7 +1164,7 @@ export default function App() {
                 </div>
                 <div className="rounded-xl sm:rounded-2xl bg-white/90 border border-amber-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-2.5 sm:p-3 min-w-0">
                   <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
-                    V1 Burned
+                    {tr("V1 Burned", "已销毁 V1")}
                   </div>
                   <div className="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400">
                     {stats
@@ -1053,7 +1176,7 @@ export default function App() {
                 </div>
                 <div className="rounded-xl sm:rounded-2xl bg-white/90 border border-teal-200/70 shadow-sm dark:bg-space-950/70 dark:border-white/10 dark:shadow-none p-2.5 sm:p-3 min-w-0">
                   <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
-                    Chapter 1
+                    {tr("Chapter 1", "第 1 章")}
                   </div>
                   <div className="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400">
                     0 XCH
@@ -1064,27 +1187,30 @@ export default function App() {
 
             {/* 2x2 Live IPFS Artwork Showcase */}
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-              {MIGRATION_TRACKS.map((t) => (
+              {MIGRATION_TRACKS.map((t) => {
+                const loc = localizeTrack(t, tr);
+                return (
                 <div
                   key={t.key}
                   className="group relative rounded-xl sm:rounded-2xl overflow-hidden border-2 border-white shadow-md shadow-emerald-900/10 bg-emerald-50 dark:border dark:border-white/10 dark:bg-space-950 dark:shadow-none aspect-square"
                 >
                   <img
                     src={t.previewImage}
-                    alt={t.title}
+                    alt={loc.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     loading="lazy"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent p-2 sm:p-2.5">
                     <div className="text-[11px] sm:text-xs font-bold text-white leading-tight truncate">
-                      {t.title}
+                      {loc.title}
                     </div>
                     <div className="text-[10px] text-emerald-300 font-medium truncate">
-                      {t.ratioLabel.replace("Step A: ", "").replace("Step B: ", "")}
+                      {loc.shortRatioLabel}
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -1099,16 +1225,37 @@ export default function App() {
                 <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 <div className="space-y-1 text-xs sm:text-sm text-amber-950 dark:text-amber-100 min-w-0">
                   <div className="font-bold flex flex-wrap items-center gap-2">
-                    <span>Chia Network Mempool Congested ({mempoolState.fillPct}% full)</span>
+                    <span>
+                      {tr(
+                        `Chia Network Mempool Congested (${mempoolState.fillPct}% full)`,
+                        `Chia 网络内存池拥堵（已占用 ${mempoolState.fillPct}%）`
+                      )}
+                    </span>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-200/80 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
-                      {mempoolState.txCount} pending txs
+                      {tr(`${mempoolState.txCount} pending txs`, `${mempoolState.txCount} 笔待确认交易`)}
                     </span>
                   </div>
                   <p className="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
-                    Chia Mainnet is currently experiencing heavy traffic. <strong>0 XCH swaps</strong> (especially 10-Farmer Escape Capsule batches) may stall or be dropped by Chia nodes and automatically unlock after ~10 min (your NFTs are never lost).
+                    {isZh ? (
+                      <>
+                        Chia 主网当前交易繁忙。<strong>0 XCH 兑换</strong>（尤其是 10 名农夫兑换 Escape Capsule 逃生舱的批量交易）可能会卡顿或被 Chia 节点丢弃，并在约 10 分钟后自动解锁（你的 NFT 绝不会丢失）。
+                      </>
+                    ) : (
+                      <>
+                        Chia Mainnet is currently experiencing heavy traffic. <strong>0 XCH swaps</strong> (especially 10-Farmer Escape Capsule batches) may stall or be dropped by Chia nodes and automatically unlock after ~10 min (your NFTs are never lost).
+                      </>
+                    )}
                   </p>
                   <p className="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
-                    <strong>Tip for instant confirmation:</strong> submit <strong>1 swap at a time</strong> (wait for block confirmation before starting the next) and select a small Chia network fee below (<strong>0.002–0.008 XCH</strong>) in Sage Wallet.
+                    {isZh ? (
+                      <>
+                        <strong>快速确认建议：</strong>每次仅提交 <strong>1 笔兑换</strong>（等待区块确认后再进行下一笔），并在下方选择少量 Chia 网络手续费（<strong>0.002–0.008 XCH</strong>）通过 Sage Wallet 提交。
+                      </>
+                    ) : (
+                      <>
+                        <strong>Tip for instant confirmation:</strong> submit <strong>1 swap at a time</strong> (wait for block confirmation before starting the next) and select a small Chia network fee below (<strong>0.002–0.008 XCH</strong>) in Sage Wallet.
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
@@ -1120,6 +1267,7 @@ export default function App() {
                 const active = selectedTrack === t.key;
                 const inv = stats?.inventory?.[t.key];
                 const acc = TRACK_ACCENTS[t.accent] || TRACK_ACCENTS.emerald;
+                const loc = localizeTrack(t, tr);
                 return (
                   <button
                     key={t.key}
@@ -1138,7 +1286,7 @@ export default function App() {
                   >
                     <div className="flex items-start justify-between gap-1.5 mb-1.5 sm:mb-2">
                       <span className="font-bold text-xs sm:text-base text-slate-900 dark:text-white leading-snug">
-                        {t.title}
+                        {loc.title}
                       </span>
                       <span
                         className={`text-[10px] sm:text-[11px] shrink-0 font-semibold px-1.5 sm:px-2 py-0.5 rounded-full ${acc.badgeLight} dark:bg-white/10 dark:text-slate-200`}
@@ -1147,10 +1295,10 @@ export default function App() {
                       </span>
                     </div>
                     <div className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mb-1.5 sm:mb-2 leading-snug">
-                      {t.ratioLabel}
+                      {loc.ratioLabel}
                     </div>
                     <div className={`text-[11px] font-semibold ${acc.availLight} dark:text-emerald-300`}>
-                      Available V2: {inv ? inv.available : "Pending Mint"}
+                      {tr("Available V2:", "可用 V2：")} {inv ? inv.available : tr("Pending Mint", "待铸造")}
                     </div>
                   </button>
                 );
@@ -1164,10 +1312,12 @@ export default function App() {
                   <div className="min-w-0">
                     <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <Layers className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                      <span className="truncate">{track.title} — Eligible Assets</span>
+                      <span className="truncate">
+                        {trackLoc.title} — {tr("Eligible Assets", "符合条件的资产")}
+                      </span>
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      {track.description}
+                      {trackLoc.description}
                     </p>
                   </div>
                   <button
@@ -1176,8 +1326,8 @@ export default function App() {
                     className="px-3.5 py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 hover:bg-emerald-200/80 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/25 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition touch-manipulation"
                   >
                     {track.categoryWeights
-                      ? `Auto-Batch (${requiredTarget} pts)`
-                      : `Auto-Batch (${track.requiredCount})`}
+                      ? tr(`Auto-Batch (${requiredTarget} pts)`, `一键配组（${requiredTarget} 分）`)
+                      : tr(`Auto-Batch (${track.requiredCount})`, `一键配组（${track.requiredCount}）`)}
                   </button>
                 </div>
 
@@ -1189,7 +1339,7 @@ export default function App() {
                       type="text"
                       value={lookupAddress}
                       onChange={(e) => setLookupAddress(e.target.value)}
-                      placeholder="Paste Chia xch1... address to scan V1 NFTs"
+                      placeholder={tr("Paste Chia xch1... address to scan V1 NFTs", "粘贴 Chia xch1... 地址以扫描 V1 NFT")}
                       className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:bg-white dark:bg-space-950 dark:border-white/10 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-400 dark:focus:bg-space-950 transition"
                     />
                   </div>
@@ -1198,7 +1348,7 @@ export default function App() {
                     disabled={scanLoading}
                     className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-white/10 dark:hover:bg-white/15 text-sm font-semibold transition disabled:opacity-50 shrink-0 touch-manipulation"
                   >
-                    {scanLoading ? "Scanning..." : "Scan V1"}
+                    {scanLoading ? tr("Scanning...", "扫描中...") : tr("Scan V1", "扫描 V1")}
                   </button>
                 </div>
 
@@ -1208,28 +1358,60 @@ export default function App() {
                       <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-300 shrink-0" />
                       <span>
                         {lastScannedInfo.unknownAddress
-                          ? "This xch1 address has no NFTs on-chain yet."
-                          : "0 eligible V1/XPLOT or Escape Capsule NFTs found on this xch1 address."}
+                          ? tr(
+                              "This xch1 address has no NFTs on-chain yet.",
+                              "该 xch1 地址链上尚无任何 NFT。"
+                            )
+                          : tr(
+                              "0 eligible V1/XPLOT or Escape Capsule NFTs found on this xch1 address.",
+                              "该 xch1 地址未找到符合条件的 V1/XPLOT 或 Escape Capsule（逃生舱）NFT。"
+                            )}
                       </span>
                     </div>
                     <p className="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
-                      <strong>Using Sage Wallet or Chia Wallet?</strong> Chia wallets use HD address rotation, so your
-                      legacy V1 NFTs often sit on an <strong>older receive address</strong> of the same wallet. Open any
-                      of your V1 NFTs in Sage Wallet (or on{" "}
-                      <a
-                        href="https://mintgarden.io"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="underline font-semibold"
-                      >
-                        MintGarden.io
-                      </a>
-                      ), copy its exact owner <code className="font-mono">xch1...</code> address, and scan that address
-                      above.
+                      {isZh ? (
+                        <>
+                          <strong>正在使用 Sage Wallet 或 Chia Wallet？</strong>Chia 钱包采用 HD 地址轮换机制，你的旧版 V1 NFT 通常位于同一钱包的<strong>较早收款地址</strong>上。请在 Sage Wallet（或{" "}
+                          <a
+                            href="https://mintgarden.io"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="underline font-semibold"
+                          >
+                            MintGarden.io
+                          </a>
+                          ）中打开任意一个 V1 NFT，复制其实际持有者 <code className="font-mono">xch1...</code> 地址，再在上方扫描该地址。
+                        </>
+                      ) : (
+                        <>
+                          <strong>Using Sage Wallet or Chia Wallet?</strong> Chia wallets use HD address rotation, so your
+                          legacy V1 NFTs often sit on an <strong>older receive address</strong> of the same wallet. Open any
+                          of your V1 NFTs in Sage Wallet (or on{" "}
+                          <a
+                            href="https://mintgarden.io"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="underline font-semibold"
+                          >
+                            MintGarden.io
+                          </a>
+                          ), copy its exact owner <code className="font-mono">xch1...</code> address, and scan that address
+                          above.
+                        </>
+                      )}
                     </p>
                     <p className="text-[11px] text-amber-800/90 dark:text-amber-300/80">
-                      Tip for Chapter 1: keep all your migrated Farmers Universe NFTs on the single{" "}
-                      <code className="font-mono">xch1...</code> address you register in Mission Control.
+                      {isZh ? (
+                        <>
+                          第 1 章提示：请将你所有已迁移的 Farmers Universe NFT 集中保存在你在任务控制中心注册的同一个{" "}
+                          <code className="font-mono">xch1...</code> 地址下。
+                        </>
+                      ) : (
+                        <>
+                          Tip for Chapter 1: keep all your migrated Farmers Universe NFTs on the single{" "}
+                          <code className="font-mono">xch1...</code> address you register in Mission Control.
+                        </>
+                      )}
                     </p>
                   </div>
                 )}
@@ -1237,26 +1419,52 @@ export default function App() {
                 {/* Eligible NFT Grid */}
                 {eligibleForCurrentTrack.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-emerald-300/90 bg-emerald-50/40 dark:border-white/15 dark:bg-transparent p-5 sm:p-8 text-center text-sm text-slate-600 dark:text-slate-400 break-words">
-                    Scan your{" "}
-                    <code className="text-emerald-700 dark:text-emerald-300 font-semibold">
-                      xch1...
-                    </code>{" "}
-                    address or connect{" "}
-                    <strong className="text-slate-900 dark:text-white">Sage Wallet</strong> to load
-                    eligible{" "}
-                    <strong className="text-slate-900 dark:text-white">
-                      {track.categoryWeights ? "Plots / XPLOTS" : track.inputCategory}
-                    </strong>{" "}
-                    verified against{" "}
-                    <a
-                      href="/farmers_universe_V1_whitelist.json"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-teal-700 dark:text-cyan-300 underline font-medium break-all"
-                    >
-                      farmers_universe_V1_whitelist.json
-                    </a>
-                    .
+                    {isZh ? (
+                      <>
+                        扫描你的{" "}
+                        <code className="text-emerald-700 dark:text-emerald-300 font-semibold">
+                          xch1...
+                        </code>{" "}
+                        地址或连接{" "}
+                        <strong className="text-slate-900 dark:text-white">Sage Wallet</strong>，以加载经{" "}
+                        <a
+                          href="/farmers_universe_V1_whitelist.json"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-teal-700 dark:text-cyan-300 underline font-medium break-all"
+                        >
+                          farmers_universe_V1_whitelist.json
+                        </a>{" "}
+                        验证、符合条件的{" "}
+                        <strong className="text-slate-900 dark:text-white">
+                          {trackLoc.inputCategoryLabel}
+                        </strong>
+                        。
+                      </>
+                    ) : (
+                      <>
+                        Scan your{" "}
+                        <code className="text-emerald-700 dark:text-emerald-300 font-semibold">
+                          xch1...
+                        </code>{" "}
+                        address or connect{" "}
+                        <strong className="text-slate-900 dark:text-white">Sage Wallet</strong> to load
+                        eligible{" "}
+                        <strong className="text-slate-900 dark:text-white">
+                          {track.categoryWeights ? "Plots / XPLOTS" : track.inputCategory}
+                        </strong>{" "}
+                        verified against{" "}
+                        <a
+                          href="/farmers_universe_V1_whitelist.json"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-teal-700 dark:text-cyan-300 underline font-medium break-all"
+                        >
+                          farmers_universe_V1_whitelist.json
+                        </a>
+                        .
+                      </>
+                    )}
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3 max-h-96 overflow-y-auto pr-1">
@@ -1297,7 +1505,7 @@ export default function App() {
                                       : "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
                                   }`}
                                 >
-                                  {nft.category === "Plots" ? "2 pts" : "1 pt"}
+                                  {nft.category === "Plots" ? tr("2 pts", "2 分") : tr("1 pt", "1 分")}
                                 </span>
                               )}
                             </div>
@@ -1318,31 +1526,49 @@ export default function App() {
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <Flame className="w-5 h-5 shrink-0 text-orange-500 dark:text-amber-400" />
-                      <span>2-Step Burn-to-Mint</span>
+                      <span>{tr("2-Step Burn-to-Mint", "两步销毁铸造")}</span>
                     </h3>
                     <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
                       {track.categoryWeights
-                        ? `${selectedWeight} / ${requiredTarget} pts (${selectedIds.length} NFTs)`
-                        : `${selectedIds.length} / ${track.requiredCount} selected`}
+                        ? tr(
+                            `${selectedWeight} / ${requiredTarget} pts (${selectedIds.length} NFTs)`,
+                            `${selectedWeight} / ${requiredTarget} 分（${selectedIds.length} 个 NFT）`
+                          )
+                        : tr(
+                            `${selectedIds.length} / ${track.requiredCount} selected`,
+                            `已选 ${selectedIds.length} / ${track.requiredCount}`
+                          )}
                     </span>
                   </div>
 
                   {/* Step 1: Reserve */}
                   <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 dark:bg-space-950 dark:border-white/10 p-4 space-y-3">
                     <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
-                      Step 1 · Atomic Reservation (5 min)
+                      {tr("Step 1 · Atomic Reservation (5 min)", "第 1 步 · 原子预订（5 分钟）")}
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Locks 1 exact{" "}
-                      <strong className="text-slate-900 dark:text-white">{track.title}</strong>{" "}
-                      exclusively for your wallet so no other player can claim it during signing.
+                      {isZh ? (
+                        <>
+                          为你的钱包专属锁定 1 个精确的{" "}
+                          <strong className="text-slate-900 dark:text-white">{trackLoc.title}</strong>
+                          ，确保签名期间不会被其他玩家抢先领取。
+                        </>
+                      ) : (
+                        <>
+                          Locks 1 exact{" "}
+                          <strong className="text-slate-900 dark:text-white">{track.title}</strong>{" "}
+                          exclusively for your wallet so no other player can claim it during signing.
+                        </>
+                      )}
                     </p>
                     <button
                       onClick={handleReserve}
                       disabled={busy || !isSelectionComplete}
                       className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white dark:bg-emerald-500 dark:from-emerald-500 dark:to-emerald-500 dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm shadow-emerald-500/20 touch-manipulation"
                     >
-                      {busy && !reservation ? "Reserving..." : `Reserve 1 ${track.title}`}
+                      {busy && !reservation
+                        ? tr("Reserving...", "预订中...")
+                        : tr(`Reserve 1 ${track.title}`, `预订 1 个 ${trackLoc.title}`)}
                     </button>
                   </div>
 
@@ -1351,7 +1577,7 @@ export default function App() {
                     <div className="rounded-2xl bg-emerald-50 border border-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-500/40 p-4 space-y-3">
                       <div className="flex items-center justify-between gap-2 text-xs">
                         <span className="font-bold text-emerald-800 dark:text-emerald-300 truncate">
-                          Reserved: {reservation.target_v2_name}
+                          {tr("Reserved:", "已预订：")} {reservation.target_v2_name}
                         </span>
                         <span className="flex items-center gap-1 font-mono font-semibold text-amber-700 dark:text-amber-300 shrink-0">
                           <Clock className="w-3.5 h-3.5" />
@@ -1366,18 +1592,21 @@ export default function App() {
                         />
                       )}
                       <div className="text-[11px] font-mono text-slate-700 dark:text-slate-300 break-all">
-                        Target V2: {reservation.target_v2_encoded_id}
+                        {tr("Target V2:", "目标 V2：")} {reservation.target_v2_encoded_id}
                       </div>
 
                       {/* Optional Chia Network Fee Selector (paid directly to Chia farmers, 0 goes to Farmers Universe) */}
                       <div className="rounded-xl bg-white/80 dark:bg-space-950/70 border border-emerald-200/80 dark:border-white/10 p-2.5 space-y-1.5">
                         <div className="flex items-center justify-between gap-2 text-[11px]">
                           <span className="font-semibold text-slate-700 dark:text-slate-300">
-                            Chia Network Fee (Sage)
+                            {tr("Chia Network Fee (Sage)", "Chia 网络手续费（Sage）")}
                           </span>
                           {mempoolState?.congested && (
                             <span className="font-semibold text-amber-700 dark:text-amber-300">
-                              Mempool {mempoolState.fillPct}% · Fee recommended
+                              {tr(
+                                `Mempool ${mempoolState.fillPct}% · Fee recommended`,
+                                `内存池 ${mempoolState.fillPct}% · 建议附加手续费`
+                              )}
                             </span>
                           )}
                         </div>
@@ -1412,7 +1641,10 @@ export default function App() {
                           })}
                         </div>
                         <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                          100% goes to Chia blockchain farmers. Use 0 XCH when mempool is calm, or 0.002–0.008 XCH during congestion.
+                          {tr(
+                            "100% goes to Chia blockchain farmers. Use 0 XCH when mempool is calm, or 0.002–0.008 XCH during congestion.",
+                            "100% 归 Chia 区块链矿工所有。网络空闲时可用 0 XCH，拥堵时建议 0.002–0.008 XCH。"
+                          )}
                         </div>
                       </div>
 
@@ -1425,7 +1657,9 @@ export default function App() {
                             className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 transition flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 touch-manipulation"
                           >
                             <Rocket className="w-4 h-4" />
-                            {busy ? "Generating Offer..." : "Generate Burn-to-Mint Offer"}
+                            {busy
+                              ? tr("Generating Offer...", "正在生成 Offer...")
+                              : tr("Generate Burn-to-Mint Offer", "生成销毁铸造 Offer")}
                           </button>
 
                           {wallet.connected && (
@@ -1435,14 +1669,14 @@ export default function App() {
                               className="w-full py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/15 dark:text-emerald-200 font-semibold text-xs disabled:opacity-40 transition flex items-center justify-center gap-1.5 touch-manipulation"
                             >
                               <Wallet className="w-3.5 h-3.5" />
-                              Or Sign Partial Offer via WalletConnect
+                              {tr("Or Sign Partial Offer via WalletConnect", "或通过 WalletConnect 签署部分 Offer")}
                             </button>
                           )}
                         </div>
                       ) : (
                         <div className="space-y-2.5 pt-1 border-t border-emerald-200 dark:border-white/10">
                           <div className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
-                            Offer ready! Accept in Sage Wallet:
+                            {tr("Offer ready! Accept in Sage Wallet:", "Offer 已就绪！请在 Sage Wallet 中接受：")}
                           </div>
 
                           {wallet.connected && (
@@ -1452,7 +1686,9 @@ export default function App() {
                               className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-sm hover:brightness-105 disabled:opacity-40 transition flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 touch-manipulation"
                             >
                               <Wallet className="w-4 h-4" />
-                              {busy ? "Waiting for Sage..." : "Accept in Sage (1-Click)"}
+                              {busy
+                                ? tr("Waiting for Sage...", "等待 Sage 确认...")
+                                : tr("Accept in Sage (1-Click)", "在 Sage 中一键接受")}
                             </button>
                           )}
 
@@ -1462,21 +1698,30 @@ export default function App() {
                               className="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 dark:text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
                             >
                               <Copy className="w-3.5 h-3.5" />
-                              {offerCopied ? "Copied!" : "Copy offer1..."}
+                              {offerCopied ? tr("Copied!", "已复制！") : tr("Copy offer1...", "复制 offer1...")}
                             </button>
                             <button
                               onClick={handleDownloadOffer}
                               className="py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/10 dark:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
                             >
                               <Download className="w-3.5 h-3.5" />
-                              .offer File
+                              {tr(".offer File", ".offer 文件")}
                             </button>
                           </div>
 
                           <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
-                            Open <strong>Sage Wallet → Offers → Import</strong>, paste the offer,
-                            and tap <strong>Accept</strong>. Your V1 NFTs burn atomically as you
-                            receive your V2 NFT.
+                            {isZh ? (
+                              <>
+                                打开 <strong>Sage Wallet → Offers → Import</strong>，粘贴 Offer 并点击{" "}
+                                <strong>Accept</strong>。你在收到 V2 NFT 的同时，V1 NFT 将原子化销毁。
+                              </>
+                            ) : (
+                              <>
+                                Open <strong>Sage Wallet → Offers → Import</strong>, paste the offer,
+                                and tap <strong>Accept</strong>. Your V1 NFTs burn atomically as you
+                                receive your V2 NFT.
+                              </>
+                            )}
                           </p>
 
                           <button
@@ -1485,7 +1730,9 @@ export default function App() {
                             className="w-full py-1.5 rounded-xl bg-white/80 hover:bg-white border border-emerald-200 text-emerald-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-slate-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
                           >
                             <RefreshCw className={`w-3 h-3 ${checkingSettlement ? "animate-spin" : ""}`} />
-                            {checkingSettlement ? "Checking Chia Mainnet..." : "Check On-Chain Status"}
+                            {checkingSettlement
+                              ? tr("Checking Chia Mainnet...", "正在查询 Chia 主网...")
+                              : tr("Check On-Chain Status", "检查链上状态")}
                           </button>
                         </div>
                       )}
@@ -1509,7 +1756,7 @@ export default function App() {
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition"
                         >
                           <Activity className="w-3 h-3" />
-                          Open Live Explorer →
+                          {tr("Open Live Explorer →", "打开实时浏览器 →")}
                         </button>
                       )}
                     </div>
@@ -1520,7 +1767,7 @@ export default function App() {
                 <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-1.5 min-w-0">
                   <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                     <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    Official Chia Burn Address
+                    {tr("Official Chia Burn Address", "官方 Chia 销毁地址")}
                   </div>
                   <div className="flex items-center gap-2 min-w-0">
                     <code className="text-[10px] text-slate-500 dark:text-slate-400 truncate flex-1 min-w-0">
@@ -1529,7 +1776,7 @@ export default function App() {
                     <button
                       onClick={() => navigator.clipboard?.writeText(BURN_ADDRESS)}
                       className="p-1.5 rounded-lg shrink-0 bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-300 transition touch-manipulation"
-                      title="Copy burn address"
+                      title={tr("Copy burn address", "复制销毁地址")}
                     >
                       <Copy className="w-3.5 h-3.5" />
                     </button>
@@ -1569,20 +1816,22 @@ export default function App() {
         <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
           <div className="max-w-sm w-full max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-2xl dark:bg-space-900 dark:border-white/15 p-5 sm:p-6 text-center space-y-4">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              Connect Sage Wallet
+              {tr("Connect Sage Wallet", "连接 Sage Wallet")}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Open Sage Wallet → WalletConnect → scan this QR code, copy the URI below, or launch
-              Sage directly.
+              {tr(
+                "Open Sage Wallet → WalletConnect → scan this QR code, copy the URI below, or launch Sage directly.",
+                "打开 Sage Wallet → WalletConnect → 扫描此二维码、复制下方 URI，或直接启动 Sage。"
+              )}
             </p>
             <img
               src={pairingModal.qrDataUrl}
-              alt="Sage WalletConnect QR"
+              alt={tr("Sage WalletConnect QR", "Sage WalletConnect 二维码")}
               className="mx-auto w-52 h-52 sm:w-60 sm:h-60 rounded-2xl border border-slate-200 dark:border-white/10 bg-white p-1"
             />
             <div className="space-y-2 text-left">
               <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                WalletConnect Pairing URI (tap to select):
+                {tr("WalletConnect Pairing URI (tap to select):", "WalletConnect 配对 URI（点击全选）：")}
               </label>
               <input
                 type="text"
@@ -1605,14 +1854,14 @@ export default function App() {
                 className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 dark:text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
               >
                 <Copy className="w-3.5 h-3.5" />
-                {pairingUriCopied ? "Copied!" : "Copy URI"}
+                {pairingUriCopied ? tr("Copied!", "已复制！") : tr("Copy URI", "复制 URI")}
               </button>
               <a
                 href={pairingModal.uri}
                 className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition touch-manipulation"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                Open Wallet
+                {tr("Open Wallet", "打开钱包")}
               </a>
             </div>
             <button
@@ -1623,7 +1872,7 @@ export default function App() {
               }}
               className="w-full py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-500/20 dark:hover:bg-rose-500/30 dark:text-rose-200 text-xs font-semibold transition touch-manipulation"
             >
-              Cancel
+              {tr("Cancel", "取消")}
             </button>
           </div>
         </div>
@@ -1636,7 +1885,7 @@ export default function App() {
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Heart className="w-5 h-5 shrink-0 text-amber-500 dark:text-amber-400 fill-amber-400/30" />
-                <span>Support Farmers Universe (XCH)</span>
+                <span>{tr("Support Farmers Universe (XCH)", "支持 Farmers Universe（XCH）")}</span>
               </h3>
               <button
                 onClick={() => setDonateOpen(false)}
@@ -1647,25 +1896,29 @@ export default function App() {
             </div>
 
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Contributions directly fund the V2 distributor wallet for Chia mainnet NFT
-              minting, zero-fee Burn-to-Mint swaps, and Chapter 1 operations.
+              {tr(
+                "Contributions directly fund the V2 distributor wallet for Chia mainnet NFT minting, zero-fee Burn-to-Mint swaps, and Chapter 1 operations.",
+                "捐助将直接注入 V2 分发钱包，用于 Chia 主网 NFT 铸造、零手续费销毁铸造兑换以及第 1 章运营。"
+              )}
             </p>
 
             {/* Live Distributor Balance */}
             <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200 dark:bg-space-950 dark:border-white/10 p-3.5 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Live V2 Distributor Balance
+                  {tr("Live V2 Distributor Balance", "V2 分发钱包实时余额")}
                 </div>
                 <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">
-                  {treasury ? `${treasury.balance_xch.toFixed(6)} XCH` : "Loading..."}
+                  {treasury
+                    ? `${treasury.balance_xch.toFixed(6)} XCH`
+                    : tr("Loading...", "加载中...")}
                 </div>
               </div>
               <button
                 onClick={refreshTreasury}
                 disabled={treasuryLoading}
                 className="p-2 rounded-xl shrink-0 bg-white hover:bg-emerald-100 border border-emerald-200 text-emerald-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-transparent dark:text-slate-300 transition touch-manipulation"
-                title="Refresh on-chain balance"
+                title={tr("Refresh on-chain balance", "刷新链上余额")}
               >
                 <RefreshCw className={`w-4 h-4 ${treasuryLoading ? "animate-spin" : ""}`} />
               </button>
@@ -1676,11 +1929,14 @@ export default function App() {
               <div className="flex flex-col items-center gap-1.5">
                 <img
                   src={donateQr}
-                  alt="Distributor XCH Address QR"
+                  alt={tr("Distributor XCH Address QR", "分发钱包 XCH 地址二维码")}
                   className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl border border-slate-200 dark:border-white/10 bg-white p-1.5 shadow-sm"
                 />
                 <span className="text-[11px] text-slate-500 dark:text-slate-400 text-center">
-                  Scan directly with Sage Wallet or copy address below
+                  {tr(
+                    "Scan directly with Sage Wallet or copy address below",
+                    "直接使用 Sage Wallet 扫码或复制下方地址"
+                  )}
                 </span>
               </div>
             )}
@@ -1694,14 +1950,14 @@ export default function App() {
                 onClick={copyDistributorAddress}
                 className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-white/10 dark:hover:bg-white/15 text-xs font-semibold shrink-0 transition touch-manipulation"
               >
-                {donateCopied ? "Copied!" : "Copy"}
+                {donateCopied ? tr("Copied!", "已复制！") : tr("Copy", "复制")}
               </button>
             </div>
 
             {/* Quick Sage Wallet Send */}
             <div className="space-y-2 pt-1">
               <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                Quick Donate via Sage Wallet (CHIP-0002)
+                {tr("Quick Donate via Sage Wallet (CHIP-0002)", "通过 Sage Wallet 快速捐赠（CHIP-0002）")}
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {["0.1", "0.5", "1.0"].map((amt) => (
@@ -1726,14 +1982,14 @@ export default function App() {
                   value={donateAmount}
                   onChange={(e) => setDonateAmount(e.target.value)}
                   className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm font-mono text-slate-900 dark:bg-space-950 dark:border-white/10 dark:text-white"
-                  placeholder="Custom XCH"
+                  placeholder={tr("Custom XCH", "自定义 XCH")}
                 />
                 <button
                   onClick={() => handleDonateViaSage()}
                   disabled={busy}
                   className="px-4 py-2 rounded-xl shrink-0 bg-gradient-to-r from-amber-400 to-orange-500 text-white dark:text-space-950 font-bold text-xs hover:brightness-105 transition shadow-sm shadow-orange-500/20 touch-manipulation"
                 >
-                  Send XCH
+                  {tr("Send XCH", "发送 XCH")}
                 </button>
               </div>
             </div>
@@ -1759,7 +2015,7 @@ export default function App() {
                 rel="noreferrer"
                 className="text-[11px] text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300 inline-flex items-center gap-1"
               >
-                Verify address on Spacescan.io <ExternalLink className="w-3 h-3" />
+                {tr("Verify address on Spacescan.io", "在 Spacescan.io 上验证地址")} <ExternalLink className="w-3 h-3" />
               </a>
             </div>
           </div>
@@ -1769,13 +2025,15 @@ export default function App() {
       {/* Footer */}
       <footer className="border-t border-emerald-200/70 bg-white/60 dark:border-white/10 dark:bg-transparent py-5 sm:py-6 text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span>© {new Date().getFullYear()} Farmers Universe · Chia Network</span>
+          <span>
+            © {new Date().getFullYear()} Farmers Universe · {tr("Chia Network", "Chia 网络")}
+          </span>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <button
               onClick={openDonateModal}
               className="text-amber-700 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200 font-semibold inline-flex items-center gap-1 touch-manipulation"
             >
-              <Heart className="w-3 h-3 fill-amber-500/30 dark:fill-amber-400/30" /> Donate XCH
+              <Heart className="w-3 h-3 fill-amber-500/30 dark:fill-amber-400/30" /> {tr("Donate XCH", "捐赠 XCH")}
             </button>
             <a
               href="/farmers_universe_V1_whitelist.json"
@@ -1783,7 +2041,7 @@ export default function App() {
               rel="noreferrer"
               className="hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1"
             >
-              V1 Whitelist JSON <ExternalLink className="w-3 h-3" />
+              {tr("V1 Whitelist JSON", "V1 白名单 JSON")} <ExternalLink className="w-3 h-3" />
             </a>
             <a
               href="mailto:contact@farmersuniverse.com"

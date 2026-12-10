@@ -10,10 +10,18 @@ import {
   X,
   Info,
 } from "lucide-react";
+import { useI18n } from "../lib/i18n.jsx";
 
-function parseNftQuery(rawInput) {
+function parseNftQuery(rawInput, tr) {
   const trimmed = String(rawInput || "").trim();
-  if (!trimmed) return { error: "Please enter an NFT ID (nft1...), Launcher ID, or MintGarden link." };
+  if (!trimmed) {
+    return {
+      error: tr(
+        "Please enter an NFT ID (nft1...), Launcher ID, or MintGarden link.",
+        "请输入 NFT ID（nft1...）、Launcher ID 或 MintGarden 链接。"
+      ),
+    };
+  }
 
   // Extract nft1... bech32m ID from raw text or URL (MintGarden, Dexie, Spacescan, etc.)
   const nft1Match = trimmed.match(/nft1[a-z0-9]{50,70}/i);
@@ -28,8 +36,10 @@ function parseNftQuery(rawInput) {
   }
 
   return {
-    error:
+    error: tr(
       "Invalid format. Paste a Chia NFT ID (nft1...), a 64-character hex Launcher ID, or a MintGarden / Dexie NFT link.",
+      "格式无效。请粘贴 Chia NFT ID（nft1...）、64 位十六进制 Launcher ID，或 MintGarden / Dexie NFT 链接。"
+    ),
   };
 }
 
@@ -56,7 +66,6 @@ function extractImageCandidates(mg) {
   pushUnique(mg?.thumbnail_uri);
 
   const dataUris = Array.isArray(mg?.data?.data_uris) ? mg.data.data_uris : [];
-  // Prefer ipfs:// (converted to MintGarden IPFS gateway) before external gateways
   for (const u of dataUris) {
     if (typeof u === "string" && u.startsWith("ipfs://")) pushUnique(u);
   }
@@ -67,6 +76,7 @@ function extractImageCandidates(mg) {
 }
 
 export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
+  const { tr } = useI18n();
   const [inputValue, setInputValue] = useState("");
   const [scanning, setScanning] = useState(false);
   const [error, setError] = useState("");
@@ -80,11 +90,16 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
     setImgIdx(0);
 
     if (whitelistLoading || !whitelistIndex) {
-      setError("Whitelist snapshot is still loading. Please try again in a second.");
+      setError(
+        tr(
+          "Whitelist snapshot is still loading. Please try again in a second.",
+          "白名单快照正在加载中，请稍后再试。"
+        )
+      );
       return;
     }
 
-    const parsed = parseNftQuery(inputValue);
+    const parsed = parseNftQuery(inputValue, tr);
     if (parsed.error) {
       setError(parsed.error);
       return;
@@ -123,22 +138,22 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
         (encodedId && whitelistIndex.byEncodedId?.get(encodedId)) ||
         null;
 
-      // If not on the whitelist AND MintGarden confirmed the ID doesn't exist on-chain
       if (!wlEntry && mgNotFound) {
         setError(
-          "No NFT found on Chia Mainnet for this ID. Double-check the nft1... address or 64-character Launcher ID."
+          tr(
+            "No NFT found on Chia Mainnet for this ID. Double-check the nft1... address or 64-character Launcher ID.",
+            "在 Chia 主网上未找到此 ID 对应的 NFT。请核对 nft1... 地址或 64 位 Launcher ID。"
+          )
         );
         return;
       }
 
-      // If not on the whitelist AND MintGarden failed (e.g., offline), still report parasite if ID looks valid,
-      // or warn if we couldn't fetch artwork.
       const imageCandidates = extractImageCandidates(mgData);
       const displayName =
         mgData?.data?.metadata_json?.name ||
         mgData?.name ||
         wlEntry?.name ||
-        "Unknown NFT";
+        tr("Unknown NFT", "未知 NFT");
       const collectionName =
         mgData?.collection?.name ||
         mgData?.data?.metadata_json?.collection?.name ||
@@ -181,40 +196,72 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100/90 border border-rose-300/80 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/35 dark:text-rose-300 text-xs font-semibold">
             <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-            <span>Orbital Quarantine · Old World Whitelist Scanner</span>
+            <span>
+              {tr(
+                "Orbital Quarantine · Old World Whitelist Scanner",
+                "轨道检疫站 · 旧世界白名单扫描器"
+              )}
+            </span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Beware the{" "}
+            {tr("Beware the ", "警惕")}{" "}
             <span className="bg-gradient-to-r from-rose-600 via-red-500 to-amber-500 dark:from-rose-400 dark:via-red-400 dark:to-amber-300 bg-clip-text text-transparent">
-              Exodus Parasites
+              {tr("Exodus Parasites", "大撤离寄生体")}
             </span>
           </h1>
 
           <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-            Among the salvaged resources of the Old World, an{" "}
-            <strong className="text-slate-900 dark:text-white">
-              extraterrestrial race
-            </strong>{" "}
-            is trying to exploit the exodus to infiltrate the fleet and take
-            advantage of the{" "}
-            <strong className="text-emerald-700 dark:text-emerald-300">
-              Space-Farmers
-            </strong>
-            . Disguised as legacy assets, these alien parasites attempt to slip
-            into orbital docks alongside authentic Old World NFTs. Scan any NFT
-            below to check whether it belongs to the official Whitelist before
-            trusting it.
+            {tr(
+              <>
+                Among the salvaged resources of the Old World, an{" "}
+                <strong className="text-slate-900 dark:text-white">
+                  extraterrestrial race
+                </strong>{" "}
+                is trying to exploit the exodus to infiltrate the fleet and take
+                advantage of the{" "}
+                <strong className="text-emerald-700 dark:text-emerald-300">
+                  Space-Farmers
+                </strong>
+                . Disguised as legacy assets, these alien parasites attempt to
+                slip into orbital docks alongside authentic Old World NFTs. Scan
+                any NFT below to check whether it belongs to the official
+                Whitelist before trusting it.
+              </>,
+              <>
+                在从旧世界抢救出的资源之中，一支
+                <strong className="text-slate-900 dark:text-white">
+                  外星种族
+                </strong>
+                正企图趁这场大撤离混入舰队，利用并欺骗{" "}
+                <strong className="text-emerald-700 dark:text-emerald-300">
+                  Space-Farmers（太空农夫）
+                </strong>
+                。这些外星寄生体伪装成旧世界遗留资产，试图与真正的旧世界 NFT
+                一同潜入轨道船坞。在信任或交易任何 NFT 之前，请先在下方扫描确认它是否属于官方白名单。
+              </>
+            )}
           </p>
 
           {/* Rugpull creator blacklist note */}
           <div className="rounded-xl border border-amber-300/80 bg-amber-50/90 dark:border-amber-500/30 dark:bg-amber-500/10 px-3.5 py-2.5 text-xs sm:text-sm text-amber-950 dark:text-amber-200 flex items-start gap-2.5">
             <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-300" />
             <p className="leading-relaxed">
-              <strong className="font-semibold">Note:</strong> All legacy NFTs
-              that belonged to the creator of the rugpull have been permanently{" "}
-              <strong className="font-semibold">blacklisted</strong> and
-              excluded from the Whitelist.
+              {tr(
+                <>
+                  <strong className="font-semibold">Note:</strong> All legacy
+                  NFTs that belonged to the creator of the rugpull have been
+                  permanently{" "}
+                  <strong className="font-semibold">blacklisted</strong> and
+                  excluded from the Whitelist.
+                </>,
+                <>
+                  <strong className="font-semibold">注意：</strong>
+                  所有曾属于跑路（Rugpull）项目创始人的旧世界 NFT 均已被永久
+                  <strong className="font-semibold">列入黑名单</strong>
+                  ，并从官方白名单中剔除。
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -226,15 +273,21 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-              Verify an NFT on the Whitelist
+              {tr("Verify an NFT on the Whitelist", "验证 NFT 是否在白名单中")}
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-              Enter a Chia NFT ID (nft1...), hex Launcher ID, or MintGarden link
-              to check against the{" "}
-              {whitelistLoading
-                ? "..."
-                : (whitelistIndex?.total || 14204).toLocaleString()}{" "}
-              whitelisted Old World NFTs.
+              {tr(
+                `Enter a Chia NFT ID (nft1...), hex Launcher ID, or MintGarden link to check against the ${
+                  whitelistLoading
+                    ? "..."
+                    : (whitelistIndex?.total || 14204).toLocaleString()
+                } whitelisted Old World NFTs.`,
+                `输入 Chia NFT ID（nft1...）、十六进制 Launcher ID 或 MintGarden 链接，核验其是否位于 ${
+                  whitelistLoading
+                    ? "..."
+                    : (whitelistIndex?.total || 14204).toLocaleString()
+                } 枚旧世界官方白名单 NFT 之中。`
+              )}
             </p>
           </div>
         </div>
@@ -246,7 +299,10 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Paste nft1..., 64-hex Launcher ID, or MintGarden URL"
+              placeholder={tr(
+                "Paste nft1..., 64-hex Launcher ID, or MintGarden URL",
+                "粘贴 nft1...、64 位十六进制 Launcher ID 或 MintGarden 链接"
+              )}
               className="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 dark:bg-space-950 dark:border-white/10 dark:text-white dark:placeholder:text-slate-500 text-sm font-mono"
               autoComplete="off"
               spellCheck="false"
@@ -256,7 +312,7 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
                 type="button"
                 onClick={handleClear}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 dark:hover:text-white dark:hover:bg-white/10 transition"
-                aria-label="Clear input"
+                aria-label={tr("Clear input", "清空输入")}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -270,12 +326,12 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
             {scanning ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Scanning...</span>
+                <span>{tr("Scanning...", "扫描中...")}</span>
               </>
             ) : (
               <>
                 <Search className="w-4 h-4" />
-                <span>Check Whitelist</span>
+                <span>{tr("Check Whitelist", "检查白名单")}</span>
               </>
             )}
           </button>
@@ -303,12 +359,12 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
                 {result.valid ? (
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-600 text-white font-extrabold tracking-wider text-sm uppercase shadow-md shadow-emerald-600/30">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Valid — Whitelisted</span>
+                    <span>{tr("Valid — Whitelisted", "有效 — 已列入白名单")}</span>
                   </div>
                 ) : (
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600 text-white font-extrabold tracking-wider text-sm uppercase shadow-md shadow-red-600/35">
                     <ShieldAlert className="w-4 h-4 shrink-0" />
-                    <span>Parasite</span>
+                    <span>{tr("Parasite", "寄生体 (PARASITE)")}</span>
                   </div>
                 )}
               </div>
@@ -331,7 +387,9 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-400 dark:text-slate-500 text-xs gap-2">
                     <ShieldAlert className="w-10 h-10 opacity-50" />
-                    <span>Artwork unavailable for this NFT</span>
+                    <span>
+                      {tr("Artwork unavailable for this NFT", "无法加载该 NFT 的图像")}
+                    </span>
                   </div>
                 )}
 
@@ -376,11 +434,11 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
               <div className="mt-4 text-center space-y-2">
                 {result.valid ? (
                   <div className="text-2xl font-black tracking-wide uppercase text-emerald-700 dark:text-emerald-400">
-                    Valid
+                    {tr("Valid", "有效")}
                   </div>
                 ) : (
                   <div className="text-2xl font-black tracking-widest uppercase text-red-600 dark:text-red-400">
-                    Parasite
+                    {tr("Parasite", "寄生体")}
                   </div>
                 )}
 
@@ -390,19 +448,28 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
 
                 {result.valid ? (
                   <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-200/90">
-                    Authentic Old World asset ({result.category}) — confirmed on
-                    the official Whitelist.
+                    {tr(
+                      `Authentic Old World asset (${result.category}) — confirmed on the official Whitelist.`,
+                      `正版旧世界资产（${result.category}）— 已确认在官方白名单中。`
+                    )}
                   </p>
                 ) : (
                   <p className="text-xs sm:text-sm text-red-800 dark:text-red-200/90">
-                    This NFT is <strong>not</strong> on the Whitelist. Rejected
-                    by Orbital Quarantine.
+                    {tr(
+                      <>
+                        This NFT is <strong>not</strong> on the Whitelist.
+                        Rejected by Orbital Quarantine.
+                      </>,
+                      <>
+                        该 NFT <strong>不在</strong>官方白名单中，已被轨道检疫站拦截。
+                      </>
+                    )}
                   </p>
                 )}
 
                 {result.collectionName && (
                   <div className="text-xs text-slate-500 dark:text-slate-400">
-                    Collection: {result.collectionName}
+                    {tr("Collection:", "合集：")} {result.collectionName}
                   </div>
                 )}
 
@@ -417,7 +484,8 @@ export default function WhitelistTab({ whitelistIndex, whitelistLoading }) {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-300 transition"
                     >
-                      View on MintGarden <ExternalLink className="w-3.5 h-3.5" />
+                      {tr("View on MintGarden", "在 MintGarden 查看")}{" "}
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 )}

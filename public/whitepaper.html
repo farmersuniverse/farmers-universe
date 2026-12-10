@@ -55,7 +55,7 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -63,7 +63,7 @@
     }
 
     h1, h2, h3, h4, .font-display {
-      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-family: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
       letter-spacing: -0.02em;
     }
 
@@ -78,8 +78,9 @@
     }
 
     /* Language switching */
-    body[data-lang="en"] .lang-fr { display: none !important; }
-    body[data-lang="fr"] .lang-en { display: none !important; }
+    body[data-lang="en"] .lang-fr, body[data-lang="en"] .lang-zh { display: none !important; }
+    body[data-lang="fr"] .lang-en, body[data-lang="fr"] .lang-zh { display: none !important; }
+    body[data-lang="zh"] .lang-en, body[data-lang="zh"] .lang-fr { display: none !important; }
 
     /* Top Sticky Action Bar */
     .topbar {
@@ -617,27 +618,29 @@
   <!-- Sticky Navigation & Export Bar -->
   <header class="topbar no-print">
     <div class="topbar-inner">
-      <a class="brand" href="https://farmersuniverse.com">
+      <a class="brand" id="brand-home-link" href="https://farmersuniverse.com">
         <span class="brand-logo">FU</span>
         <span>
           Farmers Universe
-          <span class="brand-sub">Official Whitepaper · v1.1</span>
+          <span class="brand-sub"><span class="lang-en">Official Whitepaper · v1.1</span><span class="lang-fr">Whitepaper Officiel · v1.1</span><span class="lang-zh">官方白皮书 · v1.1</span></span>
         </span>
       </a>
       <div class="actions">
-        <a class="btn" href="https://farmersuniverse.com">
+        <a class="btn" id="btn-back-app" href="https://farmersuniverse.com">
           <span class="lang-en">← Back to App</span>
           <span class="lang-fr">← Retour au site</span>
+          <span class="lang-zh">← 返回应用</span>
         </a>
         <div class="lang-pill" role="group" aria-label="Language">
           <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
           <button id="btn-fr" onclick="setLang('fr')">FR</button>
+          <button id="btn-zh" onclick="setLang('zh')">中文</button>
         </div>
         <button class="btn" id="btn-theme" onclick="toggleTheme()" title="Toggle Light / Dark">
-          🌓 <span class="lang-en">Theme</span><span class="lang-fr">Thème</span>
+          🌓 <span class="lang-en">Theme</span><span class="lang-fr">Thème</span><span class="lang-zh">主题</span>
         </button>
         <button class="btn btn-primary" onclick="downloadPdf()">
-          ⬇ <span class="lang-en">Download PDF</span><span class="lang-fr">Télécharger en PDF</span>
+          ⬇ <span class="lang-en">Download PDF</span><span class="lang-fr">Télécharger en PDF</span><span class="lang-zh">下载 PDF</span>
         </button>
       </div>
     </div>
@@ -647,34 +650,36 @@
     <!-- COVER HERO -->
     <section class="hero">
       <div class="hero-badges">
-        <span class="badge badge-hero">WHITEPAPER v1.1</span>
+        <span class="badge badge-hero"><span class="lang-en">WHITEPAPER v1.1</span><span class="lang-fr">WHITEPAPER v1.1</span><span class="lang-zh">官方白皮书 v1.1</span></span>
         <span class="badge badge-hero">CHIA NETWORK · CHIP-0002</span>
-        <span class="badge badge-hero">100% SOFT-STAKING · ANTI-INFLATION</span>
+        <span class="badge badge-hero"><span class="lang-en">100% SOFT-STAKING · ANTI-INFLATION</span><span class="lang-fr">100 % SOFT-STAKING · ANTI-INFLATION</span><span class="lang-zh">100% 软质押 · 抗通胀机制</span></span>
       </div>
       <h1>
         <span class="lang-en">Farmers Universe</span>
         <span class="lang-fr">Farmers Universe</span>
+        <span class="lang-zh">Farmers Universe</span>
       </h1>
       <p class="lead">
         <span class="lang-en">A community-reborn orbital farming strategy game on Chia Network. Engineered from the lessons of FarmerVerse V1 with verifiable Burn-to-Mint scarcity, a fixed-emission 3-token economy, daily tactical postures, and trustless peer-to-peer Rescue Expeditions.</span>
         <span class="lang-fr">Un jeu de stratégie agricole spatial communautaire sur Chia Network, bâti sur les leçons de FarmerVerse V1 : migration Burn-to-Mint vérifiable, économie anti-inflation à 3 CATs, boucle tactique quotidienne et Expéditions de Sauvetage 100 % on-chain.</span>
+        <span class="lang-zh">一款基于 Chia Network、由社区浴火重生的轨道农业策略游戏。汲取 FarmerVerse V1 的教训，打造可验证的销毁铸造（Burn-to-Mint）稀缺机制、固定释放的三代币经济模型、每日战术姿态系统，以及去信任化的点对点救援远征玩法。</span>
       </p>
       <div class="hero-stats">
         <div class="hero-stat">
           <div class="hero-stat-val">14,204</div>
-          <div class="hero-stat-lbl"><span class="lang-en">Verified Eligible V1 NFTs</span><span class="lang-fr">NFTs V1 éligibles vérifiés</span></div>
+          <div class="hero-stat-lbl"><span class="lang-en">Verified Eligible V1 NFTs</span><span class="lang-fr">NFTs V1 éligibles vérifiés</span><span class="lang-zh">经验证的合格 V1 NFT</span></div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-val">2,712 max</div>
-          <div class="hero-stat-lbl"><span class="lang-en">Deflationary V2 Migration Cap</span><span class="lang-fr">Plafond déflationniste V2</span></div>
+          <div class="hero-stat-val"><span class="lang-en">2,712 max</span><span class="lang-fr">2 712 max</span><span class="lang-zh">上限 2,712</span></div>
+          <div class="hero-stat-lbl"><span class="lang-en">Deflationary V2 Migration Cap</span><span class="lang-fr">Plafond déflationniste V2</span><span class="lang-zh">通缩型 V2 迁移总量上限</span></div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-val">1,000 $CRED</div>
-          <div class="hero-stat-lbl"><span class="lang-en">Fixed Daily Pool (Chapter 1 · 30d)</span><span class="lang-fr">Enveloppe fixe / jour (Chap. 1 · 30j)</span></div>
+          <div class="hero-stat-lbl"><span class="lang-en">Fixed Daily Pool (Chapter 1 · 30d)</span><span class="lang-fr">Enveloppe fixe / jour (Chap. 1 · 30j)</span><span class="lang-zh">每日固定奖池（第 1 章 · 30 天）</span></div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-val">100%</div>
-          <div class="hero-stat-lbl"><span class="lang-en">Non-Custodial Soft-Staking</span><span class="lang-fr">Soft-Staking (NFTs dans votre wallet)</span></div>
+          <div class="hero-stat-lbl"><span class="lang-en">Non-Custodial Soft-Staking</span><span class="lang-fr">Soft-Staking (NFTs dans votre wallet)</span><span class="lang-zh">非托管软质押（NFT 始终留在钱包）</span></div>
         </div>
       </div>
     </section>
@@ -684,68 +689,71 @@
       <div class="toc-title">
         <span class="lang-en">Table of Contents</span>
         <span class="lang-fr">Sommaire</span>
+        <span class="lang-zh">目录</span>
       </div>
       <ol class="toc-grid">
-        <li><a href="#s1"><span class="toc-num">01</span><span class="lang-en">Vision & Post-Mortem of V1</span><span class="lang-fr">Vision & Post-Mortem de la V1</span></a></li>
-        <li><a href="#s2"><span class="toc-num">02</span><span class="lang-en">Lore, Chapters & Soft-Staking</span><span class="lang-fr">Lore, Chapitres & Soft-Staking</span></a></li>
-        <li><a href="#s3"><span class="toc-num">03</span><span class="lang-en">V1 → V2 Burn-to-Mint & Supply</span><span class="lang-fr">Migration Burn-to-Mint & Supply</span></a></li>
-        <li><a href="#s4"><span class="toc-num">04</span><span class="lang-en">3-CAT Economy & Anti-Inflation</span><span class="lang-fr">Économie à 3 CATs & Anti-Inflation</span></a></li>
-        <li><a href="#s5"><span class="toc-num">05</span><span class="lang-en">Production, Synergies & Weather</span><span class="lang-fr">Production, Synergies & Météo</span></a></li>
-        <li><a href="#s6"><span class="toc-num">06</span><span class="lang-en">Anti-Whale Tiers & Anti-Cheat</span><span class="lang-fr">Paliers Anti-Whale & Anti-Triche</span></a></li>
-        <li><a href="#s7"><span class="toc-num">07</span><span class="lang-en">Daily Loop: Hull, Postures & Repair</span><span class="lang-fr">Boucle Quotidienne : État & Postures</span></a></li>
-        <li><a href="#s8"><span class="toc-num">08</span><span class="lang-en">Rescue Expeditions & Rare NFTs</span><span class="lang-fr">Expéditions & Objets Rares NFTs</span></a></li>
-        <li><a href="#s9"><span class="toc-num">09</span><span class="lang-en">Security & On-Chain Proofs</span><span class="lang-fr">Sécurité & Preuves On-Chain</span></a></li>
-        <li><a href="#s10"><span class="toc-num">10</span><span class="lang-en">Roadmap & Release Phases</span><span class="lang-fr">Feuille de Route & Déploiement</span></a></li>
+        <li><a href="#s1"><span class="toc-num">01</span><span class="lang-en">Vision & Post-Mortem of V1</span><span class="lang-fr">Vision & Post-Mortem de la V1</span><span class="lang-zh">愿景与 V1 深度复盘</span></a></li>
+        <li><a href="#s2"><span class="toc-num">02</span><span class="lang-en">Lore, Chapters & Soft-Staking</span><span class="lang-fr">Lore, Chapitres & Soft-Staking</span><span class="lang-zh">世界观、章节制与软质押</span></a></li>
+        <li><a href="#s3"><span class="toc-num">03</span><span class="lang-en">V1 → V2 Burn-to-Mint & Supply</span><span class="lang-fr">Migration Burn-to-Mint & Supply</span><span class="lang-zh">V1 → V2 销毁铸造与供应量</span></a></li>
+        <li><a href="#s4"><span class="toc-num">04</span><span class="lang-en">3-CAT Economy & Anti-Inflation</span><span class="lang-fr">Économie à 3 CATs & Anti-Inflation</span><span class="lang-zh">三 CAT 经济模型与抗通胀</span></a></li>
+        <li><a href="#s5"><span class="toc-num">05</span><span class="lang-en">Production, Synergies & Weather</span><span class="lang-fr">Production, Synergies & Météo</span><span class="lang-zh">产出、协同加成与天气系统</span></a></li>
+        <li><a href="#s6"><span class="toc-num">06</span><span class="lang-en">Anti-Whale Tiers & Anti-Cheat</span><span class="lang-fr">Paliers Anti-Whale & Anti-Triche</span><span class="lang-zh">防巨鲸递减与反作弊机制</span></a></li>
+        <li><a href="#s7"><span class="toc-num">07</span><span class="lang-en">Daily Loop: Hull, Postures & Repair</span><span class="lang-fr">Boucle Quotidienne : État & Postures</span><span class="lang-zh">每日循环：船体状态、姿态与维修</span></a></li>
+        <li><a href="#s8"><span class="toc-num">08</span><span class="lang-en">Rescue Expeditions & Rare NFTs</span><span class="lang-fr">Expéditions & Objets Rares NFTs</span><span class="lang-zh">救援远征与稀有装备 NFT</span></a></li>
+        <li><a href="#s9"><span class="toc-num">09</span><span class="lang-en">Security & On-Chain Proofs</span><span class="lang-fr">Sécurité & Preuves On-Chain</span><span class="lang-zh">安全保障与链上验证</span></a></li>
+        <li><a href="#s10"><span class="toc-num">10</span><span class="lang-en">Roadmap & Release Phases</span><span class="lang-fr">Feuille de Route & Déploiement</span><span class="lang-zh">路线图与发布阶段</span></a></li>
       </ol>
     </nav>
 
     <!-- SECTION 1 -->
     <section id="s1" class="wp-section">
-      <div class="sec-kicker">01 · <span class="lang-en">Origins</span><span class="lang-fr">Origines</span></div>
+      <div class="sec-kicker">01 · <span class="lang-en">Origins</span><span class="lang-fr">Origines</span><span class="lang-zh">起源</span></div>
       <h2>
         <span class="lang-en">Vision & Post-Mortem of FarmerVerse V1</span>
         <span class="lang-fr">Vision & Post-Mortem de FarmerVerse V1</span>
+        <span class="lang-zh">愿景与 FarmerVerse V1 深度复盘</span>
       </h2>
       <p>
         <span class="lang-en">Farmers Universe was born directly from the community after the abandonment and rugpull of <strong>FarmerVerse V1</strong> on Chia Network. Rather than launching another speculative mint from scratch, Farmers Universe rescues legitimate V1 holders, compresses bloated V1 supply into scarce orbital assets, and replaces every broken V1 economic mechanic with mathematically bounded, transparent rules.</span>
         <span class="lang-fr">Farmers Universe est né directement de la communauté suite à l'abandon et au rugpull de <strong>FarmerVerse V1</strong> sur Chia Network. Plutôt que de lancer une énième vente spéculative, Farmers Universe sauve les vrais holders V1, compresse drastiquement la supply et remplace chaque faille structurelle de la V1 par des règles mathématiques transparentes et durables.</span>
+        <span class="lang-zh">Farmers Universe 诞生于 <strong>FarmerVerse V1</strong> 在 Chia Network 上被原开发团队遗弃并发生 Rugpull 后的社区自救行动。我们没有另起炉灶发起又一场投机性铸造，而是致力于拯救真正的 V1 持有者，将臃肿的 V1 供应量大幅压缩为稀缺的轨道资产，并用数学边界清晰、公开透明的规则彻底取代 V1 所有失效的经济机制。</span>
       </p>
 
-      <h3><span class="lang-en">The 5 Structural Flaws of V1 — Permanently Eliminated</span><span class="lang-fr">Les 5 failles fatales de la V1 — définitivement éliminées</span></h3>
+      <h3><span class="lang-en">The 5 Structural Flaws of V1 — Permanently Eliminated</span><span class="lang-fr">Les 5 failles fatales de la V1 — définitivement éliminées</span><span class="lang-zh">V1 的 5 大结构性致命缺陷 —— 永久根除</span></h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th><span class="lang-en">FarmerVerse V1 Flaw</span><span class="lang-fr">Faille de la V1</span></th>
-              <th><span class="lang-en">Why It Failed</span><span class="lang-fr">Pourquoi ça a cassé</span></th>
-              <th><span class="lang-en">Farmers Universe Solution</span><span class="lang-fr">Solution Farmers Universe</span></th>
+              <th><span class="lang-en">FarmerVerse V1 Flaw</span><span class="lang-fr">Faille de la V1</span><span class="lang-zh">FarmerVerse V1 缺陷</span></th>
+              <th><span class="lang-en">Why It Failed</span><span class="lang-fr">Pourquoi ça a cassé</span><span class="lang-zh">崩溃原因</span></th>
+              <th><span class="lang-en">Farmers Universe Solution</span><span class="lang-fr">Solution Farmers Universe</span><span class="lang-zh">Farmers Universe 解决方案</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong><span class="lang-en">Infinite fixed-rate buybacks</span><span class="lang-fr">Émission infinie à taux fixe</span></strong></td>
-              <td><span class="lang-en">Server bought resources for FBX at fixed prices without matching sinks, triggering unstoppable hyperinflation.</span><span class="lang-fr">Le serveur rachetait les ressources en FBX à taux fixe sans puits de destruction équivalents → hyperinflation mécanique.</span></td>
-              <td><strong><span class="lang-en">Fixed daily $CRED pool + Chapter halving + zero server buybacks.</span><span class="lang-fr">Enveloppe quotidienne fixe de $CRED + halving par Chapitre + zéro rachat serveur.</span></strong></td>
+              <td><strong><span class="lang-en">Infinite fixed-rate buybacks</span><span class="lang-fr">Émission infinie à taux fixe</span><span class="lang-zh">无限固定汇率回购</span></strong></td>
+              <td><span class="lang-en">Server bought resources for FBX at fixed prices without matching sinks, triggering unstoppable hyperinflation.</span><span class="lang-fr">Le serveur rachetait les ressources en FBX à taux fixe sans puits de destruction équivalents → hyperinflation mécanique.</span><span class="lang-zh">服务器以固定价格用 FBX 回购资源，却缺乏对等的销毁消耗场景，引发不可逆的恶性通胀。</span></td>
+              <td><strong><span class="lang-en">Fixed daily $CRED pool + Chapter halving + zero server buybacks.</span><span class="lang-fr">Enveloppe quotidienne fixe de $CRED + halving par Chapitre + zéro rachat serveur.</span><span class="lang-zh">每日固定 $CRED 奖池 + 章节减半机制 + 零服务器回购。</span></strong></td>
             </tr>
             <tr>
-              <td><strong><span class="lang-en">FHW vs. THW asymmetry</span><span class="lang-fr">Asymétrie FHW vs THW</span></strong></td>
-              <td><span class="lang-en">Livestock consumed FHW only; Tractors became worthless as THW flooded the market.</span><span class="lang-fr">L'élevage ne consommait pas de THW → effondrement du prix des Tracteurs face aux Fermiers.</span></td>
-              <td><strong><span class="lang-en">Balanced 1:1 macro ratio between $ENG and $BIO (1.008 ratio across max supply) with 1:1 sinks.</span><span class="lang-fr">Équilibre macro 1:1 parfait entre $ENG et $BIO (ratio 1,008 sur la supply max) et sinks 1:1.</span></strong></td>
+              <td><strong><span class="lang-en">FHW vs. THW asymmetry</span><span class="lang-fr">Asymétrie FHW vs THW</span><span class="lang-zh">FHW 与 THW 严重失衡</span></strong></td>
+              <td><span class="lang-en">Livestock consumed FHW only; Tractors became worthless as THW flooded the market.</span><span class="lang-fr">L'élevage ne consommait pas de THW → effondrement du prix des Tracteurs face aux Fermiers.</span><span class="lang-zh">畜牧仅消耗 FHW，导致拖拉机产出的 THW 充斥市场、拖拉机资产价值归零。</span></td>
+              <td><strong><span class="lang-en">Balanced 1:1 macro ratio between $ENG and $BIO (1.008 ratio across max supply) with 1:1 sinks.</span><span class="lang-fr">Équilibre macro 1:1 parfait entre $ENG et $BIO (ratio 1,008 sur la supply max) et sinks 1:1.</span><span class="lang-zh">$ENG 与 $BIO 宏观 1:1 精准平衡（最大供应量下产出比 1.008），搭配 1:1 资源消耗场景。</span></strong></td>
             </tr>
             <tr>
-              <td><strong><span class="lang-en">Irreversible plot lock-in</span><span class="lang-fr">Parcelles irréversibles</span></strong></td>
-              <td><span class="lang-en">Plots converted into livestock buildings could never be reverted, freezing the economy.</span><span class="lang-fr">Impossible de reconvertir une parcelle animale en parcelle vierge, bloquant toute adaptation.</span></td>
-              <td><strong><span class="lang-en">Dynamic daily Postures switchable at any time between snapshots.</span><span class="lang-fr">3 Postures quotidiennes librement modifiables à tout moment entre deux snapshots.</span></strong></td>
+              <td><strong><span class="lang-en">Irreversible plot lock-in</span><span class="lang-fr">Parcelles irréversibles</span><span class="lang-zh">不可逆地块锁定</span></strong></td>
+              <td><span class="lang-en">Plots converted into livestock buildings could never be reverted, freezing the economy.</span><span class="lang-fr">Impossible de reconvertir une parcelle animale en parcelle vierge, bloquant toute adaptation.</span><span class="lang-zh">地块一旦改造为畜牧建筑便无法还原，彻底锁死了经济调节空间。</span></td>
+              <td><strong><span class="lang-en">Dynamic daily Postures switchable at any time between snapshots.</span><span class="lang-fr">3 Postures quotidiennes librement modifiables à tout moment entre deux snapshots.</span><span class="lang-zh">动态每日战术姿态，可在任意两次快照之间随时自由切换。</span></strong></td>
             </tr>
             <tr>
-              <td><strong><span class="lang-en">16-CAT UTXO friction</span><span class="lang-fr">Friction UTXO des 16 CATs</span></strong></td>
-              <td><span class="lang-en">Daily on-chain drops of 16 tokens forced players to run manual CLI split scripts.</span><span class="lang-fr">Distribution on-chain quotidienne de 16 jetons obligeant des scripts CLI manuels.</span></td>
-              <td><strong><span class="lang-en">3 clean V2 CATs tracked off-chain daily, claimable on-chain on demand via Sage Wallet.</span><span class="lang-fr">3 CATs officiels suivis en registre off-chain au quotidien, réclamables à la demande via Sage Wallet.</span></strong></td>
+              <td><strong><span class="lang-en">16-CAT UTXO friction</span><span class="lang-fr">Friction UTXO des 16 CATs</span><span class="lang-zh">16 种 CAT 的 UTXO 摩擦</span></strong></td>
+              <td><span class="lang-en">Daily on-chain drops of 16 tokens forced players to run manual CLI split scripts.</span><span class="lang-fr">Distribution on-chain quotidienne de 16 jetons obligeant des scripts CLI manuels.</span><span class="lang-zh">每日链上空投 16 种代币，迫使玩家不得不手动运行 CLI 拆分脚本。</span></td>
+              <td><strong><span class="lang-en">3 clean V2 CATs tracked off-chain daily, claimable on-chain on demand via Sage Wallet.</span><span class="lang-fr">3 CATs officiels suivis en registre off-chain au quotidien, réclamables à la demande via Sage Wallet.</span><span class="lang-zh">精简为 3 种官方 V2 CAT，每日链下记账，随时通过 Sage Wallet 按需链上领取。</span></strong></td>
             </tr>
             <tr>
-              <td><strong><span class="lang-en">Centralized custody rugpull</span><span class="lang-fr">Centralisation totale</span></strong></td>
-              <td><span class="lang-en">Assets and tokens deposited into a single dev wallet enabled an instant rugpull.</span><span class="lang-fr">Dépôts directs sur un wallet unique rendant le vol des fonds trivial.</span></td>
-              <td><strong><span class="lang-en">100% soft-staking (NFTs never leave your wallet) + trustless on-chain burn-to-credit.</span><span class="lang-fr">100 % soft-staking (vos NFTs ne quittent jamais votre wallet) + Burn-to-Credit sans garde centrale.</span></strong></td>
+              <td><strong><span class="lang-en">Centralized custody rugpull</span><span class="lang-fr">Centralisation totale</span><span class="lang-zh">中心化托管 Rugpull</span></strong></td>
+              <td><span class="lang-en">Assets and tokens deposited into a single dev wallet enabled an instant rugpull.</span><span class="lang-fr">Dépôts directs sur un wallet unique rendant le vol des fonds trivial.</span><span class="lang-zh">资产与代币集中存入单一开发钱包，使资金被轻易卷走。</span></td>
+              <td><strong><span class="lang-en">100% soft-staking (NFTs never leave your wallet) + trustless on-chain burn-to-credit.</span><span class="lang-fr">100 % soft-staking (vos NFTs ne quittent jamais votre wallet) + Burn-to-Credit sans garde centrale.</span><span class="lang-zh">100% 软质押（NFT 永不离开你的钱包）+ 去信任化链上销毁入账（Burn-to-Credit）。</span></strong></td>
             </tr>
           </tbody>
         </table>
@@ -754,28 +762,32 @@
 
     <!-- SECTION 2 -->
     <section id="s2" class="wp-section">
-      <div class="sec-kicker">02 · <span class="lang-en">Universe</span><span class="lang-fr">Univers</span></div>
+      <div class="sec-kicker">02 · <span class="lang-en">Universe</span><span class="lang-fr">Univers</span><span class="lang-zh">世界观</span></div>
       <h2>
         <span class="lang-en">Lore, Chapter Progression & 100% Soft-Staking · Manual Pre-Launch → Auto 30-Day Chapter 1</span>
         <span class="lang-fr">Lore, Format « Chapitres » & Soft-Staking 100 %</span>
+        <span class="lang-zh">世界观、章节推进与 100% 软质押 · 手动预热期 → 自动 30 天第 1 章</span>
       </h2>
       <p>
         <span class="lang-en">The old world of FarmerVerse V1 is burning. Farmers Universe follows the <strong>Expedition Log</strong> of surviving farmers turned space pioneers who evacuated their burning planet to cultivate fertile asteroid biodomes in orbit.</span>
         <span class="lang-fr">La planète de FarmerVerse V1 est en feu. Farmers Universe suit le <strong>Journal d'expédition</strong> des fermiers devenus astronautes qui ont évacué leur monde en ruine pour cultiver des biodômes orbitaux sur des astéroïdes fertiles.</span>
+        <span class="lang-zh">FarmerVerse V1 的旧世界正在烈焰中崩塌。Farmers Universe 记录了幸存农夫化身太空先驱的<strong>远征日志</strong>——他们撤离了焚毁的母星，在轨道上开辟肥沃的小行星生态穹顶。</span>
       </p>
       <div class="grid-2">
         <div class="card">
-          <h4><span class="lang-en">📖 Chapters — No Brutal Resets</span><span class="lang-fr">📖 Format « Chapitres » — sans reset brutal</span></h4>
+          <h4><span class="lang-en">📖 Chapters — No Brutal Resets</span><span class="lang-fr">📖 Format « Chapitres » — sans reset brutal</span><span class="lang-zh">📖 章节制 —— 告别粗暴清零</span></h4>
           <p>
             <span class="lang-en">Traditional reset-heavy "Seasons" are replaced by continuous <strong>Chapters</strong> (starting with <strong>Chapter 1: 30 days</strong>). Your V2 fleet, rare items, and earned tokens persist across chapters while the story evolves and daily $CRED emission automatically halves down to preserve long-term scarcity.</span>
             <span class="lang-fr">Les Saisons classiques avec remise à zéro sont remplacées par des <strong>Chapitres continus</strong> (démarrage avec le <strong>Chapitre 1 : 30 jours</strong>). Votre flotte orbitale, vos Objets Rares et vos jetons perdurent d'un chapitre à l'autre, tandis que l'enveloppe quotidienne de $CRED diminue automatiquement pour préserver sa rareté.</span>
+            <span class="lang-zh">以持续推进的<strong>章节制</strong>（从<strong>第 1 章：30 天</strong>起步）取代传统粗暴重置的“赛季制”。你的 V2 舰队、稀有装备与已赚取的代币将在各章节间永久保留，同时剧情不断演进，每日 $CRED 释放量自动阶梯式减半，守护长期稀缺性。</span>
           </p>
         </div>
         <div class="card">
-          <h4><span class="lang-en">🔐 100% Non-Custodial Soft-Staking</span><span class="lang-fr">🔐 100 % Soft-Staking non-custodial</span></h4>
+          <h4><span class="lang-en">🔐 100% Non-Custodial Soft-Staking</span><span class="lang-fr">🔐 100 % Soft-Staking non-custodial</span><span class="lang-zh">🔐 100% 非托管软质押</span></h4>
           <p>
             <span class="lang-en">Your V2 NFTs stay inside your own <strong>Sage Wallet</strong> at all times. You never deposit NFTs into a project-controlled wallet. You can trade, sell, or exit whenever you choose — verified ownership is checked passively on-chain at daily snapshots.</span>
             <span class="lang-fr">Vos NFTs V2 restent en permanence dans votre propre <strong>Sage Wallet</strong>. Aucun dépôt, aucun verrouillage. Vous pouvez vendre, échanger ou quitter le jeu à tout moment : votre détention est vérifiée passivement on-chain lors des snapshots quotidiens.</span>
+            <span class="lang-zh">你的 V2 NFT 始终安全保存在你自己的 <strong>Sage Wallet</strong> 中，无需向项目方钱包存入或锁定任何 NFT。你可以随时交易、出售或退出——系统仅在每日快照时于链上被动核验所有权。</span>
           </p>
         </div>
       </div>
@@ -783,21 +795,24 @@
 
     <!-- SECTION 3 -->
     <section id="s3" class="wp-section">
-      <div class="sec-kicker">03 · <span class="lang-en">Migration & Assets</span><span class="lang-fr">Migration & Actifs</span></div>
+      <div class="sec-kicker">03 · <span class="lang-en">Migration & Assets</span><span class="lang-fr">Migration & Actifs</span><span class="lang-zh">迁移与资产</span></div>
       <h2>
         <span class="lang-en">V1 → V2 Burn-to-Mint & Deflationary Supply</span>
         <span class="lang-fr">Migration Burn-to-Mint V1 → V2 & Supply Déflationniste</span>
+        <span class="lang-zh">V1 → V2 销毁铸造（Burn-to-Mint）与通缩供应量</span>
       </h2>
       <p>
         <span class="lang-en">Migration operates via atomic <strong>Chia Offers (CHIP-0002)</strong>: eligible V1 NFTs are permanently sent to the official Chia burn address in the exact same blockchain transaction that delivers your newly forged V2 NFT. No V2 migration NFT is ever sold for XCH — every single one must be forged by burning verified V1 assets.</span>
         <span class="lang-fr">La migration fonctionne par <strong>Chia Offers atomiques (CHIP-0002)</strong> : vos NFTs V1 éligibles partent définitivement vers l'adresse de burn officielle dans la même transaction blockchain qui vous livre votre NFT V2. Aucun NFT de migration V2 n'est vendu contre du XCH : chacun doit être forgé par destruction d'actifs V1 vérifiés.</span>
+        <span class="lang-zh">迁移通过原子化的 <strong>Chia Offers（CHIP-0002）</strong> 完成：合格的 V1 NFT 会在交付新铸造 V2 NFT 的同一笔链上交易中，被永久发送至 Chia 官方销毁地址。所有 V2 迁移 NFT 均不对外以 XCH 发售——每一枚都必须通过销毁经验证的 V1 资产铸造获得。</span>
       </p>
 
       <div class="callout callout-emerald">
-        <div class="callout-title"><span class="lang-en">Strict Anti-Rugpull Whitelist (14,204 Verified V1 NFTs)</span><span class="lang-fr">Whitelist anti-rugpull figée (14 204 NFTs V1 vérifiés)</span></div>
+        <div class="callout-title"><span class="lang-en">Strict Anti-Rugpull Whitelist (14,204 Verified V1 NFTs)</span><span class="lang-fr">Whitelist anti-rugpull figée (14 204 NFTs V1 vérifiés)</span><span class="lang-zh">严格反 Rugpull 白名单（14,204 枚经验证 V1 NFT）</span></div>
         <p>
           <span class="lang-en">Strict mint cutoff: <code>2025-09-25T00:00:00Z</code>. Excluded permanently: the V1 rugpull developer address (<code>1,346</code> NFTs), the developer V1-Plot-to-XPLOT collection vault (<code>593</code> Plots, preventing double-counting), and <code>744</code> unsold batch-minted XPLOTS still sitting untouched on developer mint addresses.</span>
           <span class="lang-fr">Date de coupure stricte : <code>2025-09-25T00:00:00Z</code>. Sont exclus définitivement : l'adresse principale du dev rugpull (<code>1 346</code> NFTs), le coffre dev de collecte V1 Plots→XPLOTS (<code>593</code> Plots, empêchant tout double comptage) et les <code>744</code> XPLOTS invendus restés sur les adresses de mint du dev.</span>
+          <span class="lang-zh">严格铸造截止时间：<code>2025-09-25T00:00:00Z</code>。以下资产已被永久排除：V1 跑路开发者主地址（<code>1,346</code> 枚 NFT）、开发者 V1 地块换 XPLOT 归集库（<code>593</code> 枚地块，防止重复计算），以及仍滞留在开发者铸造地址未售出的 <code>744</code> 枚批量铸造 XPLOTS。</span>
         </p>
       </div>
 
@@ -859,6 +874,7 @@
         <div class="diagram-caption">
           <span class="lang-en">Figure 1 — Deflationary Burn-to-Mint architecture compressing 14,204 V1 NFTs into at most 2,712 V2 orbital assets.</span>
           <span class="lang-fr">Figure 1 — Architecture Burn-to-Mint déflationniste compressant 14 204 NFTs V1 en 2 712 actifs orbitaux V2 maximum.</span>
+          <span class="lang-zh">图 1 —— 通缩型销毁铸造（Burn-to-Mint）架构：将 14,204 枚 V1 NFT 压缩为最多 2,712 枚 V2 轨道资产。</span>
         </div>
       </div>
 
@@ -870,10 +886,10 @@
             <span class="nft-pill">MAX 484</span>
           </div>
           <div class="nft-body">
-            <h4>Astro-Plot V2</h4>
+            <h4><span class="lang-en">Astro-Plot V2</span><span class="lang-fr">Astro-Plot V2</span><span class="lang-zh">Astro-Plot V2（星际农田）</span></h4>
             <div class="nft-meta">
-              <span><span class="lang-en">Forge: 2 Plots, 4 XPLOTS, or 1+2</span><span class="lang-fr">Forge : 2 Plots, 4 XPLOTS ou 1+2</span></span>
-              <span><strong>100 pts</strong> · 0 $ENG · <strong>14 $BIO</strong>/j</span>
+              <span><span class="lang-en">Forge: 2 Plots, 4 XPLOTS, or 1+2</span><span class="lang-fr">Forge : 2 Plots, 4 XPLOTS ou 1+2</span><span class="lang-zh">铸造：2 地块、4 XPLOTS 或 1+2</span></span>
+              <span><strong>100 pts</strong> · 0 $ENG · <strong>14 $BIO</strong>/<span class="lang-en">d</span><span class="lang-fr">j</span><span class="lang-zh">天</span></span>
             </div>
           </div>
         </div>
@@ -883,10 +899,10 @@
             <span class="nft-pill">MAX 475</span>
           </div>
           <div class="nft-body">
-            <h4>Astro-Rover V2</h4>
+            <h4><span class="lang-en">Astro-Rover V2</span><span class="lang-fr">Astro-Rover V2</span><span class="lang-zh">Astro-Rover V2（星际漫游车）</span></h4>
             <div class="nft-meta">
-              <span><span class="lang-en">Forge: 2 Tractors V1</span><span class="lang-fr">Forge : 2 Tractors V1</span></span>
-              <span><strong>120 pts</strong> · <strong>10 $ENG</strong> · 0 $BIO/j</span>
+              <span><span class="lang-en">Forge: 2 Tractors V1</span><span class="lang-fr">Forge : 2 Tractors V1</span><span class="lang-zh">铸造：2 枚 V1 拖拉机（Tractors V1）</span></span>
+              <span><strong>120 pts</strong> · <strong>10 $ENG</strong> · 0 $BIO/<span class="lang-en">d</span><span class="lang-fr">j</span><span class="lang-zh">天</span></span>
             </div>
           </div>
         </div>
@@ -896,10 +912,10 @@
             <span class="nft-pill">MAX 1,169</span>
           </div>
           <div class="nft-body">
-            <h4>Escape Capsule V2</h4>
+            <h4><span class="lang-en">Escape Capsule V2</span><span class="lang-fr">Escape Capsule V2</span><span class="lang-zh">Escape Capsule V2（逃生舱）</span></h4>
             <div class="nft-meta">
-              <span><span class="lang-en">Forge: 10 Farmers V1</span><span class="lang-fr">Forge : 10 Farmers V1</span></span>
-              <span><strong>25 pts</strong> · 1 $ENG · 1 $BIO/j</span>
+              <span><span class="lang-en">Forge: 10 Farmers V1</span><span class="lang-fr">Forge : 10 Farmers V1</span><span class="lang-zh">铸造：10 枚 V1 农夫（Farmers V1）</span></span>
+              <span><strong>25 pts</strong> · 1 $ENG · 1 $BIO/<span class="lang-en">d</span><span class="lang-fr">j</span><span class="lang-zh">天</span></span>
             </div>
           </div>
         </div>
@@ -909,10 +925,10 @@
             <span class="nft-pill">MAX 584</span>
           </div>
           <div class="nft-body">
-            <h4>Space-Farmer V2</h4>
+            <h4><span class="lang-en">Space-Farmer V2</span><span class="lang-fr">Space-Farmer V2</span><span class="lang-zh">Space-Farmer V2（太空农夫）</span></h4>
             <div class="nft-meta">
-              <span><span class="lang-en">Forge: 3 Escape Capsules (30 V1 Farmers — 4th Rescue+)</span><span class="lang-fr">Forge : 3 Escape Capsules (30 Farmers V1 — dès la 4e vague)</span></span>
-              <span><strong>250 pts</strong> · <strong>6 $ENG</strong> · <strong>4 $BIO</strong>/j</span>
+              <span><span class="lang-en">Forge: 3 Escape Capsules (30 V1 Farmers — 4th Rescue+)</span><span class="lang-fr">Forge : 3 Escape Capsules (30 Farmers V1 — dès la 4e vague)</span><span class="lang-zh">铸造：3 枚逃生舱（30 枚 V1 农夫 —— 第 4 批救援起）</span></span>
+              <span><strong>250 pts</strong> · <strong>6 $ENG</strong> · <strong>4 $BIO</strong>/<span class="lang-en">d</span><span class="lang-fr">j</span><span class="lang-zh">天</span></span>
             </div>
           </div>
         </div>
@@ -921,53 +937,56 @@
       <p>
         <span class="lang-en"><strong>Cosmetic HD Artwork:</strong> Each category includes 8 distinct 2D HD illustrated variants (32 total, pinned permanently on IPFS). All visual variants share identical gameplay stats — zero hidden pay-to-win rarity tiers. Production V2 NFTs carry <strong>10% perpetual on-chain royalties</strong> on secondary XCH/CAT sales (0 mojos on NFT-for-NFT migration swaps).</span>
         <span class="lang-fr"><strong>Illustrations HD 100 % cosmétiques :</strong> Chaque catégorie compte 8 variantes illustrées 2D HD (32 visuels au total, épinglés sur IPFS). Toutes les variantes ont exactement les mêmes stats en jeu. Tous les NFTs V2 de production portent <strong>10 % de royalties perpétuelles on-chain</strong> sur les ventes secondaires XCH/CAT (0 mojo prélevé lors des swaps de migration).</span>
+        <span class="lang-zh"><strong>100% 纯外观高清艺术图：</strong>每个类别包含 8 款独立 2D 高清手绘变体（总计 32 款，永久固定于 IPFS）。所有视觉变体拥有完全相同的游戏数值——杜绝任何隐藏的氪金稀有度分层。所有 V2 生产型 NFT 在二级市场 XCH/CAT 交易中附带 <strong>10% 永久链上版税</strong>（NFT 对 NFT 的迁移兑换不收取任何费用，为 0 mojo）。</span>
       </p>
     </section>
 
     <!-- SECTION 4 -->
     <section id="s4" class="wp-section">
-      <div class="sec-kicker">04 · <span class="lang-en">Tokenomics</span><span class="lang-fr">Économie</span></div>
+      <div class="sec-kicker">04 · <span class="lang-en">Tokenomics</span><span class="lang-fr">Économie</span><span class="lang-zh">代币经济学</span></div>
       <h2>
         <span class="lang-en">The 3-CAT Economy & 5 Anti-Inflation Locks</span>
         <span class="lang-fr">Économie des 3 CATs officiels & les 5 verrous anti-inflation</span>
+        <span class="lang-zh">三 CAT 经济模型与 5 大抗通胀锁</span>
       </h2>
       <p>
         <span class="lang-en">The 16 legacy V1 tokens are retired. Farmers Universe runs an instant, zero-fee <strong>off-chain daily ledger</strong> paired with <strong>3 clean Chia CATs</strong> freely tradeable peer-to-peer on Dexie.</span>
         <span class="lang-fr">Les 16 CATs de la V1 sont abandonnés. Farmers Universe repose sur un <strong>registre off-chain quotidien sans friction</strong> couplé à <strong>3 CATs officiels</strong> librement échangeables en P2P sur Dexie.</span>
+        <span class="lang-zh">V1 遗留的 16 种代币已全面退役。Farmers Universe 采用零手续费、即时的<strong>每日链下账本</strong>，搭配 <strong>3 种精简官方 Chia CAT 代币</strong>，可在 Dexie 上自由进行点对点交易。</span>
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Token</th>
-              <th><span class="lang-en">Role</span><span class="lang-fr">Rôle</span></th>
-              <th><span class="lang-en">Daily Earning (Off-Chain)</span><span class="lang-fr">Obtention (Off-chain)</span></th>
-              <th><span class="lang-en">On-Chain Claim</span><span class="lang-fr">Retrait On-Chain (Claim)</span></th>
-              <th><span class="lang-en">Re-Entry Into Game</span><span class="lang-fr">Retour en Jeu</span></th>
+              <th><span class="lang-en">Token</span><span class="lang-fr">Token</span><span class="lang-zh">代币</span></th>
+              <th><span class="lang-en">Role</span><span class="lang-fr">Rôle</span><span class="lang-zh">定位</span></th>
+              <th><span class="lang-en">Daily Earning (Off-Chain)</span><span class="lang-fr">Obtention (Off-chain)</span><span class="lang-zh">每日获取（链下）</span></th>
+              <th><span class="lang-en">On-Chain Claim</span><span class="lang-fr">Retrait On-Chain (Claim)</span><span class="lang-zh">链上领取（Claim）</span></th>
+              <th><span class="lang-en">Re-Entry Into Game</span><span class="lang-fr">Retour en Jeu</span><span class="lang-zh">回流游戏</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong><code>$CRED</code></strong></td>
-              <td><span class="lang-en">Primary value currency (Expeditions, quick repairs, boosts).</span><span class="lang-fr">Monnaie principale (Expéditions, réparations rapides, boosts).</span></td>
-              <td><span class="lang-en">Pro-rata share of fixed daily pool (1,000 $CRED/day in Chapter 1).</span><span class="lang-fr">Part au prorata de l'enveloppe quotidienne fixe (1 000 $CRED/j au Chapitre 1).</span></td>
-              <td><strong><span class="lang-en">0% project tax</span><span class="lang-fr">0 % taxe projet</span></strong> <span class="lang-en">(Chia network fee only).</span><span class="lang-fr">(frais réseau Chia seuls).</span></td>
-              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) or atomic burn in Expeditions.</span><span class="lang-fr">Burn-to-Credit vérifié on-chain (1:1) ou burn direct en Expédition.</span></td>
+              <td><span class="lang-en">Primary value currency (Expeditions, quick repairs, boosts).</span><span class="lang-fr">Monnaie principale (Expéditions, réparations rapides, boosts).</span><span class="lang-zh">核心价值货币（远征、快速维修与各类增益）。</span></td>
+              <td><span class="lang-en">Pro-rata share of fixed daily pool (1,000 $CRED/day in Chapter 1).</span><span class="lang-fr">Part au prorata de l'enveloppe quotidienne fixe (1 000 $CRED/j au Chapitre 1).</span><span class="lang-zh">按每日积分比例瓜分固定每日奖池（第 1 章每日 1,000 $CRED）。</span></td>
+              <td><strong><span class="lang-en">0% project tax</span><span class="lang-fr">0 % taxe projet</span><span class="lang-zh">0% 项目税</span></strong> <span class="lang-en">(Chia network fee only).</span><span class="lang-fr">(frais réseau Chia seuls).</span><span class="lang-zh">（仅需支付 Chia 网络手续费）。</span></td>
+              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) or atomic burn in Expeditions.</span><span class="lang-fr">Burn-to-Credit vérifié on-chain (1:1) ou burn direct en Expédition.</span><span class="lang-zh">去信任化销毁入账（Burn-to-Credit，1:1）或在远征中原子销毁。</span></td>
             </tr>
             <tr>
               <td><strong><code>$ENG</code></strong></td>
-              <td><span class="lang-en">Mechanical energy & fleet power.</span><span class="lang-fr">Énergie & travail mécanique.</span></td>
-              <td><span class="lang-en">Generated daily by Rovers, Farmers, Capsules & synergies.</span><span class="lang-fr">Généré au snapshot par Rovers, Farmers, Capsules & synergies.</span></td>
-              <td><span class="lang-en">Network fee + <strong>degressive $XCH treasury tax</strong>.</span><span class="lang-fr">Frais réseau + <strong>taxe trésorerie en $XCH</strong> dégressive.</span></td>
-              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) into Reserve Balance.</span><span class="lang-fr">Burn-to-Credit (1:1) vers le Solde de Réserve.</span></td>
+              <td><span class="lang-en">Mechanical energy & fleet power.</span><span class="lang-fr">Énergie & travail mécanique.</span><span class="lang-zh">机械能源与舰队动力。</span></td>
+              <td><span class="lang-en">Generated daily by Rovers, Farmers, Capsules & synergies.</span><span class="lang-fr">Généré au snapshot par Rovers, Farmers, Capsules & synergies.</span><span class="lang-zh">每日快照由星际漫游车、太空农夫、逃生舱及协同加成产出。</span></td>
+              <td><span class="lang-en">Network fee + <strong>degressive $XCH treasury tax</strong>.</span><span class="lang-fr">Frais réseau + <strong>taxe trésorerie en $XCH</strong> dégressive.</span><span class="lang-zh">网络手续费 + <strong>阶梯递减 $XCH 国库税</strong>。</span></td>
+              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) into Reserve Balance.</span><span class="lang-fr">Burn-to-Credit (1:1) vers le Solde de Réserve.</span><span class="lang-zh">去信任化销毁入账（1:1）进入储备余额。</span></td>
             </tr>
             <tr>
               <td><strong><code>$BIO</code></strong></td>
-              <td><span class="lang-en">Orbital biomass & organic yield.</span><span class="lang-fr">Biomasse spatiale.</span></td>
-              <td><span class="lang-en">Generated daily by Plots, Farmers, Capsules & synergies.</span><span class="lang-fr">Généré au snapshot par Plots, Farmers, Capsules & synergies.</span></td>
-              <td><span class="lang-en">Network fee + <strong>degressive $XCH treasury tax</strong>.</span><span class="lang-fr">Frais réseau + <strong>taxe trésorerie en $XCH</strong> dégressive.</span></td>
-              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) into Reserve Balance.</span><span class="lang-fr">Burn-to-Credit (1:1) vers le Solde de Réserve.</span></td>
+              <td><span class="lang-en">Orbital biomass & organic yield.</span><span class="lang-fr">Biomasse spatiale.</span><span class="lang-zh">轨道生物质与有机产量。</span></td>
+              <td><span class="lang-en">Generated daily by Plots, Farmers, Capsules & synergies.</span><span class="lang-fr">Généré au snapshot par Plots, Farmers, Capsules & synergies.</span><span class="lang-zh">每日快照由星际农田、太空农夫、逃生舱及协同加成产出。</span></td>
+              <td><span class="lang-en">Network fee + <strong>degressive $XCH treasury tax</strong>.</span><span class="lang-fr">Frais réseau + <strong>taxe trésorerie en $XCH</strong> dégressive.</span><span class="lang-zh">网络手续费 + <strong>阶梯递减 $XCH 国库税</strong>。</span></td>
+              <td><span class="lang-en">Trustless Burn-to-Credit (1:1) into Reserve Balance.</span><span class="lang-fr">Burn-to-Credit (1:1) vers le Solde de Réserve.</span><span class="lang-zh">去信任化销毁入账（1:1）进入储备余额。</span></td>
             </tr>
           </tbody>
         </table>
@@ -1031,67 +1050,71 @@
         <div class="diagram-caption">
           <span class="lang-en">Figure 2 — Closed-loop anti-inflation token flow: zero server buybacks, trustless Burn-to-Credit, and 100% $XCH project treasury.</span>
           <span class="lang-fr">Figure 2 — Boucle économique fermée anti-inflation : zéro rachat serveur, Burn-to-Credit trustless et trésorerie 100 % $XCH.</span>
+          <span class="lang-zh">图 2 —— 闭环抗通胀代币流转：零服务器回购、去信任化销毁入账（Burn-to-Credit）与 100% $XCH 项目国库。</span>
         </div>
       </div>
 
       <ul class="clean">
-        <li><strong><span class="lang-en">Lock 1 — Fixed Daily $CRED Pool + Chapter Halving:</span><span class="lang-fr">Verrou 1 — Enveloppe fixe de $CRED + Halving :</span></strong> <span class="lang-en">Chapter 1 distributes exactly <code>1,000 $CRED / day</code> split proportionally across active players' daily scores. Every new Chapter reduces the daily pool automatically (e.g. -20% to -25%).</span><span class="lang-fr">Le Chapitre 1 distribue exactement <code>1 000 $CRED / jour</code> partagés au prorata des scores quotidiens. À chaque nouveau Chapitre, l'enveloppe baisse automatiquement (-20 % à -25 %).</span></li>
-        <li><strong><span class="lang-en">Lock 2 — Zero Server Buybacks:</span><span class="lang-fr">Verrou 2 — Zéro rachat serveur :</span></strong> <span class="lang-en">The game never converts $ENG or $BIO into $CRED or $XCH. Market prices are 100% peer-to-peer on Dexie.</span><span class="lang-fr">Le jeu ne rachète jamais $ENG ni $BIO contre du $CRED ou du $XCH. Le prix est 100 % libre sur Dexie.</span></li>
-        <li><strong><span class="lang-en">Lock 3 — 7-Day Production Silos:</span><span class="lang-fr">Verrou 3 — Silos plafonnés à 7 jours :</span></strong> <span class="lang-en">Each farm stores at most 7 days of nominal $ENG and $BIO production off-chain. Full silos halt new production until spent in-game or claimed on-chain.</span><span class="lang-fr">Chaque ferme stocke au maximum 7 jours de production nominale en $ENG et $BIO. Silo plein = production stoppée jusqu'à dépense ou claim.</span></li>
-        <li><strong><span class="lang-en">Lock 4 — Trustless Burn-to-Credit Re-Entry:</span><span class="lang-fr">Verrou 4 — Retour en jeu « Burn-to-Credit » 100 % trustless :</span></strong> <span class="lang-en">Players buying CATs on Dexie burn them directly to <code>xch1qqqq...</code> via a verified offer; after 1 block confirmation (~18s), their separate <strong>Reserve Balance</strong> (which never blocks daily silos) is credited 1:1. Zero pooled custody funds exist to rugpull.</span><span class="lang-fr">Pour réinjecter des CATs achetés sur Dexie sans jamais confier de fonds à un wallet central, le joueur les brûle vers <code>xch1qqqq...</code> ; après 1 bloc (~18s), son <strong>Solde de Réserve</strong> (distinct du Silo 7 jours) est crédité 1:1.</span></li>
-        <li><strong><span class="lang-en">Lock 5 — 100% $XCH Treasury Sustainability:</span><span class="lang-fr">Verrou 5 — Trésorerie 100 % $XCH :</span></strong> <span class="lang-en">Project operations are funded purely in $XCH from 10% secondary NFT royalties, degressive $XCH claim taxes on $ENG/$BIO, and player-paid Chia network fees on Expeditions.</span><span class="lang-fr">Le projet se finance exclusivement en $XCH via les 10 % de royalties, la taxe $XCH sur les claims $ENG/$BIO et les frais réseau payés par les joueurs en Expédition.</span></li>
+        <li><strong><span class="lang-en">Lock 1 — Fixed Daily $CRED Pool + Chapter Halving:</span><span class="lang-fr">Verrou 1 — Enveloppe fixe de $CRED + Halving :</span><span class="lang-zh">锁 1 —— 每日固定 $CRED 奖池 + 章节减半：</span></strong> <span class="lang-en">Chapter 1 distributes exactly <code>1,000 $CRED / day</code> split proportionally across active players' daily scores. Every new Chapter reduces the daily pool automatically (e.g. -20% to -25%).</span><span class="lang-fr">Le Chapitre 1 distribue exactement <code>1 000 $CRED / jour</code> partagés au prorata des scores quotidiens. À chaque nouveau Chapitre, l'enveloppe baisse automatiquement (-20 % à -25 %).</span><span class="lang-zh">第 1 章每日精准释放 <code>1,000 $CRED / 天</code>，按活跃玩家的每日积分比例分配。每个新章节开启时，每日奖池自动递减（例如减少 20% 至 25%）。</span></li>
+        <li><strong><span class="lang-en">Lock 2 — Zero Server Buybacks:</span><span class="lang-fr">Verrou 2 — Zéro rachat serveur :</span><span class="lang-zh">锁 2 —— 零服务器回购：</span></strong> <span class="lang-en">The game never converts $ENG or $BIO into $CRED or $XCH. Market prices are 100% peer-to-peer on Dexie.</span><span class="lang-fr">Le jeu ne rachète jamais $ENG ni $BIO contre du $CRED ou du $XCH. Le prix est 100 % libre sur Dexie.</span><span class="lang-zh">游戏永远不会将 $ENG 或 $BIO 兑换为 $CRED 或 $XCH。市场价格完全由 Dexie 上的点对点交易自由决定。</span></li>
+        <li><strong><span class="lang-en">Lock 3 — 7-Day Production Silos:</span><span class="lang-fr">Verrou 3 — Silos plafonnés à 7 jours :</span><span class="lang-zh">锁 3 —— 7 天产出储存仓上限：</span></strong> <span class="lang-en">Each farm stores at most 7 days of nominal $ENG and $BIO production off-chain. Full silos halt new production until spent in-game or claimed on-chain.</span><span class="lang-fr">Chaque ferme stocke au maximum 7 jours de production nominale en $ENG et $BIO. Silo plein = production stoppée jusqu'à dépense ou claim.</span><span class="lang-zh">每座农场在链下最多储存 7 天的额定 $ENG 与 $BIO 产量。储存仓满后将暂停新产出，直至在游戏内消耗或链上领取。</span></li>
+        <li><strong><span class="lang-en">Lock 4 — Trustless Burn-to-Credit Re-Entry:</span><span class="lang-fr">Verrou 4 — Retour en jeu « Burn-to-Credit » 100 % trustless :</span><span class="lang-zh">锁 4 —— 去信任化销毁入账（Burn-to-Credit）回流：</span></strong> <span class="lang-en">Players buying CATs on Dexie burn them directly to <code>xch1qqqq...</code> via a verified offer; after 1 block confirmation (~18s), their separate <strong>Reserve Balance</strong> (which never blocks daily silos) is credited 1:1. Zero pooled custody funds exist to rugpull.</span><span class="lang-fr">Pour réinjecter des CATs achetés sur Dexie sans jamais confier de fonds à un wallet central, le joueur les brûle vers <code>xch1qqqq...</code> ; après 1 bloc (~18s), son <strong>Solde de Réserve</strong> (distinct du Silo 7 jours) est crédité 1:1.</span><span class="lang-zh">玩家在 Dexie 购入 CAT 后，通过经验证的 Offer 直接销毁至 <code>xch1qqqq...</code>；仅需 1 个区块确认（约 18 秒），其独立的<strong>储备余额</strong>（不会占用 7 天每日储存仓）即可按 1:1 比例入账。全程不存在集中托管资金池，彻底杜绝 Rugpull 风险。</span></li>
+        <li><strong><span class="lang-en">Lock 5 — 100% $XCH Treasury Sustainability:</span><span class="lang-fr">Verrou 5 — Trésorerie 100 % $XCH :</span><span class="lang-zh">锁 5 —— 100% $XCH 国库可持续发展：</span></strong> <span class="lang-en">Project operations are funded purely in $XCH from 10% secondary NFT royalties, degressive $XCH claim taxes on $ENG/$BIO, and player-paid Chia network fees on Expeditions.</span><span class="lang-fr">Le projet se finance exclusivement en $XCH via les 10 % de royalties, la taxe $XCH sur les claims $ENG/$BIO et les frais réseau payés par les joueurs en Expédition.</span><span class="lang-zh">项目运营经费完全以 $XCH 结算，来源于二级市场 10% NFT 版税、$ENG/$BIO 领取时的递减 $XCH 税，以及玩家发起远征时承担的 Chia 网络手续费。</span></li>
       </ul>
     </section>
 
     <!-- SECTION 5 -->
     <section id="s5" class="wp-section">
-      <div class="sec-kicker">05 · <span class="lang-en">Core Formulas</span><span class="lang-fr">Formules Exactes</span></div>
+      <div class="sec-kicker">05 · <span class="lang-en">Core Formulas</span><span class="lang-fr">Formules Exactes</span><span class="lang-zh">核心公式</span></div>
       <h2>
         <span class="lang-en">Production, Synergies & Deterministic Daily Weather</span>
         <span class="lang-fr">Production, Synergies & Météo Quotidienne Déterministe</span>
+        <span class="lang-zh">产出数值、协同加成与确定性每日天气</span>
       </h2>
 
-      <h3><span class="lang-en">A. Base Values & Fleet Synergies</span><span class="lang-fr">A. Valeurs de base & Synergies de flotte</span></h3>
+      <h3><span class="lang-en">A. Base Values & Fleet Synergies</span><span class="lang-fr">A. Valeurs de base & Synergies de flotte</span><span class="lang-zh">A. 基础数值与舰队协同加成</span></h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th><span class="lang-en">Asset / Combination</span><span class="lang-fr">Actif / Combinaison</span></th>
-              <th><span class="lang-en">Base Score ($CRED)</span><span class="lang-fr">Score Base ($CRED)</span></th>
-              <th>$ENG / <span class="lang-en">day</span><span class="lang-fr">jour</span></th>
-              <th>$BIO / <span class="lang-en">day</span><span class="lang-fr">jour</span></th>
+              <th><span class="lang-en">Asset / Combination</span><span class="lang-fr">Actif / Combinaison</span><span class="lang-zh">资产 / 组合</span></th>
+              <th><span class="lang-en">Base Score ($CRED)</span><span class="lang-fr">Score Base ($CRED)</span><span class="lang-zh">基础积分（$CRED）</span></th>
+              <th>$ENG / <span class="lang-en">day</span><span class="lang-fr">jour</span><span class="lang-zh">天</span></th>
+              <th>$BIO / <span class="lang-en">day</span><span class="lang-fr">jour</span><span class="lang-zh">天</span></th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Astro-Plot V2</strong> (<code>P</code>)</td><td>100 pts</td><td>0</td><td>14</td></tr>
-            <tr><td><strong>Astro-Rover V2</strong> (<code>R</code>)</td><td>120 pts</td><td>10</td><td>0</td></tr>
-            <tr><td><strong>Space-Farmer V2</strong> (<code>F</code>)</td><td>250 pts</td><td>6</td><td>4</td></tr>
-            <tr><td><strong>Escape Capsule V2</strong> (<code>C</code>)</td><td>25 pts</td><td>1</td><td>1</td></tr>
-            <tr><td><strong>Full Set Bonus</strong> (1P + 1R + 1F)</td><td><strong>+150 pts</strong> (620 total)</td><td><strong>+4</strong> (20 total)</td><td><strong>+2</strong> (20 total)</td></tr>
-            <tr><td><strong>Automated Duo Bonus</strong> (1P + 1R leftover)</td><td>+50 pts</td><td>+2</td><td>+2</td></tr>
-            <tr><td><strong>Manual Duo Bonus</strong> (1P + 1F leftover)</td><td>+50 pts</td><td>+1</td><td>+2</td></tr>
+            <tr><td><strong><span class="lang-en">Astro-Plot V2</span><span class="lang-fr">Astro-Plot V2</span><span class="lang-zh">Astro-Plot V2（星际农田）</span></strong> (<code>P</code>)</td><td>100 pts</td><td>0</td><td>14</td></tr>
+            <tr><td><strong><span class="lang-en">Astro-Rover V2</span><span class="lang-fr">Astro-Rover V2</span><span class="lang-zh">Astro-Rover V2（星际漫游车）</span></strong> (<code>R</code>)</td><td>120 pts</td><td>10</td><td>0</td></tr>
+            <tr><td><strong><span class="lang-en">Space-Farmer V2</span><span class="lang-fr">Space-Farmer V2</span><span class="lang-zh">Space-Farmer V2（太空农夫）</span></strong> (<code>F</code>)</td><td>250 pts</td><td>6</td><td>4</td></tr>
+            <tr><td><strong><span class="lang-en">Escape Capsule V2</span><span class="lang-fr">Escape Capsule V2</span><span class="lang-zh">Escape Capsule V2（逃生舱）</span></strong> (<code>C</code>)</td><td>25 pts</td><td>1</td><td>1</td></tr>
+            <tr><td><strong><span class="lang-en">Full Set Bonus</span><span class="lang-fr">Bonus Full Set</span><span class="lang-zh">完整套装加成（Full Set）</span></strong> (1P + 1R + 1F)</td><td><strong>+150 pts</strong> (<span class="lang-en">620 total</span><span class="lang-fr">620 total</span><span class="lang-zh">总计 620</span>)</td><td><strong>+4</strong> (<span class="lang-en">20 total</span><span class="lang-fr">20 total</span><span class="lang-zh">总计 20</span>)</td><td><strong>+2</strong> (<span class="lang-en">20 total</span><span class="lang-fr">20 total</span><span class="lang-zh">总计 20</span>)</td></tr>
+            <tr><td><strong><span class="lang-en">Automated Duo Bonus</span><span class="lang-fr">Bonus Duo Automatisé</span><span class="lang-zh">自动化双人组合加成</span></strong> (<span class="lang-en">1P + 1R leftover</span><span class="lang-fr">1P + 1R excédentaire</span><span class="lang-zh">剩余 1P + 1R</span>)</td><td>+50 pts</td><td>+2</td><td>+2</td></tr>
+            <tr><td><strong><span class="lang-en">Manual Duo Bonus</span><span class="lang-fr">Bonus Duo Manuel</span><span class="lang-zh">人工双人组合加成</span></strong> (<span class="lang-en">1P + 1F leftover</span><span class="lang-fr">1P + 1F excédentaire</span><span class="lang-zh">剩余 1P + 1F</span>)</td><td>+50 pts</td><td>+1</td><td>+2</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="callout callout-sky">
-        <div class="callout-title"><span class="lang-en">Macro-Economic 1:1 Proof</span><span class="lang-fr">Preuve d'équilibre macro-économique 1:1</span></div>
+        <div class="callout-title"><span class="lang-en">Macro-Economic 1:1 Proof</span><span class="lang-fr">Preuve d'équilibre macro-économique 1:1</span><span class="lang-zh">宏观经济 1:1 平衡证明</span></div>
         <p>
           <span class="lang-en">Across the entire maximum V2 migration supply (484 Plots, 475 Rovers, 584 Farmers → 475 Full Sets + 9 Manual Duos + 100 standalone Farmers), maximum daily global output is <strong>10,163 $ENG/day</strong> vs. <strong>10,080 $BIO/day</strong> — an exact <strong>1.008 ratio</strong>. Because top whale wallets hold unbalanced mixes of Plots vs. Rovers/Farmers, organic peer-to-peer trading between $ENG and $BIO on Dexie is structurally guaranteed.</span>
           <span class="lang-fr">Sur l'ensemble de la supply maximale de migration (484 Plots, 475 Rovers, 584 Farmers → 475 Full Sets + 9 Duos Manuels + 100 Farmers seuls), la production mondiale max atteint <strong>10 163 $ENG/jour</strong> contre <strong>10 080 $BIO/jour</strong> — soit un ratio de <strong>1,008</strong>. Les portefeuilles des plus grosses whales étant naturellement déséquilibrés entre Plots et Rovers/Farmers, le trading P2P entre $ENG et $BIO sur Dexie est mécaniquement garanti.</span>
+          <span class="lang-zh">在全部 V2 迁移最大供应量下（484 枚星际农田、475 枚星际漫游车、584 枚太空农夫 → 475 组完整套装 + 9 组人工双人组合 + 100 名独立太空农夫），全网每日最大产出为 <strong>10,163 $ENG/天</strong> 与 <strong>10,080 $BIO/天</strong> —— 精准实现 <strong>1.008 比例</strong>。由于头部巨鲸钱包持有的星际农田与星际漫游车/太空农夫配比天然不均，Dexie 上 $ENG 与 $BIO 之间的自发点对点交易需求在结构上得到充分保障。</span>
         </p>
       </div>
 
-      <h3><span class="lang-en">B. Deterministic Daily Chia Weather</span><span class="lang-fr">B. Météo quotidienne déterministe Chia</span></h3>
+      <h3><span class="lang-en">B. Deterministic Daily Chia Weather</span><span class="lang-fr">B. Météo quotidienne déterministe Chia</span><span class="lang-zh">B. 确定性每日 Chia 链上天气</span></h3>
       <p>
         <span class="lang-en">Computed <strong>once per day</strong> from the hash of the <strong>first Chia block confirmed after 00:00 UTC</strong>. Targeted <code>×1.25</code> multipliers apply strictly to their target category's base points and resources (never the entire fleet):</span>
         <span class="lang-fr">Calculée <strong>une fois par jour</strong> à partir du hash du <strong>premier bloc Chia confirmé après 00:00 UTC</strong>. Le multiplicateur ciblé <code>×1,25</code> s'applique uniquement à la catégorie active (points + ressources de base), jamais à toute la flotte :</span>
+        <span class="lang-zh">每日根据 <strong>00:00 UTC 后确认的首个 Chia 区块哈希</strong> 计算<strong>一次</strong>。定向 <code>×1.25</code> 倍率仅作用于对应目标类别的基础积分与资源产出（绝不放大整支舰队）：</span>
       </p>
       <div class="grid-4">
-        <div class="card"><h4>☀️ Solar Flare Boost</h4><p><strong>×1.25</strong> <span class="lang-en">on Astro-Plot V2 (Points + $BIO)</span><span class="lang-fr">sur Astro-Plot V2 (Points + $BIO)</span></p></div>
-        <div class="card"><h4>⚡ Ion Storm Harvest</h4><p><strong>×1.25</strong> <span class="lang-en">on Astro-Rover V2 (Points + $ENG)</span><span class="lang-fr">sur Astro-Rover V2 (Points + $ENG)</span></p></div>
-        <div class="card"><h4>🌱 Zero-G Bloom</h4><p><strong>×1.25</strong> <span class="lang-en">on Space-Farmer V2 (Points + $ENG + $BIO)</span><span class="lang-fr">sur Space-Farmer V2 (Points + $ENG + $BIO)</span></p></div>
-        <div class="card"><h4>🌌 Cosmic Harmony</h4><p><strong>×1.15</strong> <span class="lang-en">on all base NFTs (Points + $ENG + $BIO)</span><span class="lang-fr">sur toute la base (Points + $ENG + $BIO)</span></p></div>
+        <div class="card"><h4>☀️ <span class="lang-en">Solar Flare Boost</span><span class="lang-fr">Solar Flare Boost</span><span class="lang-zh">太阳耀斑增益（Solar Flare）</span></h4><p><strong>×1.25</strong> <span class="lang-en">on Astro-Plot V2 (Points + $BIO)</span><span class="lang-fr">sur Astro-Plot V2 (Points + $BIO)</span><span class="lang-zh">作用于星际农田 Astro-Plot V2（积分 + $BIO）</span></p></div>
+        <div class="card"><h4>⚡ <span class="lang-en">Ion Storm Harvest</span><span class="lang-fr">Ion Storm Harvest</span><span class="lang-zh">离子风暴丰收（Ion Storm）</span></h4><p><strong>×1.25</strong> <span class="lang-en">on Astro-Rover V2 (Points + $ENG)</span><span class="lang-fr">sur Astro-Rover V2 (Points + $ENG)</span><span class="lang-zh">作用于星际漫游车 Astro-Rover V2（积分 + $ENG）</span></p></div>
+        <div class="card"><h4>🌱 <span class="lang-en">Zero-G Bloom</span><span class="lang-fr">Zero-G Bloom</span><span class="lang-zh">零重力绽放（Zero-G Bloom）</span></h4><p><strong>×1.25</strong> <span class="lang-en">on Space-Farmer V2 (Points + $ENG + $BIO)</span><span class="lang-fr">sur Space-Farmer V2 (Points + $ENG + $BIO)</span><span class="lang-zh">作用于太空农夫 Space-Farmer V2（积分 + $ENG + $BIO）</span></p></div>
+        <div class="card"><h4>🌌 <span class="lang-en">Cosmic Harmony</span><span class="lang-fr">Cosmic Harmony</span><span class="lang-zh">宇宙谐振（Cosmic Harmony）</span></h4><p><strong>×1.15</strong> <span class="lang-en">on all base NFTs (Points + $ENG + $BIO)</span><span class="lang-fr">sur toute la base (Points + $ENG + $BIO)</span><span class="lang-zh">作用于所有基础 NFT（积分 + $ENG + $BIO）</span></p></div>
       </div>
 
       <div class="formula">
@@ -1102,30 +1125,32 @@ BIO_raw = P×14×M(plot)  + F×4×M(farmer) + C×1×M(capsule) + FullSets×2 + D
 
     <!-- SECTION 6 -->
     <section id="s6" class="wp-section">
-      <div class="sec-kicker">06 · <span class="lang-en">Fair Play</span><span class="lang-fr">Équité</span></div>
+      <div class="sec-kicker">06 · <span class="lang-en">Fair Play</span><span class="lang-fr">Équité</span><span class="lang-zh">公平竞技</span></div>
       <h2>
         <span class="lang-en">Anti-Whale Diminishing Returns & Anti-Cheat</span>
         <span class="lang-fr">Paliers Anti-Whale & Dispositif Anti-Triche</span>
+        <span class="lang-zh">防巨鲸收益递减与反作弊机制</span>
       </h2>
       <p>
         <span class="lang-en">To keep the $CRED competition exciting for small and mid-sized players while encouraging active NFT trading to assemble complete sets, progressive diminishing returns apply strictly to each wallet's <strong>Full Sets</strong> (<code>S = min(P, R, F)</code>):</span>
         <span class="lang-fr">Pour préserver l'intérêt compétitif des petits et moyens joueurs tout en incitant les échanges de NFTs afin d'assembler des sets complets, des paliers dégressifs s'appliquent directement sur le nombre de <strong>Full Sets</strong> (<code>S = min(P, R, F)</code>) de chaque wallet :</span>
+        <span class="lang-zh">为了让中小玩家在 $CRED 竞争中保持足够乐趣，同时鼓励积极交易 NFT 以凑齐完整套装，渐进式收益递减规则严格作用于每个钱包的<strong>完整套装（Full Sets）</strong>数量（<code>S = min(P, R, F)</code>）：</span>
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th><span class="lang-en">Full Set Bracket</span><span class="lang-fr">Tranche de Full Sets</span></th>
-              <th><span class="lang-en">$CRED Score Efficiency</span><span class="lang-fr">Efficacité Score $CRED</span></th>
-              <th><span class="lang-en">Base Points / Set</span><span class="lang-fr">Points base / Set</span></th>
+              <th><span class="lang-en">Full Set Bracket</span><span class="lang-fr">Tranche de Full Sets</span><span class="lang-zh">完整套装档位</span></th>
+              <th><span class="lang-en">$CRED Score Efficiency</span><span class="lang-fr">Efficacité Score $CRED</span><span class="lang-zh">$CRED 积分效率</span></th>
+              <th><span class="lang-en">Base Points / Set</span><span class="lang-fr">Points base / Set</span><span class="lang-zh">每套基础积分</span></th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Sets 1 – 5</strong></td><td><strong>100%</strong></td><td>620 pts</td></tr>
-            <tr><td><strong>Sets 6 – 15</strong></td><td><strong>75%</strong></td><td>465 pts</td></tr>
-            <tr><td><strong>Sets 16 – 30</strong></td><td><strong>50%</strong></td><td>310 pts</td></tr>
-            <tr><td><strong>Sets 31+</strong></td><td><strong>25%</strong></td><td>155 pts</td></tr>
+            <tr><td><strong><span class="lang-en">Sets 1 – 5</span><span class="lang-fr">Sets 1 – 5</span><span class="lang-zh">第 1 – 5 套</span></strong></td><td><strong>100%</strong></td><td>620 pts</td></tr>
+            <tr><td><strong><span class="lang-en">Sets 6 – 15</span><span class="lang-fr">Sets 6 – 15</span><span class="lang-zh">第 6 – 15 套</span></strong></td><td><strong>75%</strong></td><td>465 pts</td></tr>
+            <tr><td><strong><span class="lang-en">Sets 16 – 30</span><span class="lang-fr">Sets 16 – 30</span><span class="lang-zh">第 16 – 30 套</span></strong></td><td><strong>50%</strong></td><td>310 pts</td></tr>
+            <tr><td><strong><span class="lang-en">Sets 31+</span><span class="lang-fr">Sets 31+</span><span class="lang-zh">第 31 套及以上</span></strong></td><td><strong>25%</strong></td><td>155 pts</td></tr>
           </tbody>
         </table>
       </div>
@@ -1133,100 +1158,123 @@ BIO_raw = P×14×M(plot)  + F×4×M(farmer) + C×1×M(capsule) + FullSets×2 + D
       <p>
         <span class="lang-en">Leftover NFTs outside complete Full Sets (Duos, standalone pieces, Escape Capsules) receive the wallet's current marginal bracket multiplier (capped so hoarding unbalanced pieces never outperforms assembling complete Full Sets).</span>
         <span class="lang-fr">Les pièces excédentaires hors Full Sets (Duos, pièces isolées, Capsules) reçoivent le multiplicateur du palier courant du wallet (plafonné afin qu'accumuler des pièces isolées ne surpasse jamais l'assemblage de Full Sets complets).</span>
+        <span class="lang-zh">完整套装之外的富余 NFT（双人组合、散件、逃生舱）按该钱包当前所处边际档位的倍率计算（设有上限，确保囤积不成套的散件永远无法超越组装完整套装的收益）。</span>
       </p>
 
       <div class="grid-2">
         <div class="card">
-          <h4>✍️ <span class="lang-en">Cryptographic Registration</span><span class="lang-fr">Inscription signée</span></h4>
-          <p><span class="lang-en">Joining Chapter 1 requires signing a challenge message with Sage Wallet / WalletConnect to prove cryptographic ownership of your <code>xch1...</code> address.</span><span class="lang-fr">L'inscription au Chapitre 1 exige une signature cryptographique via Sage Wallet / WalletConnect prouvant la propriété réelle de votre adresse <code>xch1...</code>.</span></p>
+          <h4>✍️ <span class="lang-en">Cryptographic Registration</span><span class="lang-fr">Inscription signée</span><span class="lang-zh">加密签名注册</span></h4>
+          <p><span class="lang-en">Joining Chapter 1 requires signing a challenge message with Sage Wallet / WalletConnect to prove cryptographic ownership of your <code>xch1...</code> address.</span><span class="lang-fr">L'inscription au Chapitre 1 exige une signature cryptographique via Sage Wallet / WalletConnect prouvant la propriété réelle de votre adresse <code>xch1...</code>.</span><span class="lang-zh">加入第 1 章需通过 Sage Wallet / WalletConnect 签署验证消息，以密码学方式证明你对 <code>xch1...</code> 地址的真实所有权。</span></p>
         </div>
         <div class="card">
-          <h4>⏱️ <span class="lang-en">Random Daily Snapshots & 24h Cooldown</span><span class="lang-fr">Snapshots aléatoires & Cooldown 24h</span></h4>
-          <p><span class="lang-en">One snapshot runs every 24h UTC at a secret random time. Any newly received V2 NFT must sit continuously in the wallet for <strong>24 hours</strong> before counting, eliminating NFT-lending exploits.</span><span class="lang-fr">Un snapshot tourne toutes les 24h UTC à une heure aléatoire secrète. Tout NFT V2 nouvellement reçu doit rester <strong>24 heures</strong> en détention continue avant d'être comptabilisé (anti-prêt).</span></p>
+          <h4>⏱️ <span class="lang-en">Random Daily Snapshots & 24h Cooldown</span><span class="lang-fr">Snapshots aléatoires & Cooldown 24h</span><span class="lang-zh">每日随机快照与 24 小时冷却</span></h4>
+          <p><span class="lang-en">One snapshot runs every 24h UTC at a secret random time. Any newly received V2 NFT must sit continuously in the wallet for <strong>24 hours</strong> before counting, eliminating NFT-lending exploits.</span><span class="lang-fr">Un snapshot tourne toutes les 24h UTC à une heure aléatoire secrète. Tout NFT V2 nouvellement reçu doit rester <strong>24 heures</strong> en détention continue avant d'être comptabilisé (anti-prêt).</span><span class="lang-zh">每 24 小时 UTC 周期内于保密随机时刻执行一次快照。任何新转入的 V2 NFT 必须在钱包内连续持有满 <strong>24 小时</strong> 后方可计入收益，彻底杜绝 NFT 借贷刷分套利。</span></p>
         </div>
       </div>
     </section>
 
     <!-- SECTION 7 -->
     <section id="s7" class="wp-section">
-      <div class="sec-kicker">07 · <span class="lang-en">Daily Gameplay</span><span class="lang-fr">Boucle Quotidienne</span></div>
+      <div class="sec-kicker">07 · <span class="lang-en">Daily Gameplay</span><span class="lang-fr">Boucle Quotidienne</span><span class="lang-zh">每日玩法</span></div>
       <h2>
         <span class="lang-en">Hull Condition, 3 Tactical Postures & Quick Repair</span>
         <span class="lang-fr">Jauge d'État, 3 Postures Tactiques & Réparation Rapide</span>
+        <span class="lang-zh">船体状态、3 大战术姿态与快速维修</span>
       </h2>
       <p>
         <span class="lang-en">Every registered farm maintains a <strong>Hull Condition Gauge (<code>H</code>, 0%–100%)</strong> and chooses one of <strong>3 Tactical Postures</strong> at any time between daily snapshots — turning daily weather into a meaningful strategic decision.</span>
         <span class="lang-fr">Chaque ferme dispose d'une <strong>Jauge d'État (<code>H</code>, 0 % à 100 %)</strong> et choisit l'une des <strong>3 Postures Tactiques</strong> à tout moment entre deux snapshots — transformant la météo du jour en vraie décision stratégique.</span>
+        <span class="lang-zh">每座已注册农场均配有<strong>船体状态条（Hull Condition，<code>H</code>，0%–100%）</strong>，玩家可在两次每日快照之间随时切换 <strong>3 种战术姿态</strong> —— 让每日天气成为真正有深度的策略抉择。</span>
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th><span class="lang-en">Posture</span><span class="lang-fr">Posture</span></th>
-              <th><span class="lang-en">Hull Impact / Day</span><span class="lang-fr">Impact État / j</span></th>
+              <th><span class="lang-en">Posture</span><span class="lang-fr">Posture</span><span class="lang-zh">战术姿态</span></th>
+              <th><span class="lang-en">Hull Impact / Day</span><span class="lang-fr">Impact État / j</span><span class="lang-zh">每日船体变化</span></th>
               <th>$ENG &amp; $BIO</th>
-              <th><span class="lang-en">$CRED Score</span><span class="lang-fr">Score $CRED</span></th>
-              <th><span class="lang-en">Tactical Purpose</span><span class="lang-fr">Objectif tactique</span></th>
+              <th><span class="lang-en">$CRED Score</span><span class="lang-fr">Score $CRED</span><span class="lang-zh">$CRED 积分</span></th>
+              <th><span class="lang-en">Tactical Purpose</span><span class="lang-fr">Objectif tactique</span><span class="lang-zh">战术定位</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Production</strong></td>
+              <td><strong><span class="lang-en">1. Production</span><span class="lang-fr">1. Production</span><span class="lang-zh">1. 生产模式（Production）</span></strong></td>
               <td><code>-5%</code></td>
               <td><strong>100%</strong></td>
               <td><strong>100%</strong></td>
-              <td><span class="lang-en">Maximize output on favorable weather days.</span><span class="lang-fr">Maximiser les gains les jours de bonne météo.</span></td>
+              <td><span class="lang-en">Maximize output on favorable weather days.</span><span class="lang-fr">Maximiser les gains les jours de bonne météo.</span><span class="lang-zh">在有利天气日最大化产出收益。</span></td>
             </tr>
             <tr>
-              <td><strong>2. Exploration</strong></td>
+              <td><strong><span class="lang-en">2. Exploration</span><span class="lang-fr">2. Exploration</span><span class="lang-zh">2. 探索模式（Exploration）</span></strong></td>
               <td><code>-8%</code></td>
               <td><strong>50%</strong></td>
               <td><strong>50%</strong></td>
-              <td><span class="lang-en">Daily chance to loot a tradeable <strong>Rare Item NFT</strong> (guaranteed Pity at 14 days).</span><span class="lang-fr">Chance quotidienne de loot un <strong>Objet Rare NFT</strong> revendable (Pity garanti au 14e jour).</span></td>
+              <td><span class="lang-en">Daily chance to loot a tradeable <strong>Rare Item NFT</strong> (guaranteed Pity at 14 days).</span><span class="lang-fr">Chance quotidienne de loot un <strong>Objet Rare NFT</strong> revendable (Pity garanti au 14e jour).</span><span class="lang-zh">每日均有概率掉落可交易的<strong>稀有远征装备 NFT</strong>（连续 14 天未出必触发保底）。</span></td>
             </tr>
             <tr>
-              <td><strong>3. Maintenance</strong></td>
-              <td><code>+20%</code> (max 100%)</td>
+              <td><strong><span class="lang-en">3. Maintenance</span><span class="lang-fr">3. Maintenance</span><span class="lang-zh">3. 维护模式（Maintenance）</span></strong></td>
+              <td><code>+20%</code> (<span class="lang-en">max 100%</span><span class="lang-fr">max 100 %</span><span class="lang-zh">上限 100%</span>)</td>
               <td>0%</td>
               <td><strong>25%</strong></td>
-              <td><span class="lang-en">Free repair on unfavorable weather days.</span><span class="lang-fr">Réparation gratuite les jours de météo défavorable.</span></td>
+              <td><span class="lang-en">Free repair on unfavorable weather days.</span><span class="lang-fr">Réparation gratuite les jours de météo défavorable.</span><span class="lang-zh">在不利天气日免费修复船体状态。</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="formula">
+        <div class="lang-en">
 Wear Efficiency (E):  E = 1.00 if H &gt;= 80%  |  E = H / 100 if H &lt; 80%<br/>
 Exploration Loot:     P_loot = min(25%, 2% + 1% × FullSets) × E   (100% Pity after 14 dry days)<br/>
 Quick Repair (to 100%):  ΔH = 100 − H,  U = max(1, Fleet_Score / 620)<br/>
   • Resource Sink (1:1): ceil(0.15 × ΔH × U) $ENG + ceil(0.15 × ΔH × U) $BIO  (e.g. 3 $ENG + 3 $BIO / Set for 80→100%)<br/>
   • $CRED Sink:          0.025 × ΔH × U $CRED                                  (e.g. 0.50 $CRED / Set for 80→100%)
+        </div>
+        <div class="lang-fr">
+Efficacité d'usure (E) : E = 1,00 si H &gt;= 80 %  |  E = H / 100 si H &lt; 80 %<br/>
+Loot Exploration :       P_loot = min(25 %, 2 % + 1 % × FullSets) × E   (Pity 100 % après 14 jours sans loot)<br/>
+Réparation Rapide (vers 100 %) : ΔH = 100 − H,  U = max(1, Fleet_Score / 620)<br/>
+  • Sink Ressources (1:1) : ceil(0,15 × ΔH × U) $ENG + ceil(0,15 × ΔH × U) $BIO  (ex. 3 $ENG + 3 $BIO / Set pour 80→100 %)<br/>
+  • Sink $CRED :            0,025 × ΔH × U $CRED                                  (ex. 0,50 $CRED / Set pour 80→100 %)
+        </div>
+        <div class="lang-zh">
+损耗效率 (E)：         H &gt;= 80% 时 E = 1.00  |  H &lt; 80% 时 E = H / 100<br/>
+探索模式掉落率：        P_loot = min(25%, 2% + 1% × FullSets) × E  （连续 14 天未掉落触发 100% 保底）<br/>
+快速维修（恢复至 100%）：ΔH = 100 − H，U = max(1, Fleet_Score / 620)<br/>
+  • 资源消耗（1:1）：    ceil(0.15 × ΔH × U) $ENG + ceil(0.15 × ΔH × U) $BIO  （例如 80→100% 每套消耗 3 $ENG + 3 $BIO）<br/>
+  • $CRED 消耗：        0.025 × ΔH × U $CRED                                  （例如 80→100% 每套消耗 0.50 $CRED）
+        </div>
       </div>
 
       <p>
         <span class="lang-en"><strong>Healthy 4+1 Rhythm:</strong> Because no penalty applies above 80% condition, an active player can run 4 days of Production (<code>100 → 95 → 90 → 85 → 80%</code>) followed by 1 day of Maintenance (<code>80 → 100%</code>) at zero wear penalty — or stay in Production continuously by burning resources/$CRED on Quick Repairs.</span>
         <span class="lang-fr"><strong>Rythme naturel 4j + 1j :</strong> Comme aucun malus ne s'applique au-dessus de 80 %, un joueur actif peut enchaîner 4 jours de Production (<code>100 → 95 → 90 → 85 → 80 %</code>) puis 1 jour de Maintenance (<code>80 → 100 %</code>) sans aucun malus — ou rester à 100 % en continu en brûlant des ressources/$CRED via la Réparation Rapide.</span>
+        <span class="lang-zh"><strong>健康的 4+1 节奏：</strong>由于船体状态在 80% 及以上时无任何效率惩罚，活跃玩家可以连续执行 4 天生产模式（<code>100 → 95 → 90 → 85 → 80%</code>），随后切换 1 天维护模式（<code>80 → 100%</code>），全程零损耗惩罚；也可以通过消耗资源或 $CRED 进行快速维修，持续保持生产模式运转。</span>
       </p>
     </section>
 
     <!-- SECTION 8 -->
     <section id="s8" class="wp-section">
-      <div class="sec-kicker">08 · <span class="lang-en">Endgame & Anti-Sybil</span><span class="lang-fr">Endgame & Anti-Sybil</span></div>
+      <div class="sec-kicker">08 · <span class="lang-en">Endgame & Anti-Sybil</span><span class="lang-fr">Endgame & Anti-Sybil</span><span class="lang-zh">终局玩法与防女巫</span></div>
       <h2>
         <span class="lang-en">Rescue Expeditions & Rare Item NFTs</span>
         <span class="lang-fr">Expéditions de Sauvetage & Objets Rares NFTs</span>
+        <span class="lang-zh">救援远征与稀有远征装备 NFT</span>
       </h2>
       <p>
         <span class="lang-en">To discourage whales from splitting fleets across dozens of Sybil wallets to dodge diminishing returns, <strong>Rescue Expeditions</strong> — the <em>only</em> source of newly minted V2 NFTs after migration — require consolidated fleets on a single wallet (max 1 Expedition per week per wallet).</span>
         <span class="lang-fr">Pour inciter les whales à consolider leur flotte sur un seul wallet plutôt que de multiplier les comptes (attaque Sybil), les <strong>Expéditions de Sauvetage</strong> — seul moyen de générer de nouveaux NFTs V2 après la migration — exigent des flottes regroupées (max 1 Expédition par semaine et par wallet).</span>
+        <span class="lang-zh">为抑制巨鲸将舰队拆分到数十个女巫（Sybil）钱包以规避收益递减，<strong>救援远征（Rescue Expeditions）</strong>——迁移结束后新铸造 V2 NFT 的<em>唯一</em>来源——要求在同一钱包内集中编组舰队（每个钱包每周最多发起 1 次远征）。</span>
       </p>
 
       <div class="callout callout-amber">
-        <div class="callout-title"><span class="lang-en">100% Guaranteed NFT Reward · Zero $XCH Treasury Drain</span><span class="lang-fr">100 % NFT Garanti · Zéro déficit $XCH pour la trésorerie</span></div>
+        <div class="callout-title"><span class="lang-en">100% Guaranteed NFT Reward · Zero $XCH Treasury Drain</span><span class="lang-fr">100 % NFT Garanti · Zéro déficit $XCH pour la trésorerie</span><span class="lang-zh">100% 必得真实 NFT · 国库零 $XCH 净消耗</span></div>
         <p>
           <span class="lang-en">Every Rescue Expedition always delivers a real on-chain NFT (either a new <strong>V2 Actor NFT</strong> or a tradeable <strong>Rare Item NFT</strong>). Accordingly, the Chia network &amp; minting fee in <code>$XCH</code> is paid directly by the player inside the launch Chia Offer.</span>
           <span class="lang-fr">Chaque Expédition livre obligatoirement un vrai NFT on-chain (soit un <strong>NFT Acteur V2</strong>, soit un <strong>Objet Rare NFT</strong> revendable). Les frais réseau Chia et de mint en <code>$XCH</code> sont donc payés directement par le joueur dans la Chia Offer de lancement.</span>
+          <span class="lang-zh">每次救援远征都必定交付一枚真实链上 NFT（全新 <strong>V2 角色 NFT</strong> 或可交易的<strong>稀有远征装备 NFT</strong>）。因此，Chia 网络与铸造所需的 <code>$XCH</code> 手续费由玩家在发起远征的 Chia Offer 中直接支付。</span>
         </p>
       </div>
 
@@ -1234,91 +1282,109 @@ Quick Repair (to 100%):  ΔH = 100 − H,  U = max(1, Fleet_Score / 620)<br/>
         <table>
           <thead>
             <tr>
-              <th><span class="lang-en">Tier</span><span class="lang-fr">Rang</span></th>
-              <th><span class="lang-en">Fleet Requirement</span><span class="lang-fr">Condition flotte</span></th>
-              <th><span class="lang-en">Burn Cost (+ $XCH fee)</span><span class="lang-fr">Coût Burn (+ frais $XCH)</span></th>
-              <th><span class="lang-en">Base Outcome & Pity</span><span class="lang-fr">Loot de base & Pity</span></th>
+              <th><span class="lang-en">Tier</span><span class="lang-fr">Rang</span><span class="lang-zh">等级</span></th>
+              <th><span class="lang-en">Fleet Requirement</span><span class="lang-fr">Condition flotte</span><span class="lang-zh">舰队门槛</span></th>
+              <th><span class="lang-en">Burn Cost (+ $XCH fee)</span><span class="lang-fr">Coût Burn (+ frais $XCH)</span><span class="lang-zh">销毁成本（+ $XCH 手续费）</span></th>
+              <th><span class="lang-en">Base Outcome & Pity</span><span class="lang-fr">Loot de base & Pity</span><span class="lang-zh">基础掉落与保底机制</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Rank 1</strong></td>
-              <td>≥ <strong>5 Full Sets</strong></td>
+              <td><strong><span class="lang-en">Rank 1</span><span class="lang-fr">Rang 1</span><span class="lang-zh">1 级远征</span></strong></td>
+              <td>≥ <strong><span class="lang-en">5 Full Sets</span><span class="lang-fr">5 Full Sets</span><span class="lang-zh">5 组完整套装</span></strong></td>
               <td><code>500 $ENG</code> + <code>500 $BIO</code> + <code>50 $CRED × D_dyn</code></td>
-              <td><strong>25%</strong> V2 Actor (Plot / Rover / Capsule) · <strong>75%</strong> Rare Item NFT + <strong>+10% Telemetry Pity</strong></td>
+              <td><span class="lang-en"><strong>25%</strong> V2 Actor (Plot / Rover / Capsule) · <strong>75%</strong> Rare Item NFT + <strong>+10% Telemetry Pity</strong></span><span class="lang-fr"><strong>25 %</strong> Acteur V2 (Plot / Rover / Capsule) · <strong>75 %</strong> Objet Rare NFT + <strong>+10 % Pity Télémétrie</strong></span><span class="lang-zh"><strong>25%</strong> V2 角色 NFT（农田 / 漫游车 / 逃生舱）· <strong>75%</strong> 稀有装备 NFT + <strong>+10% 遥测保底</strong></span></td>
             </tr>
             <tr>
-              <td><strong>Rank 2</strong></td>
-              <td>≥ <strong>15 Full Sets</strong></td>
+              <td><strong><span class="lang-en">Rank 2</span><span class="lang-fr">Rang 2</span><span class="lang-zh">2 级远征</span></strong></td>
+              <td>≥ <strong><span class="lang-en">15 Full Sets</span><span class="lang-fr">15 Full Sets</span><span class="lang-zh">15 组完整套装</span></strong></td>
               <td><code>1,500 $ENG</code> + <code>1,500 $BIO</code> + <code>150 $CRED × D_dyn</code></td>
-              <td><strong>55%</strong> V2 Actor (incl. rare Space-Farmer) · <strong>45%</strong> High-Tier Rare Item NFT + <strong>+15% Telemetry Pity</strong></td>
+              <td><span class="lang-en"><strong>55%</strong> V2 Actor (incl. rare Space-Farmer) · <strong>45%</strong> High-Tier Rare Item NFT + <strong>+15% Telemetry Pity</strong></span><span class="lang-fr"><strong>55 %</strong> Acteur V2 (incl. Space-Farmer rare) · <strong>45 %</strong> Objet Rare NFT haut palier + <strong>+15 % Pity Télémétrie</strong></span><span class="lang-zh"><strong>55%</strong> V2 角色 NFT（含稀有太空农夫）· <strong>45%</strong> 高阶稀有装备 NFT + <strong>+15% 遥测保底</strong></span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="formula">
+        <div class="lang-en">
 Dynamic Anti-Dilution Difficulty:  D_dyn = 1 + max(0, floor((Current_V2_Supply − 2712) / 250)) × 0.15<br/>
 Expedition Gear Collection (104 NFTs, independent collection under official DID):<br/>• Epic (+35% Crew Yield): 2 designs × 2 editions = 4 NFTs (Quantum Seed Vault, Helios Core Reactor)<br/>• Rare (+25% Crew Yield): 5 designs × 4 editions = 20 NFTs<br/>• Common (+15% Crew Yield): 8 designs × 10 editions = 80 NFTs<br/>Auto-equipped in Chapter 1 (max 1 per Full Set, highest bonus first) · Optional Expedition Burn Boost: +15% Common / +25% Rare / +35% Epic (capped at +50%)<br/>
 Telemetry Pity:                    Stacks after every non-Actor result until a V2 Actor NFT is minted, then resets to 0%.
+        </div>
+        <div class="lang-fr">
+Difficulté dynamique anti-dilution : D_dyn = 1 + max(0, floor((Current_V2_Supply − 2712) / 250)) × 0,15<br/>
+Collection Expedition Gear (104 NFTs, collection indépendante sous le DID officiel) :<br/>• Épique (+35 % rendement équipage) : 2 designs × 2 éditions = 4 NFTs (Quantum Seed Vault, Helios Core Reactor)<br/>• Rare (+25 % rendement équipage) : 5 designs × 4 éditions = 20 NFTs<br/>• Commun (+15 % rendement équipage) : 8 designs × 10 éditions = 80 NFTs<br/>Auto-équipé au Chapitre 1 (max 1 par Full Set, meilleur bonus d'abord) · Boost Burn Expédition optionnel : +15 % Commun / +25 % Rare / +35 % Épique (plafonné à +50 %)<br/>
+Pity Télémétrie :                    S'accumule après chaque résultat non-Acteur jusqu'au mint d'un NFT Acteur V2, puis repart à 0 %.
+        </div>
+        <div class="lang-zh">
+动态防稀释难度：  D_dyn = 1 + max(0, floor((Current_V2_Supply − 2712) / 250)) × 0.15<br/>
+远征装备系列（Expedition Gear，共 104 枚 NFT，官方 DID 下的独立系列）：<br/>• 史诗级 Epic（+35% 船员产出）：2 款设计 × 2 份 = 4 枚 NFT（Quantum Seed Vault 量子种子库、Helios Core Reactor 赫利俄斯核心反应堆）<br/>• 稀有级 Rare（+25% 船员产出）：5 款设计 × 4 份 = 20 枚 NFT<br/>• 普通级 Common（+15% 船员产出）：8 款设计 × 10 份 = 80 枚 NFT<br/>第 1 章自动装备（每组完整套装最多装备 1 件，优先匹配最高加成） · 可选远征销毁增幅：普通 +15% / 稀有 +25% / 史诗 +35%（上限 +50%）<br/>
+遥测保底（Telemetry Pity）：每次未开出 V2 角色 NFT 均会累加概率，直至成功铸造出 V2 角色 NFT 后重置为 0%。
+        </div>
       </div>
     </section>
 
     <!-- SECTION 9 -->
     <section id="s9" class="wp-section">
-      <div class="sec-kicker">09 · <span class="lang-en">Verification</span><span class="lang-fr">Transparence</span></div>
+      <div class="sec-kicker">09 · <span class="lang-en">Verification</span><span class="lang-fr">Transparence</span><span class="lang-zh">链上验证</span></div>
       <h2>
         <span class="lang-en">Security & Public On-Chain Addresses</span>
         <span class="lang-fr">Sécurité & Preuves On-Chain Vérifiables</span>
+        <span class="lang-zh">安全保障与公开链上地址</span>
       </h2>
       <p>
         <span class="lang-en">Every critical element of Farmers Universe can be independently audited on the Chia blockchain and public repositories:</span>
         <span class="lang-fr">Chaque brique critique de Farmers Universe est vérifiable publiquement et indépendamment sur la blockchain Chia :</span>
+        <span class="lang-zh">Farmers Universe 的每一项核心环节均可在 Chia 区块链及公开代码库中进行独立审计与核验：</span>
       </p>
       <ul class="clean">
-        <li><strong><span class="lang-en">Official V2 Minter DID:</span><span class="lang-fr">DID Minter officiel V2 :</span></strong> <code>did:chia1wajl7rpt2frjvkrvf4tcuqswa9tzlu4lfmk60akwakx9mtgjlkwqa27ke7</code></li>
-        <li><strong><span class="lang-en">Official Chia Burn Address:</span><span class="lang-fr">Adresse officielle de burn Chia :</span></strong> <code>xch1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqm6ks6e8mvy</code></li>
-        <li><strong><span class="lang-en">Public V2 Distributor Treasury:</span><span class="lang-fr">Trésorerie distributeur publique V2 :</span></strong> <code>xch1xhljmqtfu22yydh8wk777hmg0xwf734n9ms32rkek29t75mr3kxs54ccms</code></li>
-        <li><strong><span class="lang-en">Public Frozen V1 Whitelist (14,204 NFTs):</span><span class="lang-fr">Whitelist publique figée (14 204 NFTs) :</span></strong> <a href="https://farmersuniverse.com/farmers_universe_V1_whitelist.json" target="_blank" rel="noreferrer"><code>farmersuniverse.com/farmers_universe_V1_whitelist.json</code></a></li>
-        <li><strong><span class="lang-en">Live Activity Explorer:</span><span class="lang-fr">Explorateur d'activité en direct :</span></strong> <span class="lang-en">Real-time tracking of every V1 NFT burned and every V2 NFT distributed on <code>farmersuniverse.com</code>.</span><span class="lang-fr">Suivi temps réel de chaque NFT V1 brûlé et de chaque NFT V2 distribué sur <code>farmersuniverse.com</code>.</span></li>
+        <li><strong><span class="lang-en">Official V2 Minter DID:</span><span class="lang-fr">DID Minter officiel V2 :</span><span class="lang-zh">官方 V2 铸造 DID：</span></strong> <code>did:chia1wajl7rpt2frjvkrvf4tcuqswa9tzlu4lfmk60akwakx9mtgjlkwqa27ke7</code></li>
+        <li><strong><span class="lang-en">Official Chia Burn Address:</span><span class="lang-fr">Adresse officielle de burn Chia :</span><span class="lang-zh">Chia 官方销毁地址：</span></strong> <code>xch1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqm6ks6e8mvy</code></li>
+        <li><strong><span class="lang-en">Public V2 Distributor Treasury:</span><span class="lang-fr">Trésorerie distributeur publique V2 :</span><span class="lang-zh">公开 V2 分发国库地址：</span></strong> <code>xch1xhljmqtfu22yydh8wk777hmg0xwf734n9ms32rkek29t75mr3kxs54ccms</code></li>
+        <li><strong><span class="lang-en">Public Frozen V1 Whitelist (14,204 NFTs):</span><span class="lang-fr">Whitelist publique figée (14 204 NFTs) :</span><span class="lang-zh">公开冻结的 V1 白名单（14,204 枚 NFT）：</span></strong> <a href="https://farmersuniverse.com/farmers_universe_V1_whitelist.json" target="_blank" rel="noreferrer"><code>farmersuniverse.com/farmers_universe_V1_whitelist.json</code></a></li>
+        <li><strong><span class="lang-en">Live Activity Explorer:</span><span class="lang-fr">Explorateur d'activité en direct :</span><span class="lang-zh">实时动态浏览器：</span></strong> <span class="lang-en">Real-time tracking of every V1 NFT burned and every V2 NFT distributed on <code>farmersuniverse.com</code>.</span><span class="lang-fr">Suivi temps réel de chaque NFT V1 brûlé et de chaque NFT V2 distribué sur <code>farmersuniverse.com</code>.</span><span class="lang-zh">在 <code>farmersuniverse.com</code> 实时追踪每一枚已销毁的 V1 NFT 与每一枚已分发的 V2 NFT。</span></li>
       </ul>
     </section>
 
     <!-- SECTION 10 -->
     <section id="s10" class="wp-section">
-      <div class="sec-kicker">10 · <span class="lang-en">Execution</span><span class="lang-fr">Feuille de route</span></div>
+      <div class="sec-kicker">10 · <span class="lang-en">Execution</span><span class="lang-fr">Feuille de route</span><span class="lang-zh">执行进度</span></div>
       <h2>
         <span class="lang-en">Implementation Roadmap</span>
         <span class="lang-fr">Feuille de Route de Déploiement</span>
+        <span class="lang-zh">实施路线图</span>
       </h2>
       <div class="roadmap">
         <div class="rm-step">
-          <span class="rm-tag tag-done">LIVE · ✅</span>
+          <span class="rm-tag tag-done"><span class="lang-en">LIVE · ✅</span><span class="lang-fr">EN LIGNE · ✅</span><span class="lang-zh">已上线 · ✅</span></span>
           <div>
-            <strong><span class="lang-en">Foundation — Migration & Live Explorer</span><span class="lang-fr">Socle — Burn-to-Mint & Explorateur Live</span></strong>
+            <strong><span class="lang-en">Foundation — Migration & Live Explorer</span><span class="lang-fr">Socle — Burn-to-Mint & Explorateur Live</span><span class="lang-zh">基础设施 —— 迁移系统与实时浏览器</span></strong>
             <p style="margin:4px 0 0;font-size:0.9rem;">
               <span class="lang-en">Frozen anti-rugpull V1 + XPLOTS whitelist (14,204 NFTs), atomic CHIP-0002 Burn-to-Mint Offers with Sage Wallet, 4-point Astro-Plot conversion, live V1/V2 Explorer, 10% perpetual royalties configured, and Wave 2 ("2nd Rescue") expansion minting.</span>
               <span class="lang-fr">Whitelist anti-rugpull V1 + XPLOTS figée (14 204 NFTs), swaps atomiques CHIP-0002 avec Sage Wallet, règle 4 points Astro-Plot, Explorateur live, 10 % de royalties perpétuelles configurées et minting de la 2e vague (« 2nd Rescue »).</span>
+              <span class="lang-zh">冻结反 Rugpull 的 V1 + XPLOTS 白名单（14,204 枚 NFT）、基于 Sage Wallet 的 CHIP-0002 原子销毁铸造（Burn-to-Mint）Offers、星际农田（Astro-Plot）4 积分兑换规则、V1/V2 实时浏览器、10% 永久版税配置，以及第 2 批救援（"2nd Rescue"）扩展铸造。</span>
             </p>
           </div>
         </div>
         <div class="rm-step">
-          <span class="rm-tag tag-next">PHASE 1 · NEXT</span>
+          <span class="rm-tag tag-next"><span class="lang-en">PHASE 1 · NEXT</span><span class="lang-fr">PHASE 1 · SUIVANT</span><span class="lang-zh">第一阶段 · 即将开启</span></span>
           <div>
-            <strong><span class="lang-en">Chapter 1 — 30-Day Orbital Expedition (Off-Chain Soft-Staking)</span><span class="lang-fr">Chapitre 1 — Expédition Orbitale 30 jours (Off-Chain Soft-Staking)</span></strong>
+            <strong><span class="lang-en">Chapter 1 — 30-Day Orbital Expedition (Off-Chain Soft-Staking)</span><span class="lang-fr">Chapitre 1 — Expédition Orbitale 30 jours (Off-Chain Soft-Staking)</span><span class="lang-zh">第 1 章 —— 30 天轨道远征（链下软质押）</span></strong>
             <p style="margin:4px 0 0;font-size:0.9rem;">
               <span class="lang-en">Signed Sage Wallet registration, daily Chia block-hash weather (00:00 UTC), random daily snapshots with 24h anti-lending cooldown, full fleet dashboard (Hull Condition, 3 Postures, 7-day Silos, Quick Repairs, 1,000 $CRED/day fixed pool, Exploration Pity & live leaderboard).</span>
               <span class="lang-fr">Inscription signée Sage Wallet, météo quotidienne (00:00 UTC), snapshots aléatoires avec cooldown 24h anti-prêt, tableau de bord complet de la ferme (Jauge d'État, 3 Postures, Silos 7j, Réparation rapide, enveloppe fixe 1 000 $CRED/j, Pity Exploration et classement live).</span>
+              <span class="lang-zh">Sage Wallet 签名注册、每日 Chia 区块哈希天气（00:00 UTC）、带 24 小时防借贷冷却的每日随机快照、完整舰队仪表盘（船体状态、3 大战术姿态、7 天储存仓、快速维修、每日 1,000 $CRED 固定奖池、探索保底及实时排行榜）。</span>
             </p>
           </div>
         </div>
         <div class="rm-step">
-          <span class="rm-tag tag-future">PHASE 2</span>
+          <span class="rm-tag tag-future"><span class="lang-en">PHASE 2</span><span class="lang-fr">PHASE 2</span><span class="lang-zh">第二阶段</span></span>
           <div>
-            <strong><span class="lang-en">On-Chain CATs, Claims, Burn-to-Credit & Rescue Expeditions</span><span class="lang-fr">CATs On-Chain, Claims, Burn-to-Credit & Expéditions de Sauvetage</span></strong>
+            <strong><span class="lang-en">On-Chain CATs, Claims, Burn-to-Credit & Rescue Expeditions</span><span class="lang-fr">CATs On-Chain, Claims, Burn-to-Credit & Expéditions de Sauvetage</span><span class="lang-zh">链上 CAT 代币、领取（Claim）、销毁入账与救援远征</span></strong>
             <p style="margin:4px 0 0;font-size:0.9rem;">
               <span class="lang-en">Issuance of $CRED, $ENG, $BIO CATs and Rare Item NFTs; on-demand Claims (0% tax on $CRED, degressive $XCH tax on $ENG/$BIO); trustless Burn-to-Credit re-entry; Rank 1 & Rank 2 Rescue Expeditions with dynamic difficulty and automatic Chapter halving.</span>
               <span class="lang-fr">Émission des 3 CATs ($CRED, $ENG, $BIO) et de la collection des Objets Rares NFTs ; module de Claims à la demande (0 % sur $CRED, taxe $XCH dégressive sur $ENG/$BIO) ; Burn-to-Credit trustless ; Expéditions Rang 1 & Rang 2 avec difficulté dynamique et halving automatique à chaque nouveau Chapitre.</span>
+              <span class="lang-zh">发行 $CRED、$ENG、$BIO 三种 CAT 代币及稀有远征装备 NFT；按需链上领取（$CRED 0% 项目税，$ENG/$BIO 递减 $XCH 税）；去信任化销毁入账（Burn-to-Credit）回流机制；支持动态难度与自动章节减半的 1 级与 2 级救援远征。</span>
             </p>
           </div>
         </div>
@@ -1326,20 +1392,48 @@ Telemetry Pity:                    Stacks after every non-Actor result until a V
     </section>
 
     <footer>
-      <strong>Farmers Universe</strong> · Official Whitepaper v1.1 · Updated December 2026 · Built for the Chia Network community<br/>
+      <span class="lang-en"><strong>Farmers Universe</strong> · Official Whitepaper v1.1 · Updated December 2026 · Built for the Chia Network community</span>
+      <span class="lang-fr"><strong>Farmers Universe</strong> · Whitepaper Officiel v1.1 · Mis à jour en décembre 2026 · Conçu pour la communauté Chia Network</span>
+      <span class="lang-zh"><strong>Farmers Universe</strong> · 官方白皮书 v1.1 · 2026 年 12 月更新 · 为 Chia Network 社区打造</span><br/>
       <span class="lang-en">Website: <a href="https://farmersuniverse.com">farmersuniverse.com</a> · Contact: contact@farmersuniverse.com</span>
       <span class="lang-fr">Site officiel : <a href="https://farmersuniverse.com">farmersuniverse.com</a> · Contact : contact@farmersuniverse.com</span>
+      <span class="lang-zh">官方网站：<a href="https://farmersuniverse.com">farmersuniverse.com</a> · 联系邮箱：contact@farmersuniverse.com</span>
     </footer>
   </main>
 
   <script>
+    function normalizeLang(lang) {
+      const l = String(lang || '').trim().toLowerCase();
+      if (l === 'fr' || l.startsWith('fr-')) return 'fr';
+      if (l === 'zh' || l === 'zh-cn' || l === 'zh-hans' || l.startsWith('zh')) return 'zh';
+      return 'en';
+    }
+
     function setLang(lang) {
-      const normalized = lang === 'fr' ? 'fr' : 'en';
+      const normalized = normalizeLang(lang);
       document.body.setAttribute('data-lang', normalized);
-      document.documentElement.setAttribute('lang', normalized);
+      document.documentElement.setAttribute('lang', normalized === 'zh' ? 'zh-CN' : normalized);
       document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
       document.getElementById('btn-fr').classList.toggle('active', normalized === 'fr');
-      try { localStorage.setItem('fu_wp_lang', normalized); } catch (e) {}
+      document.getElementById('btn-zh').classList.toggle('active', normalized === 'zh');
+
+      const titles = {
+        en: 'Farmers Universe — Official Whitepaper v1.1',
+        fr: 'Farmers Universe — Whitepaper Officiel v1.1',
+        zh: 'Farmers Universe — 官方白皮书 v1.1'
+      };
+      document.title = titles[normalized] || titles.en;
+
+      const backHref = normalized === 'en' ? 'https://farmersuniverse.com' : ('https://farmersuniverse.com/?lang=' + normalized);
+      const backApp = document.getElementById('btn-back-app');
+      const brandLink = document.getElementById('brand-home-link');
+      if (backApp) backApp.setAttribute('href', backHref);
+      if (brandLink) brandLink.setAttribute('href', backHref);
+
+      try {
+        localStorage.setItem('fu_wp_lang', normalized);
+        localStorage.setItem('fu-lang', normalized);
+      } catch (e) {}
     }
 
     function toggleTheme() {
@@ -1359,8 +1453,14 @@ Telemetry Pity:                    Stacks after every non-Actor result until a V
     (function init() {
       const params = new URLSearchParams(window.location.search);
       const qLang = params.get('lang');
-      const savedLang = (() => { try { return localStorage.getItem('fu_wp_lang'); } catch (e) { return null; } })();
-      setLang(qLang || savedLang || 'en');
+      const savedLang = (() => {
+        try {
+          return localStorage.getItem('fu_wp_lang') || localStorage.getItem('fu-lang');
+        } catch (e) { return null; }
+      })();
+      const navLang = (navigator.language || '').toLowerCase();
+      const browserLang = navLang.startsWith('zh') ? 'zh' : (navLang.startsWith('fr') ? 'fr' : 'en');
+      setLang(qLang || savedLang || browserLang);
       const savedTheme = (() => { try { return localStorage.getItem('fu_wp_theme'); } catch (e) { return null; } })();
       if (savedTheme === 'dark') document.documentElement.classList.add('dark');
     })();

@@ -21,6 +21,7 @@ import {
   OFFICIAL_V2_DID,
   resolveAssetImage,
 } from "../lib/config.js";
+import { useI18n } from "../lib/i18n.jsx";
 
 const CATEGORY_META = {
   astro_plot: {
@@ -68,19 +69,19 @@ function formatShortId(id, head = 10, tail = 6) {
   return `${id.slice(0, head)}…${id.slice(-tail)}`;
 }
 
-function formatTimeAgo(epochSec, nowSec) {
+function formatTimeAgo(epochSec, nowSec, isZh = false) {
   if (!epochSec) return "—";
   const diff = Math.max(0, nowSec - Number(epochSec));
-  if (diff < 60) return `${diff}s ago`;
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  return `${Math.floor(diff / 86400)}d ago`;
+  if (diff < 60) return isZh ? `${diff}秒前` : `${diff}s ago`;
+  if (diff < 3600) return isZh ? `${Math.floor(diff / 60)}分钟前` : `${Math.floor(diff / 60)}m ago`;
+  if (diff < 86400) return isZh ? `${Math.floor(diff / 3600)}小时前` : `${Math.floor(diff / 3600)}h ago`;
+  return isZh ? `${Math.floor(diff / 86400)}天前` : `${Math.floor(diff / 86400)}d ago`;
 }
 
-function formatDateTime(epochSec) {
+function formatDateTime(epochSec, isZh = false) {
   if (!epochSec) return "";
   try {
-    return new Date(Number(epochSec) * 1000).toLocaleString(undefined, {
+    return new Date(Number(epochSec) * 1000).toLocaleString(isZh ? "zh-CN" : undefined, {
       month: "short",
       day: "numeric",
       hour: "2-digit",
@@ -109,6 +110,7 @@ function txExplorerUrl(txId) {
 }
 
 export default function ExplorerTab({ nowSec, onCopy }) {
+  const { isZh, tr } = useI18n();
   const [activity, setActivity] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -226,6 +228,21 @@ export default function ExplorerTab({ nowSec, onCopy }) {
     total_available: 0,
   };
 
+  const displayError = useMemo(() => {
+    if (!error) return "";
+    const statusMatch = /^Failed to load explorer data \((\d+)\)$/.exec(error);
+    if (statusMatch) {
+      return tr(
+        `Failed to load explorer data (${statusMatch[1]})`,
+        `加载浏览器数据失败 (${statusMatch[1]})`
+      );
+    }
+    if (error === "Unable to load live activity.") {
+      return tr("Unable to load live activity.", "无法加载实时动态。");
+    }
+    return error;
+  }, [error, tr]);
+
   return (
     <section className="space-y-5 sm:space-y-6">
       {/* Header Bar */}
@@ -234,11 +251,13 @@ export default function ExplorerTab({ nowSec, onCopy }) {
           <div className="min-w-0">
             <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Activity className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-              <span>Farmers Universe V1 ↔ V2 Explorer</span>
+              <span>{tr("Farmers Universe V1 ↔ V2 Explorer", "Farmers Universe V1 ↔ V2 浏览器")}</span>
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Live Chia Mainnet tracker for in-progress swaps, distributed V2 NFTs, and permanently
-              burned V1 assets. Auto-refreshes every 15s.
+              {tr(
+                "Live Chia Mainnet tracker for in-progress swaps, distributed V2 NFTs, and permanently burned V1 assets. Auto-refreshes every 15s.",
+                "实时追踪 Chia 主网上进行中的兑换、已分发的 V2 NFT 以及已永久销毁的 V1 资产。每 15 秒自动刷新。"
+              )}
             </p>
           </div>
 
@@ -250,7 +269,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 dark:border-emerald-500/30 dark:text-emerald-300 text-xs font-semibold transition"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              V2 Collection on MintGarden
+              {tr("V2 Collection on MintGarden", "在 MintGarden 查看 V2 系列")}
               <ExternalLink className="w-3 h-3" />
             </a>
             <a
@@ -260,7 +279,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-800 dark:bg-amber-500/10 dark:hover:bg-amber-500/20 dark:border-amber-500/30 dark:text-amber-300 text-xs font-semibold transition"
             >
               <Flame className="w-3.5 h-3.5" />
-              Burn Address
+              {tr("Burn Address", "销毁地址")}
               <ExternalLink className="w-3 h-3" />
             </a>
             <button
@@ -269,7 +288,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-slate-200 text-xs font-semibold transition disabled:opacity-50 touch-manipulation"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
-              Refresh
+              {tr("Refresh", "刷新")}
             </button>
           </div>
         </div>
@@ -278,7 +297,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           <div className="rounded-2xl bg-sky-50/80 border border-sky-200/80 dark:bg-space-950/80 dark:border-sky-500/25 p-3.5 space-y-1">
             <div className="flex items-center justify-between text-[11px] font-semibold text-sky-700 dark:text-sky-300">
-              <span>In Progress</span>
+              <span>{tr("In Progress", "进行中")}</span>
               {summary.in_progress > 0 && (
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
@@ -290,43 +309,46 @@ export default function ExplorerTab({ nowSec, onCopy }) {
               {loading ? "…" : summary.in_progress}
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              {summary.pending_confirmations} confirming · {summary.active_reservations} reserved
+              {tr(
+                `${summary.pending_confirmations} confirming · ${summary.active_reservations} reserved`,
+                `${summary.pending_confirmations} 确认中 · ${summary.active_reservations} 已预留`
+              )}
             </div>
           </div>
 
           <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200/80 dark:bg-space-950/80 dark:border-emerald-500/25 p-3.5 space-y-1">
             <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-              V2 Distributed
+              {tr("V2 Distributed", "已分发 V2")}
             </div>
             <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-400">
               {loading ? "…" : summary.total_distributed.toLocaleString()}
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              Confirmed on Chia Mainnet
+              {tr("Confirmed on Chia Mainnet", "已在 Chia 主网确认")}
             </div>
           </div>
 
           <div className="rounded-2xl bg-orange-50/80 border border-orange-200/80 dark:bg-space-950/80 dark:border-amber-500/25 p-3.5 space-y-1">
             <div className="text-[11px] font-semibold text-orange-700 dark:text-amber-300">
-              V1 Permanently Burned
+              {tr("V1 Permanently Burned", "已永久销毁 V1")}
             </div>
             <div className="text-2xl font-black font-mono text-orange-600 dark:text-amber-400">
               {loading ? "…" : summary.total_burned.toLocaleString()}
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              Sent to official burn address
+              {tr("Sent to official burn address", "已发送至官方销毁地址")}
             </div>
           </div>
 
           <div className="rounded-2xl bg-violet-50/80 border border-violet-200/80 dark:bg-space-950/80 dark:border-violet-500/25 p-3.5 space-y-1">
             <div className="text-[11px] font-semibold text-violet-700 dark:text-violet-300">
-              V2 Available Stock
+              {tr("V2 Available Stock", "可用 V2 库存")}
             </div>
             <div className="text-2xl font-black font-mono text-violet-700 dark:text-violet-300">
               {loading ? "…" : summary.total_available.toLocaleString()}
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              Ready for instant Burn-to-Mint
+              {tr("Ready for instant Burn-to-Mint", "支持即时销毁铸造 (Burn-to-Mint)")}
             </div>
           </div>
         </div>
@@ -337,17 +359,17 @@ export default function ExplorerTab({ nowSec, onCopy }) {
             {[
               {
                 key: "swaps",
-                label: "Live Swaps",
+                label: tr("Live Swaps", "实时兑换"),
                 count: filteredPending.length + filteredDistributed.length,
               },
               {
                 key: "distributed",
-                label: "Distributed V2",
+                label: tr("Distributed V2", "已分发 V2"),
                 count: filteredDistributed.length,
               },
               {
                 key: "burned",
-                label: "Burned V1",
+                label: tr("Burned V1", "已销毁 V1"),
                 count: filteredBurned.length,
               },
             ].map((tab) => (
@@ -374,7 +396,10 @@ export default function ExplorerTab({ nowSec, onCopy }) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search NFT name, nft1..., launcher ID, or TX..."
+              placeholder={tr(
+                "Search NFT name, nft1..., launcher ID, or TX...",
+                "搜索 NFT 名称、nft1...、Launcher ID 或交易哈希 (TX)..."
+              )}
               className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:bg-white dark:bg-space-950 dark:border-white/10 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-400 transition"
             />
           </div>
@@ -383,7 +408,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
         {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
           {[
-            { key: "all", label: "All Categories" },
+            { key: "all", label: tr("All Categories", "全部分类") },
             { key: "astro_plot", label: "Astro-Plot V2" },
             { key: "astro_rover", label: "Astro-Rover V2" },
             { key: "capsule", label: "Escape Capsule V2" },
@@ -403,9 +428,9 @@ export default function ExplorerTab({ nowSec, onCopy }) {
           ))}
         </div>
 
-        {error && (
+        {displayError && (
           <div className="rounded-xl p-3 text-xs border bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/40 dark:text-rose-200">
-            {error}
+            {displayError}
           </div>
         )}
       </div>
@@ -418,7 +443,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Clock className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-                <span>Transactions in Progress</span>
+                <span>{tr("Transactions in Progress", "进行中的交易")}</span>
                 <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300">
                   {filteredPending.length}
                 </span>
@@ -427,8 +452,10 @@ export default function ExplorerTab({ nowSec, onCopy }) {
 
             {filteredPending.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-200 dark:border-white/10 p-5 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                No active reservations or pending transactions right now. New Burn-to-Mint swaps
-                appear here immediately with live status.
+                {tr(
+                  "No active reservations or pending transactions right now. New Burn-to-Mint swaps appear here immediately with live status.",
+                  "当前没有活跃预留或待确认交易。新的销毁铸造 (Burn-to-Mint) 兑换会在此实时显示。"
+                )}
               </div>
             ) : (
               <div className="space-y-3">
@@ -459,12 +486,15 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                               {isPendingTx ? (
                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40">
                                   <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                                  Confirming on Chia Mainnet
+                                  {tr("Confirming on Chia Mainnet", "Chia 主网确认中")}
                                 </span>
                               ) : (
                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-300 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/40">
                                   <Clock className="w-3 h-3" />
-                                  Reserved · {formatCountdown(secsLeft)}
+                                  {tr(
+                                    `Reserved · ${formatCountdown(secsLeft)}`,
+                                    `已预留 · ${formatCountdown(secsLeft)}`
+                                  )}
                                 </span>
                               )}
                               <span
@@ -481,7 +511,10 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                             <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                               <span className="inline-flex items-center gap-1 font-semibold text-orange-600 dark:text-amber-400">
                                 <Flame className="w-3 h-3" />
-                                {item.inputs_count} V1 NFT{item.inputs_count > 1 ? "s" : ""}
+                                {tr(
+                                  `${item.inputs_count} V1 NFT${item.inputs_count > 1 ? "s" : ""}`,
+                                  `${item.inputs_count} 个 V1 NFT`
+                                )}
                               </span>
                               <ArrowRight className="w-3 h-3" />
                               <a
@@ -516,7 +549,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                               <button
                                 onClick={() => handleCopy(item.tx_id)}
                                 className="p-0.5 hover:text-emerald-600 dark:hover:text-emerald-400"
-                                title="Copy TX ID"
+                                title={tr("Copy TX ID", "复制交易 ID")}
                               >
                                 <Copy className="w-3 h-3" />
                               </button>
@@ -528,7 +561,12 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                               onClick={() => toggleExpand(`pending_${item.launcher_id}`)}
                               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-300 transition"
                             >
-                              {expanded ? "Hide V1 Inputs" : `Show ${item.inputs.length} V1 Inputs`}
+                              {expanded
+                                ? tr("Hide V1 Inputs", "隐藏 V1 输入")
+                                : tr(
+                                    `Show ${item.inputs.length} V1 Inputs`,
+                                    `查看 ${item.inputs.length} 个 V1 输入`
+                                  )}
                               {expanded ? (
                                 <ChevronUp className="w-3.5 h-3.5" />
                               ) : (
@@ -574,7 +612,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Confirmed Burn-to-Mint Swaps</span>
+                <span>{tr("Confirmed Burn-to-Mint Swaps", "已确认的销毁铸造兑换")}</span>
                 <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
                   {filteredDistributed.length}
                 </span>
@@ -583,11 +621,11 @@ export default function ExplorerTab({ nowSec, onCopy }) {
 
             {loading ? (
               <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                Loading on-chain swaps…
+                {tr("Loading on-chain swaps…", "正在加载链上兑换记录…")}
               </div>
             ) : filteredDistributed.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-200 dark:border-white/10 p-6 text-center text-sm text-slate-500 dark:text-slate-400">
-                No confirmed swaps match the current filter.
+                {tr("No confirmed swaps match the current filter.", "没有符合当前筛选条件的已确认兑换。")}
               </div>
             ) : (
               <div className="space-y-3">
@@ -621,7 +659,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30">
                                 <CheckCircle2 className="w-3 h-3" />
-                                Confirmed
+                                {tr("Confirmed", "已确认")}
                               </span>
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${meta.badge}`}
@@ -631,10 +669,10 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                               {swap.swapped_at && (
                                 <span
                                   className="text-[11px] text-slate-500 dark:text-slate-400"
-                                  title={formatDateTime(swap.swapped_at)}
+                                  title={formatDateTime(swap.swapped_at, isZh)}
                                 >
-                                  {formatTimeAgo(swap.swapped_at, nowSec)} ·{" "}
-                                  {formatDateTime(swap.swapped_at)}
+                                  {formatTimeAgo(swap.swapped_at, nowSec, isZh)} ·{" "}
+                                  {formatDateTime(swap.swapped_at, isZh)}
                                 </span>
                               )}
                             </div>
@@ -652,7 +690,10 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                             <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                               <span className="inline-flex items-center gap-1 font-semibold text-orange-600 dark:text-amber-400">
                                 <Flame className="w-3 h-3" />
-                                {swap.inputs_count} V1 burned
+                                {tr(
+                                  `${swap.inputs_count} V1 burned`,
+                                  `已销毁 ${swap.inputs_count} 个 V1`
+                                )}
                               </span>
                               <ArrowRight className="w-3 h-3" />
                               <span className="font-mono">
@@ -661,11 +702,11 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                               <button
                                 onClick={() => handleCopy(swap.encoded_id)}
                                 className="hover:text-emerald-600 dark:hover:text-emerald-300"
-                                title="Copy V2 NFT ID"
+                                title={tr("Copy V2 NFT ID", "复制 V2 NFT ID")}
                               >
                                 {copiedId === swap.encoded_id ? (
                                   <span className="text-emerald-600 dark:text-emerald-400 font-sans font-semibold">
-                                    Copied
+                                    {tr("Copied", "已复制")}
                                   </span>
                                 ) : (
                                   <Copy className="w-3 h-3" />
@@ -696,7 +737,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                               <button
                                 onClick={() => handleCopy(swap.tx_id)}
                                 className="text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300"
-                                title="Copy TX ID"
+                                title={tr("Copy TX ID", "复制交易 ID")}
                               >
                                 <Copy className="w-3 h-3" />
                               </button>
@@ -711,8 +752,11 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                               <Flame className="w-3.5 h-3.5" />
                               <span>
                                 {expanded
-                                  ? "Hide Burned V1"
-                                  : `${swap.inputs.length} Burned V1`}
+                                  ? tr("Hide Burned V1", "隐藏已销毁 V1")
+                                  : tr(
+                                      `${swap.inputs.length} Burned V1`,
+                                      `${swap.inputs.length} 个已销毁 V1`
+                                    )}
                               </span>
                               {expanded ? (
                                 <ChevronUp className="w-3.5 h-3.5" />
@@ -728,7 +772,10 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                         <div className="pt-3 border-t border-slate-200/80 dark:border-white/10 space-y-2">
                           <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
                             <Flame className="w-3.5 h-3.5 text-orange-500 dark:text-amber-400" />
-                            Burned V1 NFTs sent to official burn address:
+                            {tr(
+                              "Burned V1 NFTs sent to official burn address:",
+                              "已发送至官方销毁地址的 V1 NFT："
+                            )}
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                             {swap.inputs.map((inp) => (
@@ -780,7 +827,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Rocket className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <span>Distributed V2 Orbital NFTs</span>
+              <span>{tr("Distributed V2 Orbital NFTs", "已分发的 V2 轨道 NFT")}</span>
               <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
                 {filteredDistributed.length}
               </span>
@@ -789,7 +836,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
 
           {filteredDistributed.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 dark:border-white/10 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-              No distributed V2 NFTs match your filter yet.
+              {tr("No distributed V2 NFTs match your filter yet.", "暂无符合筛选条件的已分发 V2 NFT。")}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -820,7 +867,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                       </span>
                       <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600/90 text-white shadow">
                         <CheckCircle2 className="w-3 h-3" />
-                        Claimed
+                        {tr("Claimed", "已领取")}
                       </span>
                     </a>
 
@@ -834,7 +881,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                           <button
                             onClick={() => handleCopy(nft.encoded_id)}
                             className="shrink-0 hover:text-emerald-600 dark:hover:text-emerald-300"
-                            title="Copy nft1 ID"
+                            title={tr("Copy nft1 ID", "复制 nft1 ID")}
                           >
                             <Copy className="w-3 h-3" />
                           </button>
@@ -842,9 +889,12 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between pt-1">
                           <span className="inline-flex items-center gap-1 text-orange-600 dark:text-amber-400 font-semibold">
                             <Flame className="w-3 h-3" />
-                            {nft.inputs_count} V1 burned
+                            {tr(
+                              `${nft.inputs_count} V1 burned`,
+                              `已销毁 ${nft.inputs_count} 个 V1`
+                            )}
                           </span>
-                          <span>{formatTimeAgo(nft.swapped_at, nowSec)}</span>
+                          <span>{formatTimeAgo(nft.swapped_at, nowSec, isZh)}</span>
                         </div>
                       </div>
 
@@ -885,19 +935,19 @@ export default function ExplorerTab({ nowSec, onCopy }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Flame className="w-4 h-4 text-orange-500 dark:text-amber-400" />
-              <span>Permanently Burned V1 NFTs</span>
+              <span>{tr("Permanently Burned V1 NFTs", "已永久销毁的 V1 NFT")}</span>
               <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-orange-100 text-orange-800 dark:bg-amber-500/20 dark:text-amber-300">
                 {filteredBurned.length}
               </span>
             </h3>
             <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-              Burn target: {formatShortId(BURN_ADDRESS, 12, 8)}
+              {tr("Burn target:", "销毁目标地址：")} {formatShortId(BURN_ADDRESS, 12, 8)}
             </span>
           </div>
 
           {filteredBurned.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 dark:border-white/10 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-              No burned V1 NFTs match your filter yet.
+              {tr("No burned V1 NFTs match your filter yet.", "暂无符合筛选条件的已销毁 V1 NFT。")}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -921,11 +971,11 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                           </span>
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
                             <Flame className="w-2.5 h-2.5" />
-                            Burned
+                            {tr("Burned", "已销毁")}
                           </span>
                           {item.burned_at && (
                             <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                              {formatTimeAgo(item.burned_at, nowSec)}
+                              {formatTimeAgo(item.burned_at, nowSec, isZh)}
                             </span>
                           )}
                         </div>
@@ -947,7 +997,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                           <button
                             onClick={() => handleCopy(item.encoded_id || item.launcher_id)}
                             className="hover:text-emerald-600 dark:hover:text-emerald-300 shrink-0"
-                            title="Copy NFT ID"
+                            title={tr("Copy NFT ID", "复制 NFT ID")}
                           >
                             <Copy className="w-3 h-3" />
                           </button>
@@ -989,7 +1039,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
                           <Layers className="w-4 h-4 shrink-0 text-emerald-500" />
                         )}
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
-                          Forged →
+                          {tr("Forged →", "已铸造 →")}
                         </span>
                         <span className="font-semibold truncate">{item.target_v2_name}</span>
                         <ExternalLink className="w-3 h-3 shrink-0 opacity-60 ml-auto" />
