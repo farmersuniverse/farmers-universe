@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   ArrowRight,
@@ -118,6 +118,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedSwaps, setExpandedSwaps] = useState({});
   const [copiedId, setCopiedId] = useState("");
+  const lastFetchRef = useRef(0);
 
   const fetchActivity = useCallback(async (isManual = false) => {
     if (isManual) setRefreshing(true);
@@ -127,6 +128,7 @@ export default function ExplorerTab({ nowSec, onCopy }) {
       const d = await r.json();
       setActivity(d);
       setError("");
+      lastFetchRef.current = Date.now();
     } catch (err) {
       setError(err?.message || "Unable to load live activity.");
     } finally {
@@ -137,8 +139,20 @@ export default function ExplorerTab({ nowSec, onCopy }) {
 
   useEffect(() => {
     fetchActivity(false);
-    const id = setInterval(() => fetchActivity(false), 15000);
-    return () => clearInterval(id);
+    const id = setInterval(() => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      fetchActivity(false);
+    }, 60000);
+    const onVisibilityChange = () => {
+      if (!document.hidden && Date.now() - lastFetchRef.current >= 60000) {
+        fetchActivity(false);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [fetchActivity]);
 
   async function handleCopy(val) {
