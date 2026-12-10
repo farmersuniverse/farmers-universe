@@ -21,6 +21,9 @@ import {
   Gift,
   Copy,
   ExternalLink,
+  User,
+  Check,
+  X,
 } from "lucide-react";
 import { API_BASE_URL, resolveAssetImage } from "../lib/config.js";
 import { signCommanderMessage, takeOfferInSage } from "../lib/sageWallet.js";
@@ -147,6 +150,9 @@ export default function Chapter1Hub({
   const [bannerMsg, setBannerMsg] = useState(null);
   const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
   const [claimOffers, setClaimOffers] = useState({}); // { [voucherId]: { offer, expires_at, copied } }
+  const [profileEditorOpen, setProfileEditorOpen] = useState(false);
+  const [profileName, setProfileName] = useState("");
+  const [profileAvatarId, setProfileAvatarId] = useState("");
 
   useEffect(() => {
     const t = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
@@ -218,6 +224,21 @@ export default function Chapter1Hub({
       fetchPlayer(activeWallet);
     }
   }, [activeWallet, fetchPlayer]);
+
+  useEffect(() => {
+    if (playerData?.player) {
+      setProfileName(playerData.player.display_name || "");
+      setProfileAvatarId(playerData.player.avatar_nft_id || "");
+    } else {
+      setProfileName("");
+      setProfileAvatarId("");
+      setProfileEditorOpen(false);
+    }
+  }, [
+    playerData?.wallet_address,
+    playerData?.player?.display_name,
+    playerData?.player?.avatar_nft_id,
+  ]);
 
   async function requestSignedNonce(action) {
     if (!walletConnected || !walletAddress) {
@@ -330,6 +351,45 @@ export default function Chapter1Hub({
       await fetchPlayer(walletAddress);
     } catch (err) {
       setBannerMsg({ type: "error", text: err?.message || "Quick Repair cancelled or failed." });
+    } finally {
+      setBusyAction("");
+    }
+  }
+
+  async function handleSaveProfile(e) {
+    e.preventDefault();
+    if (!playerData?.registered) {
+      setBannerMsg({ type: "error", text: "Register your Commander wallet first before customizing your profile." });
+      return;
+    }
+    setBusyAction("profile");
+    setBannerMsg(null);
+    try {
+      const { nonce, signature, pubkey } = await requestSignedNonce("profile");
+      const resp = await fetch(`${API_BASE_URL}/api/chapter/profile`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          wallet_address: walletAddress,
+          display_name: profileName.trim() || null,
+          avatar_nft_id: profileAvatarId || null,
+          nonce,
+          signature,
+          pubkey,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "Failed to update Commander profile.");
+      setBannerMsg({
+        type: "success",
+        text: data?.profile?.display_name
+          ? `Commander profile updated! You now appear as "${data.profile.display_name}" on the leaderboard.`
+          : "Commander profile updated!",
+      });
+      setProfileEditorOpen(false);
+      await Promise.all([fetchPublicData(), fetchPlayer(walletAddress, true)]);
+    } catch (err) {
+      setBannerMsg({ type: "error", text: err?.message || "Profile update cancelled or failed." });
     } finally {
       setBusyAction("");
     }
@@ -938,6 +998,175 @@ export default function Chapter1Hub({
           {/* Player Fleet, Hull Condition, Silos & 3 Postures (when wallet selected) */}
           {activeWallet && /^xch1[0-9a-z]{58}$/.test(activeWallet) && playerData && (
             <div className="space-y-5">
+              {/* Commander Profile (Display Name & Owned NFT Avatar) */}
+              {playerData.registered && (
+                <div className="rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white/90 dark:border-white/10 dark:bg-space-900/80 p-5 sm:p-6 space-y-4 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      {playerData.player?.avatar_uri ? (
+                        <img
+                          src={resolveAssetImage(playerData.player.avatar_uri)}
+                          alt={playerData.player?.display_name || "Commander Avatar"}
+                          className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-emerald-400/70 shadow-sm shrink-0 bg-slate-100 dark:bg-space-950"
+                        />
+                      ) : (
+                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-700 dark:text-emerald-300 shrink-0">
+                          <User className="w-6 h-6" />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                          Commander Profile
+                        </div>
+                        <div className="text-base sm:text-lg font-black text-slate-900 dark:text-white truncate">
+                          {playerData.player?.display_name || "Unnamed Commander"}
+                        </div>
+                        <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                          {activeWallet.slice(0, 12)}...{activeWallet.slice(-8)}
+                        </div>
+                      </div>
+                    </div>
+
+                    {walletConnected && walletAddress?.toLowerCase() === activeWallet && (
+                      <button
+                        type="button"
+                        onClick={() => setProfileEditorOpen((prev) => !prev)}
+                        className="px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-200 text-xs font-bold transition touch-manipulation"
+                      >
+                        {profileEditorOpen ? "Close Editor" : "Customize Name & Avatar"}
+                      </button>
+                    )}
+                  </div>
+
+                  {profileEditorOpen && walletConnected && walletAddress?.toLowerCase() === activeWallet && (
+                    <form
+                      onSubmit={handleSaveProfile}
+                      className="pt-4 border-t border-slate-200/80 dark:border-white/10 space-y-4"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                            Commander Name (public on Leaderboard)
+                          </label>
+                          <span className="text-[11px] font-mono text-slate-400">
+                            {profileName.trim().length}/24
+                          </span>
+                        </div>
+                        <div className="relative">
+                          <input
+                            type="text"
+                            maxLength={24}
+                            value={profileName}
+                            onChange={(e) => setProfileName(e.target.value)}
+                            placeholder="e.g. AstroSam, OrbitKing (2-24 chars, optional)"
+                            className="w-full px-3.5 py-2.5 pr-9 rounded-xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
+                          />
+                          {profileName && (
+                            <button
+                              type="button"
+                              onClick={() => setProfileName("")}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white"
+                              aria-label="Clear display name"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          Letters, numbers, spaces, _, -, and dots only. Leave blank to show your masked Chia address.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                            Avatar (pick from your owned Farmers Universe NFTs)
+                          </label>
+                          {profileAvatarId && (
+                            <button
+                              type="button"
+                              onClick={() => setProfileAvatarId("")}
+                              className="text-[11px] font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400"
+                            >
+                              Remove avatar
+                            </button>
+                          )}
+                        </div>
+
+                        {(playerData.fleet?.owned_nfts || []).length > 0 ? (
+                          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2 max-h-56 overflow-y-auto pr-1">
+                            {(playerData.fleet.owned_nfts || []).map((nft) => {
+                              const selected =
+                                String(profileAvatarId || "").toLowerCase() ===
+                                String(nft.encoded_id || "").toLowerCase();
+                              return (
+                                <button
+                                  key={nft.encoded_id}
+                                  type="button"
+                                  onClick={() =>
+                                    setProfileAvatarId(selected ? "" : nft.encoded_id)
+                                  }
+                                  className={`group relative rounded-xl overflow-hidden border-2 text-left transition touch-manipulation ${
+                                    selected
+                                      ? "border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-500/15"
+                                      : "border-slate-200 dark:border-white/10 hover:border-emerald-400/60 bg-slate-50 dark:bg-space-950"
+                                  }`}
+                                  title={nft.name}
+                                >
+                                  <div className="aspect-square w-full overflow-hidden bg-slate-100 dark:bg-space-950">
+                                    <img
+                                      src={resolveAssetImage(nft.image_uri)}
+                                      alt={nft.name}
+                                      loading="lazy"
+                                      className="w-full h-full object-cover"
+                                    />
+                                  </div>
+                                  {selected && (
+                                    <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow">
+                                      <Check className="w-3 h-3" />
+                                    </span>
+                                  )}
+                                  <div className="px-1.5 py-1 text-[10px] font-semibold text-slate-700 dark:text-slate-200 truncate">
+                                    {nft.name}
+                                  </div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div className="rounded-xl bg-slate-50 dark:bg-space-950 border border-dashed border-slate-300 dark:border-white/15 px-3.5 py-3 text-xs text-slate-500 dark:text-slate-400">
+                            No Farmers Universe Actor or Expedition Gear NFTs detected in this wallet yet. You can still set a Commander Name now and pick an NFT avatar as soon as you migrate!
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <button
+                          type="submit"
+                          disabled={busyAction === "profile"}
+                          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 disabled:opacity-50 text-white dark:text-space-950 font-bold text-xs sm:text-sm shadow-sm shadow-emerald-500/20 transition touch-manipulation"
+                        >
+                          {busyAction === "profile"
+                            ? "Waiting for Sage Wallet signature..."
+                            : "Save Profile (Sign in Sage · 0 XCH)"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setProfileName(playerData.player?.display_name || "");
+                            setProfileAvatarId(playerData.player?.avatar_nft_id || "");
+                            setProfileEditorOpen(false);
+                          }}
+                          className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-300 text-xs font-semibold transition"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
+              )}
+
               {/* Detected Fleet + Auto-Equipped Expedition Gear */}
               <div className="rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white/90 dark:border-white/10 dark:bg-space-900/80 p-5 sm:p-6 space-y-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1550,8 +1779,37 @@ export default function Chapter1Hub({
                   {leaderboard.map((row) => (
                     <tr key={row.wallet_address} className="hover:bg-slate-50/70 dark:hover:bg-white/5">
                       <td className="py-3 pr-3 font-mono font-bold text-slate-500">#{row.rank}</td>
-                      <td className="py-3 pr-3 font-mono font-semibold text-slate-900 dark:text-white">
-                        {row.wallet_masked}
+                      <td className="py-3 pr-3">
+                        <div className="flex items-center gap-2.5 min-w-[140px]">
+                          {row.avatar_uri ? (
+                            <img
+                              src={resolveAssetImage(row.avatar_uri)}
+                              alt={row.display_name || row.wallet_masked}
+                              loading="lazy"
+                              className="w-8 h-8 rounded-xl object-cover border border-emerald-400/60 shrink-0 bg-slate-100 dark:bg-space-950"
+                            />
+                          ) : (
+                            <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 shrink-0">
+                              <User className="w-4 h-4" />
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            {row.display_name ? (
+                              <>
+                                <div className="font-bold text-slate-900 dark:text-white truncate">
+                                  {row.display_name}
+                                </div>
+                                <div className="text-[10px] font-mono text-slate-400 truncate">
+                                  {row.wallet_masked}
+                                </div>
+                              </>
+                            ) : (
+                              <div className="font-mono font-semibold text-slate-900 dark:text-white truncate">
+                                {row.wallet_masked}
+                              </div>
+                            )}
+                          </div>
+                        </div>
                       </td>
                       <td className="py-3 pr-3 font-mono">{row.full_sets}</td>
                       <td className="py-3 pr-3 font-mono">{row.gear_count}</td>
