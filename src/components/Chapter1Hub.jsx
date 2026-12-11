@@ -112,7 +112,69 @@ function translateWeatherName(weather, tr) {
   if (key === "cosmic_harmony" || name === "Cosmic Harmony") {
     return tr(name || "Cosmic Harmony", "宇宙谐振");
   }
+  if (key === "meteor_shower" || name === "Meteor Shower") {
+    return tr(name || "Meteor Shower", "流星雨");
+  }
+  if (key === "radiation_storm" || name === "Radiation Storm") {
+    return tr(name || "Radiation Storm", "辐射风暴");
+  }
+  if (key === "emp_blackout" || name === "EMP Blackout") {
+    return tr(name || "EMP Blackout", "EMP 电磁断电");
+  }
+  if (key === "parasite_swarm" || name === "Parasite Swarm") {
+    return tr(name || "Parasite Swarm", "寄生体群袭");
+  }
   return name || tr("Cosmic Harmony", "宇宙谐振");
+}
+
+function translateWeatherSummary(weather, tr) {
+  const key = String(weather?.key || "").toLowerCase();
+  if (key === "solar_flare") {
+    return tr("+25% base points & $BIO on Astro-Plots.", "Astro-Plot 基础积分与 $BIO +25%。");
+  }
+  if (key === "ion_storm") {
+    return tr("+25% base points & $ENG on Astro-Rovers.", "Astro-Rover 基础积分与 $ENG +25%。");
+  }
+  if (key === "zero_g_bloom") {
+    return tr("+25% base points & $ENG/$BIO on Space-Farmers.", "Space-Farmer 基础积分与 $ENG/$BIO +25%。");
+  }
+  if (key === "cosmic_harmony") {
+    return tr("+15% base points & $ENG/$BIO across the entire fleet.", "全舰队基础积分与 $ENG/$BIO +15%。");
+  }
+  if (key === "meteor_shower") {
+    return tr(
+      "Hull wear x2 outside shelter (Production -10%, Exploration -16%). Maintenance stays safe (+20%).",
+      "避难所外船体损耗翻倍（生产 -10%，探索 -16%）；维护模式安全不受伤（+20%）。"
+    );
+  }
+  if (key === "radiation_storm") {
+    return tr(
+      "-20% base points & $ENG/$BIO fleet-wide, but Exploration loot chance x1.5 (+50%).",
+      "全舰队基础积分与 $ENG/$BIO -20%，但探索模式战利品掉落率 ×1.5（+50%）。"
+    );
+  }
+  if (key === "emp_blackout") {
+    return tr(
+      "Plots & Rovers -25%, Full Set & Duo bonuses halved (x0.5), Space-Farmers +15%.",
+      "Astro-Plot 与 Astro-Rover -25%，套装/双人协同加成减半，但 Space-Farmer +15%。"
+    );
+  }
+  if (key === "parasite_swarm") {
+    return tr(
+      "-35% $ENG/$BIO harvest; Exploration loot halved & -12% hull. Production holds 100% $CRED score.",
+      "$ENG/$BIO 产出 -35%；探索掉落率减半且船体 -12%。生产模式保持 100% $CRED 积分。"
+    );
+  }
+  return weather?.summary || "";
+}
+
+function formatWeatherShortBadge(w, tr) {
+  const key = String(w?.key || "").toLowerCase();
+  if (key === "meteor_shower") return tr("Hull ×2", "损耗×2");
+  if (key === "radiation_storm") return tr("-20% · Loot×1.5", "-20%·爆率×1.5");
+  if (key === "emp_blackout") return tr("EMP · SF+15%", "EMP·农夫+15%");
+  if (key === "parasite_swarm") return tr("-35% Res", "资源-35%");
+  return `×${w?.multiplier ?? 1.15}`;
 }
 
 function translateBonusCategory(cat, tr) {
@@ -122,6 +184,9 @@ function translateBonusCategory(cat, tr) {
   if (normalized === "astro_rover") return tr("astro rover", "Astro-Rover");
   if (normalized === "space_farmer") return tr("space farmer", "Space-Farmer");
   if (normalized === "capsule") return tr("capsule", "Escape Capsule");
+  if (normalized === "hull") return tr("hull wear", "船体损耗");
+  if (normalized === "mixed") return tr("mixed", "混合影响");
+  if (normalized === "resources") return tr("resources & exploration", "资源与探索");
   return normalized.replace("_", " ");
 }
 
@@ -157,13 +222,18 @@ function computeSimScore({ plots, rovers, farmers, capsules, epicGear, rareGear,
 
   const mCat = (cat) => {
     if (!weather) return 1.0;
-    if (weather.bonus_category === "all") return Number(weather.multiplier || 1.15);
-    return weather.bonus_category === cat ? Number(weather.multiplier || 1.25) : 1.0;
+    const catMap = weather.category_multipliers || weather.categoryMultipliers;
+    if (catMap && catMap[cat] != null) return Number(catMap[cat]);
+    const bc = weather.bonus_category || weather.bonusCategory;
+    if (bc === "all") return Number(weather.multiplier ?? 1.15);
+    return bc === cat ? Number(weather.multiplier ?? 1.25) : 1.0;
   };
   const mP = mCat("astro_plot");
   const mR = mCat("astro_rover");
   const mF = mCat("space_farmer");
   const mC = mCat("capsule");
+  const synM = Number(weather?.synergy_multiplier ?? weather?.synergyMult ?? 1.0);
+  const resM = Number(weather?.resource_multiplier ?? weather?.resMult ?? 1.0);
 
   const gearList = [
     ...Array(epicGear).fill(0.35),
@@ -171,7 +241,7 @@ function computeSimScore({ plots, rovers, farmers, capsules, epicGear, rareGear,
     ...Array(commonGear).fill(0.15),
   ].slice(0, S);
 
-  const oneSetPts = 100 * mP + 120 * mR + 250 * mF + 150;
+  const oneSetPts = 100 * mP + 120 * mR + 250 * mF + 150 * synM;
   let setsScore = 0;
   for (let k = 1; k <= S; k++) {
     const w = k <= 5 ? 1 : k <= 15 ? 0.75 : k <= 30 ? 0.5 : 0.25;
@@ -180,14 +250,14 @@ function computeSimScore({ plots, rovers, farmers, capsules, epicGear, rareGear,
   }
   const curW = S <= 5 ? 1 : S <= 15 ? 0.75 : S <= 30 ? 0.5 : 0.25;
   const offPts =
-    (remP * 100 * mP + remR * 120 * mR + remF * 250 * mF + capsules * 25 * mC + (dAuto + dMan) * 50) * curW;
+    (remP * 100 * mP + remR * 120 * mR + remF * 250 * mF + capsules * 25 * mC + (dAuto + dMan) * 50 * synM) * curW;
 
   const gearSum = gearList.reduce((a, b) => a + b, 0);
   const eng = Math.floor(
-    rovers * 10 * mR + farmers * 6 * mF + capsules * mC + S * 4 + dAuto * 2 + dMan * 1 + gearSum * (10 * mR + 6 * mF + 4)
+    (rovers * 10 * mR + farmers * 6 * mF + capsules * mC + (S * 4 + dAuto * 2 + dMan * 1) * synM + gearSum * (10 * mR + 6 * mF + 4 * synM)) * resM
   );
   const bio = Math.floor(
-    plots * 14 * mP + farmers * 4 * mF + capsules * mC + S * 2 + dAuto * 2 + dMan * 2 + gearSum * (14 * mP + 4 * mF + 2)
+    (plots * 14 * mP + farmers * 4 * mF + capsules * mC + (S * 2 + dAuto * 2 + dMan * 2) * synM + gearSum * (14 * mP + 4 * mF + 2 * synM)) * resM
   );
 
   return {
@@ -1079,27 +1149,54 @@ export default function Chapter1Hub({
                 </span>
               </div>
 
-              <div className="rounded-2xl bg-gradient-to-br from-sky-50 to-amber-50/70 border border-sky-200/80 dark:from-space-950 dark:to-space-950 dark:border-white/10 p-4 flex items-center gap-4">
+              <div
+                className={`rounded-2xl border p-4 flex items-center gap-4 ${
+                  weather?.hostile
+                    ? "bg-gradient-to-br from-rose-50 to-amber-50/80 border-rose-300/90 dark:from-rose-950/50 dark:to-space-950 dark:border-rose-500/40"
+                    : "bg-gradient-to-br from-sky-50 to-amber-50/70 border-sky-200/80 dark:from-space-950 dark:to-space-950 dark:border-white/10"
+                }`}
+              >
                 <div className="text-4xl shrink-0">{weather?.icon || "🌌"}</div>
                 <div className="min-w-0">
-                  <div className="text-lg font-black text-slate-900 dark:text-white">
-                    {weather?.name || weather?.key
-                      ? translateWeatherName(weather, tr)
-                      : loading
-                        ? tr("Syncing Chia block...", "正在同步 Chia 区块...")
-                        : tr("Cosmic Harmony", "宇宙谐振")}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="text-lg font-black text-slate-900 dark:text-white">
+                      {weather?.name || weather?.key
+                        ? translateWeatherName(weather, tr)
+                        : loading
+                          ? tr("Syncing Chia block...", "正在同步 Chia 区块...")
+                          : tr("Cosmic Harmony", "宇宙谐振")}
+                    </div>
+                    {weather?.hostile ? (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-600 text-white">
+                        {tr("Hostile", "恶劣天气")}
+                      </span>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                        {tr("Favorable", "利好天气")}
+                      </span>
+                    )}
                   </div>
-                  <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                    {tr("Multiplier:", "倍率：")} ×{weather?.multiplier || 1.25} ·{" "}
-                    {tr("Targeted Category:", "加成类别：")}{" "}
-                    <span className="uppercase">
-                      {translateBonusCategory(weather?.bonus_category || "all", tr)}
-                    </span>
+                  <div
+                    className={`text-xs font-bold mt-0.5 ${
+                      weather?.hostile
+                        ? "text-rose-700 dark:text-rose-300"
+                        : "text-emerald-700 dark:text-emerald-300"
+                    }`}
+                  >
+                    {translateWeatherSummary(weather, tr) || (
+                      <>
+                        {tr("Multiplier:", "倍率：")} ×{weather?.multiplier || 1.25} ·{" "}
+                        {tr("Targeted Category:", "加成类别：")}{" "}
+                        <span className="uppercase">
+                          {translateBonusCategory(weather?.bonus_category || "all", tr)}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                     {tr(
-                      "Locked once daily from the first confirmed Chia block after 00:00 UTC.",
-                      "每日根据 00:00 UTC 后首个已确认的 Chia 区块锁定一次。"
+                      "Locked once daily from the first confirmed Chia block after 00:00 UTC (4 favorable + 4 hostile).",
+                      "每日根据 00:00 UTC 后首个已确认的 Chia 区块锁定一次（4 种利好 + 4 种恶劣天气）。"
                     )}
                   </div>
                 </div>
@@ -1108,18 +1205,26 @@ export default function Chapter1Hub({
               <div className="grid grid-cols-2 gap-2 text-[11px]">
                 {(statusData?.weather_table || []).map((w) => {
                   const isToday = w.key === weather?.key;
+                  const isHostile = Boolean(w.hostile);
                   return (
                     <div
                       key={w.key}
-                      className={`rounded-xl px-3 py-2 border flex items-center gap-2 ${
+                      title={translateWeatherSummary(w, tr)}
+                      className={`rounded-xl px-2.5 py-2 border flex items-center gap-1.5 min-w-0 ${
                         isToday
-                          ? "bg-emerald-50 border-emerald-300 text-emerald-900 dark:bg-emerald-500/15 dark:border-emerald-400/40 dark:text-emerald-200 font-bold"
-                          : "bg-slate-50/80 border-slate-200/70 text-slate-600 dark:bg-space-950/60 dark:border-white/10 dark:text-slate-400"
+                          ? isHostile
+                            ? "bg-rose-50 border-rose-400 text-rose-900 dark:bg-rose-500/20 dark:border-rose-400/50 dark:text-rose-200 font-bold"
+                            : "bg-emerald-50 border-emerald-300 text-emerald-900 dark:bg-emerald-500/15 dark:border-emerald-400/40 dark:text-emerald-200 font-bold"
+                          : isHostile
+                            ? "bg-rose-50/40 border-rose-200/70 text-rose-800/90 dark:bg-rose-950/20 dark:border-rose-500/20 dark:text-rose-300/80"
+                            : "bg-slate-50/80 border-slate-200/70 text-slate-600 dark:bg-space-950/60 dark:border-white/10 dark:text-slate-400"
                       }`}
                     >
-                      <span>{w.icon}</span>
+                      <span className="shrink-0">{w.icon}</span>
                       <span className="truncate">{translateWeatherName(w, tr)}</span>
-                      <span className="ml-auto font-mono">×{w.multiplier}</span>
+                      <span className="ml-auto font-mono text-[10px] shrink-0">
+                        {formatWeatherShortBadge(w, tr)}
+                      </span>
                     </div>
                   );
                 })}
