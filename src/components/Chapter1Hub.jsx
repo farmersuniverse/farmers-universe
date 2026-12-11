@@ -221,6 +221,7 @@ export default function Chapter1Hub({
   const [profileEditorOpen, setProfileEditorOpen] = useState(false);
   const [profileName, setProfileName] = useState("");
   const [profileAvatarId, setProfileAvatarId] = useState("");
+  const [postureFeedback, setPostureFeedback] = useState(null);
 
   useEffect(() => {
     const t = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
@@ -390,17 +391,20 @@ export default function Chapter1Hub({
 
   async function handlePostureChange(newPosture) {
     if (!playerData?.registered) {
-      setBannerMsg({
-        type: "error",
-        text: tr(
-          "Register your Commander wallet first before choosing a posture.",
-          "请先注册您的指挥官钱包，再选择舰队姿态。"
-        ),
-      });
+      const msg = tr(
+        "Register your Commander wallet first before choosing a posture.",
+        "请先注册您的指挥官钱包，再选择舰队姿态。"
+      );
+      setBannerMsg({ type: "error", text: msg });
+      setPostureFeedback({ type: "error", text: msg });
+      return;
+    }
+    if ((playerData?.player?.posture || "production") === newPosture) {
       return;
     }
     setBusyAction(`posture:${newPosture}`);
     setBannerMsg(null);
+    setPostureFeedback(null);
     try {
       const { nonce, signature, pubkey } = await requestSignedNonce("posture");
       const resp = await fetch(`${API_BASE_URL}/api/chapter/posture`, {
@@ -416,19 +420,17 @@ export default function Chapter1Hub({
       });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || tr("Failed to update posture.", "更新姿态失败。"));
-      setBannerMsg({
-        type: "success",
-        text: tr(
-          `Posture switched to ${newPosture.toUpperCase()}!`,
-          `姿态已切换为「${translatePosture(newPosture, tr)}」！`
-        ),
-      });
-      await fetchPlayer(walletAddress);
+      const okMsg = tr(
+        `Posture switched to ${newPosture.toUpperCase()}!`,
+        `姿态已切换为「${translatePosture(newPosture, tr)}」！`
+      );
+      setBannerMsg({ type: "success", text: okMsg });
+      setPostureFeedback({ type: "success", text: okMsg });
+      await Promise.all([fetchPlayer(walletAddress), fetchPublicData()]);
     } catch (err) {
-      setBannerMsg({
-        type: "error",
-        text: err?.message || tr("Could not change posture.", "无法切换姿态。"),
-      });
+      const errMsg = err?.message || tr("Could not change posture.", "无法切换姿态。");
+      setBannerMsg({ type: "error", text: errMsg });
+      setPostureFeedback({ type: "error", text: errMsg });
     } finally {
       setBusyAction("");
     }
@@ -1754,24 +1756,100 @@ export default function Chapter1Hub({
                     {tr("Daily Fleet Posture", "每日舰队姿态")}
                   </h3>
                   <span className="text-xs text-slate-500 dark:text-slate-400">
-                    {tr("Switch anytime between random snapshots", "在两次随机快照之间随时可切换")}
+                    {tr(
+                      "Switch anytime between snapshots (0 XCH Sage signature)",
+                      "在两次快照之间随时可切换（需在 Sage 签名，0 XCH）"
+                    )}
                   </span>
                 </div>
+
+                {(!walletConnected || walletAddress?.toLowerCase() !== activeWallet) && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-space-950/70 px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                    <Wallet className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span>
+                      {tr(
+                        "Connect your Sage Wallet to switch your Daily Fleet Posture.",
+                        "请连接您的 Sage Wallet 以切换每日舰队姿态。"
+                      )}
+                    </span>
+                  </div>
+                )}
+
+                {busyAction.startsWith("posture:") && (() => {
+                  const targetKey = busyAction.slice("posture:".length);
+                  const targetLabel = translatePosture(targetKey, tr);
+                  return (
+                    <div className="rounded-2xl border-2 border-amber-400 bg-amber-50 dark:border-amber-400/60 dark:bg-amber-500/15 px-4 py-3 text-xs sm:text-sm text-amber-950 dark:text-amber-100 flex items-start sm:items-center gap-3 shadow-sm">
+                      <RefreshCw className="w-5 h-5 text-amber-600 dark:text-amber-300 animate-spin shrink-0 mt-0.5 sm:mt-0" />
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="font-extrabold">
+                          {tr(
+                            `Open Sage Wallet to confirm switch to ${targetLabel.toUpperCase()}`,
+                            `请打开 Sage Wallet 确认切换至「${targetLabel}」`
+                          )}
+                        </div>
+                        <div className="text-xs text-amber-900/85 dark:text-amber-200/90">
+                          {tr(
+                            "A 0 XCH CHIP-0002 signature request is waiting in your Sage Wallet app. Approve it there to apply your new posture.",
+                            "您的 Sage Wallet 中有一条 0 XCH 的 CHIP-0002 签名请求正在等待确认，批准后新姿态将立即生效。"
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {postureFeedback && !busyAction.startsWith("posture:") && (
+                  <div
+                    className={`rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 ${
+                      postureFeedback.type === "success"
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-200"
+                        : "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      {postureFeedback.type === "success" ? (
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      ) : (
+                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                      )}
+                      <span className="break-words">{postureFeedback.text}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPostureFeedback(null)}
+                      className="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 shrink-0"
+                      aria-label={tr("Dismiss", "关闭")}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
 
                 <div className="grid md:grid-cols-3 gap-3.5">
                   {POSTURE_CARDS.map((p) => {
                     const Icon = p.icon;
                     const selected = (player?.posture || "production") === p.key;
+                    const isPending = busyAction === `posture:${p.key}`;
+                    const isAnyPostureBusy = busyAction.startsWith("posture:");
+                    const canSwitch =
+                      Boolean(playerData?.registered) &&
+                      Boolean(walletConnected) &&
+                      walletAddress?.toLowerCase() === activeWallet;
                     return (
                       <button
                         key={p.key}
                         type="button"
-                        disabled={!playerData?.registered || !walletConnected || busyAction.startsWith("posture:")}
+                        disabled={selected || !canSwitch || isAnyPostureBusy}
                         onClick={() => handlePostureChange(p.key)}
-                        className={`text-left rounded-2xl p-4 border transition flex flex-col justify-between gap-3 ${
-                          selected
-                            ? "bg-emerald-50/90 border-emerald-400 ring-2 ring-emerald-400/30 dark:bg-emerald-500/15 dark:border-emerald-400"
-                            : "bg-slate-50/80 border-slate-200 hover:border-slate-300 dark:bg-space-950/70 dark:border-white/10 dark:hover:border-white/25"
+                        className={`text-left rounded-2xl p-4 border-2 transition flex flex-col justify-between gap-3 touch-manipulation ${
+                          isPending
+                            ? "bg-amber-50/95 border-amber-400 ring-2 ring-amber-400/40 dark:bg-amber-500/15 dark:border-amber-400 shadow-md"
+                            : selected
+                              ? "bg-emerald-50/90 border-emerald-400 ring-2 ring-emerald-400/30 dark:bg-emerald-500/15 dark:border-emerald-400"
+                              : canSwitch && !isAnyPostureBusy
+                                ? "bg-slate-50/80 border-slate-200 hover:border-emerald-400/70 hover:bg-white hover:shadow-md dark:bg-space-950/70 dark:border-white/10 dark:hover:border-emerald-400/50 dark:hover:bg-space-900 cursor-pointer"
+                                : "bg-slate-50/60 border-slate-200/80 dark:bg-space-950/50 dark:border-white/10 opacity-75"
                         } disabled:cursor-default`}
                       >
                         <div className="space-y-2">
@@ -1780,11 +1858,16 @@ export default function Chapter1Hub({
                               <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                               {tr(p.title, p.titleZh)}
                             </span>
-                            {selected && (
+                            {isPending ? (
+                              <span className="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold uppercase inline-flex items-center gap-1">
+                                <RefreshCw className="w-3 h-3 animate-spin" />
+                                {tr("Sign in Sage", "去 Sage 签名")}
+                              </span>
+                            ) : selected ? (
                               <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase">
                                 {tr("Active", "当前启用")}
                               </span>
-                            )}
+                            ) : null}
                           </div>
                           <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
                             <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
@@ -1801,6 +1884,30 @@ export default function Chapter1Hub({
                             {tr(p.perk, p.perkZh)}
                           </p>
                         </div>
+
+                        {!selected && canSwitch && (
+                          <div
+                            className={`pt-2 border-t text-[11px] font-bold flex items-center justify-between gap-2 ${
+                              isPending
+                                ? "border-amber-300/80 dark:border-amber-400/30 text-amber-800 dark:text-amber-200"
+                                : "border-slate-200/80 dark:border-white/10 text-emerald-700 dark:text-emerald-300"
+                            }`}
+                          >
+                            <span>
+                              {isPending
+                                ? tr("Waiting for Sage Wallet approval...", "正在等待 Sage Wallet 批准...")
+                                : tr(
+                                    `Switch to ${p.title} (Sign in Sage)`,
+                                    `切换至${p.titleZh}（在 Sage 签名）`
+                                  )}
+                            </span>
+                            {isPending ? (
+                              <RefreshCw className="w-3.5 h-3.5 animate-spin shrink-0" />
+                            ) : (
+                              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                            )}
+                          </div>
+                        )}
                       </button>
                     );
                   })}
@@ -2286,6 +2393,30 @@ export default function Chapter1Hub({
               </table>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Floating Sage Wallet Signature Prompt Toast (visible regardless of scroll position) */}
+      {busyAction && !busyAction.startsWith("verify:") && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-50 max-w-md w-auto rounded-2xl border-2 border-amber-400 bg-slate-950/95 text-white px-4 py-3 shadow-2xl shadow-amber-500/25 flex items-center gap-3 backdrop-blur-md"
+        >
+          <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
+            <RefreshCw className="w-4 h-4 text-amber-300 animate-spin" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs sm:text-sm font-extrabold text-amber-300 leading-tight">
+              {tr("Action waiting in Sage Wallet", "等待 Sage Wallet 确认操作")}
+            </div>
+            <div className="text-[11px] sm:text-xs text-slate-200 leading-snug">
+              {tr(
+                "Open your Sage Wallet app now to approve the 0 XCH signature.",
+                "请立即打开 Sage Wallet 应用并批准 0 XCH 签名请求。"
+              )}
+            </div>
+          </div>
         </div>
       )}
     </section>
