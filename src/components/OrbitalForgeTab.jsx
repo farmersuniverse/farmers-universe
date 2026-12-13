@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import {
+  AlertTriangle,
   CheckCircle2,
   Coins,
   Copy,
@@ -11,6 +12,8 @@ import {
   ShieldCheck,
   Sparkles,
   Timer,
+  Wallet,
+  X,
 } from "lucide-react";
 import { API_BASE_URL } from "../lib/config.js";
 import { useI18n } from "../lib/i18n.jsx";
@@ -21,6 +24,9 @@ const FORGED_PREVIEWS = {
   astro_rover: "/nft-media/forged_ch1/forged_astro_rover_01.gif",
   space_farmer: "/nft-media/forged_ch1/forged_space_farmer_01.gif",
 };
+
+const FEE_PRESETS_XCH = [0, 0.001, 0.002, 0.005];
+const MOJOS_PER_XCH = 1_000_000_000_000;
 
 const CAT_ACCENTS = {
   CRED: {
@@ -55,10 +61,16 @@ export default function OrbitalForgeTab({
   const [loading, setLoading] = useState(true);
   const [busyKey, setBusyKey] = useState("");
   const [msg, setMsg] = useState(null);
+  const [inlineOfferNote, setInlineOfferNote] = useState(null);
+  const [sagePrompt, setSagePrompt] = useState("");
   const [claimInputs, setClaimInputs] = useState({ CRED: "", ENG: "", BIO: "" });
   const [activeCatOffer, setActiveCatOffer] = useState(null);
   const [activeForgeOffer, setActiveForgeOffer] = useState(null);
   const [copiedKey, setCopiedKey] = useState("");
+  const [mempoolPct, setMempoolPct] = useState(null);
+  const [recommendedFeeXch, setRecommendedFeeXch] = useState(0);
+  const [selectedFeeXch, setSelectedFeeXch] = useState(0);
+  const [feeTouchedByUser, setFeeTouchedByUser] = useState(false);
 
   const fetchForge = useCallback(async () => {
     try {
@@ -67,6 +79,11 @@ export default function OrbitalForgeTab({
       if (r.ok) {
         const d = await r.json();
         setForgeData(d);
+        // Restore any pending CAT claim offer from D1 so refresh never hides an in-flight offer
+        const pendingList = d?.commander?.pending_cat_claims || [];
+        if (pendingList.length > 0) {
+          setActiveCatOffer((prev) => prev || pendingList[0]);
+        }
       }
     } catch {
       // keep previous state on transient failure
@@ -75,9 +92,35 @@ export default function OrbitalForgeTab({
     }
   }, [walletAddress]);
 
+  // Live Chia Mainnet mempool congestion reader (direct client Coinset call, 0 D1/Worker cost)
+  const fetchMempoolFee = useCallback(async () => {
+    try {
+      const r = await fetch("https://api.coinset.org/get_blockchain_state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      if (!r.ok) return;
+      const d = await r.json();
+      const bs = d?.blockchain_state || {};
+      const mc = Number(bs.mempool_cost || 0);
+      const mm = Number(bs.mempool_max_total_cost || 110_000_000_000);
+      const pct = mm > 0 ? Math.min(100, Math.round((mc / mm) * 1000) / 10) : 0;
+      setMempoolPct(pct);
+      const rec = pct >= 90 ? 0.002 : pct >= 70 ? 0.001 : 0;
+      setRecommendedFeeXch(rec);
+      if (!feeTouchedByUser) {
+        setSelectedFeeXch(rec);
+      }
+    } catch {
+      // ignore
+    }
+  }, [feeTouchedByUser]);
+
   useEffect(() => {
     fetchForge();
-  }, [fetchForge]);
+    fetchMempoolFee();
+  }, [fetchForge, fetchMempoolFee]);
 
   function copyText(key, text) {
     try {
@@ -89,29 +132,80 @@ export default function OrbitalForgeTab({
     }
   }
 
+  function showNotice(type, text, inline = false) {
+    const payload = { type, text };
+    setMsg(payload);
+    if (inline) setInlineOfferNote(payload);
+  }
+
+  async function handleAcceptOfferInSage(offerStr, label) {
+    const feeNum = Math.max(0, Number(selectedFeeXch) || 0);
+    const feeMojos = Math.round(feeNum * MOJOS_PER_XCH);
+    setBusyKey(`sage_take:${label}`);
+    setInlineOfferNote(null);
+    setSagePrompt(
+      tr(
+        `Open your Sage Wallet app now to review & approve ${label} (network fee: ${feeNum} XCH)...`,
+        `请立即打开您的 Sage 钱包应用以确认并批准 ${label}（网络手续费：${feeNum} XCH）...`
+      )
+    );
+    try {
+      await takeOfferInSage({ offer: offerStr, feeMojos });
+      showNotice(
+        "success",
+        tr(
+          `Offer submitted in Sage Wallet (fee: ${feeNum} XCH)! Wait ~1 block (30–60s) then click Verify On-Chain.`,
+          `报价已在 Sage 钱包提交（手续费：${feeNum} XCH）！请等待约 1 个区块（30–60 秒）后点击「验证链上状态」。`
+        ),
+        true
+      );
+    } catch (err) {
+      const raw = String(err?.message || err || "");
+      const isFeeErr = /fee|mempool|zero/i.test(raw);
+      showNotice(
+        "error",
+        isFeeErr
+          ? tr(
+              `Chia mempool rejected the fee (${raw}). Select 0.002 or 0.005 XCH below and click Accept in Sage again.`,
+              `Chia 内存池拒绝了该手续费（${raw}）。请在下方选择 0.002 或 0.005 XCH 后重试。`
+            )
+          : tr(
+              `Sage Wallet cancelled or returned an error: ${raw || "Please open Sage and retry."}`,
+              `Sage 钱包已取消或返回错误：${raw || "请打开 Sage 重试。"}`
+            ),
+        true
+      );
+    } finally {
+      setSagePrompt("");
+      setBusyKey("");
+    }
+  }
+
   async function handleClaimCat(catCode) {
     if (!walletAddress || !playerData?.registered) {
-      setMsg({
-        type: "error",
-        text: tr(
-          "Connect and register your Commander wallet first.",
-          "请先连接并注册您的指挥官钱包。"
-        ),
-      });
+      showNotice(
+        "error",
+        tr("Connect and register your Commander wallet first.", "请先连接并注册您的指挥官钱包。")
+      );
       return;
     }
     const amt = Number(claimInputs[catCode] || 0);
     if (!Number.isFinite(amt) || amt < 1) {
-      setMsg({
-        type: "error",
-        text: tr("Enter an amount >= 1 token to claim.", "请输入至少 1 个代币的领取数量。"),
-      });
+      showNotice("error", tr("Enter an amount >= 1 token to claim.", "请输入至少 1 个代币的领取数量。"));
       return;
     }
     setBusyKey(`cat:${catCode}`);
     setMsg(null);
+    setInlineOfferNote(null);
+    setSagePrompt(
+      tr(
+        `Open your Sage Wallet app to sign the $${catCode} claim authorization...`,
+        `请打开您的 Sage 钱包应用，签名授权领取 $${catCode}...`
+      )
+    );
     try {
       const { nonce, signature, pubkey } = await requestSignedNonce("claim_cat");
+      setSagePrompt("");
       const resp = await fetch(`${API_BASE_URL}/api/chapter/cat/claim`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -128,24 +222,26 @@ export default function OrbitalForgeTab({
       if (!resp.ok) throw new Error(data.error || tr("CAT claim failed.", "CAT 领取失败。"));
       setActiveCatOffer(data);
       setClaimInputs((prev) => ({ ...prev, [catCode]: "" }));
-      setMsg({
-        type: "success",
-        text: tr(
-          `0-XCH claim offer ready for ${data.amount_whole} $${data.cat_code}! Accept it in Sage Wallet within 20 min.`,
-          `${data.amount_whole} $${data.cat_code} 的 0 XCH 领取报价已生成！请在 20 分钟内于 Sage 钱包中接受。`
+      showNotice(
+        "success",
+        tr(
+          `0-XCH claim offer ready for ${data.amount_whole} $${data.cat_code}! Choose your network fee below and click Accept in Sage.`,
+          `${data.amount_whole} $${data.cat_code} 的 0 XCH 领取报价已生成！请在下方选择手续费并点击在 Sage 中接受。`
         ),
-      });
+        true
+      );
       await Promise.all([fetchForge(), onRefreshAll?.()]);
     } catch (err) {
-      setMsg({ type: "error", text: err?.message || tr("Claim cancelled or failed.", "领取已取消或失败。") });
+      showNotice("error", err?.message || tr("Claim cancelled or failed.", "领取已取消或失败。"));
     } finally {
+      setSagePrompt("");
       setBusyKey("");
     }
   }
 
   async function handleVerifyCatClaim(claimId) {
     setBusyKey(`verify_cat:${claimId}`);
-    setMsg(null);
+    setInlineOfferNote(null);
     try {
       const resp = await fetch(`${API_BASE_URL}/api/chapter/cat/claim/verify`, {
         method: "POST",
@@ -156,25 +252,31 @@ export default function OrbitalForgeTab({
       if (!resp.ok) throw new Error(data.error || "Verify failed.");
       if (data.status === "settled") {
         setActiveCatOffer(null);
-        setMsg({
-          type: "success",
-          text: tr("On-chain CAT transfer confirmed in your wallet!", "链上 CAT 转账已在您的钱包中确认！"),
-        });
+        showNotice(
+          "success",
+          tr("Confirmed on-chain! Your CAT tokens have arrived in your Sage Wallet.", "链上已确认！您的 CAT 代币已到达 Sage 钱包。"),
+          true
+        );
       } else if (data.status === "expired") {
         setActiveCatOffer(null);
-        setMsg({
-          type: "success",
-          text: tr("Expired offer detected — balance refunded to your Commander account.", "报价已过期，余额已自动退回您的游戏账户。"),
-        });
+        showNotice(
+          "success",
+          tr("Offer expired without settling — your balance has been refunded to your Commander account.", "报价已过期未成交，余额已退回您的游戏账户。"),
+          true
+        );
       } else {
-        setMsg({
-          type: "success",
-          text: tr("Offer is still pending on-chain. Wait 1 block after accepting in Sage and verify again.", "报价仍在链上等待确认，在 Sage 接受后请等待 1 个区块再验证。"),
-        });
+        showNotice(
+          "pending",
+          tr(
+            "Still pending in the Chia mempool (not in a block yet). Wait 30–60s and click Verify On-Chain again.",
+            "仍在 Chia 内存池等待打包（尚未出块）。请等待 30–60 秒后再次点击验证。"
+          ),
+          true
+        );
       }
       await Promise.all([fetchForge(), onRefreshAll?.()]);
     } catch (err) {
-      setMsg({ type: "error", text: err?.message || "Verification failed." });
+      showNotice("error", err?.message || "Verification failed.", true);
     } finally {
       setBusyKey("");
     }
@@ -182,16 +284,20 @@ export default function OrbitalForgeTab({
 
   async function handleStartMission(missionType) {
     if (!walletAddress || !playerData?.registered) {
-      setMsg({
-        type: "error",
-        text: tr("Connect and register your Commander wallet first.", "请先连接并注册您的指挥官钱包。"),
-      });
+      showNotice("error", tr("Connect and register your Commander wallet first.", "请先连接并注册您的指挥官钱包。"));
       return;
     }
     setBusyKey(`mission:${missionType}`);
     setMsg(null);
+    setSagePrompt(
+      tr(
+        "Open your Sage Wallet app to sign and launch this Orbital Forge mission...",
+        "请打开您的 Sage 钱包应用，签名并启动该轨道锻造任务..."
+      )
+    );
     try {
       const { nonce, signature, pubkey } = await requestSignedNonce("start_mission");
+      setSagePrompt("");
       const resp = await fetch(`${API_BASE_URL}/api/chapter/mission/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -205,17 +311,18 @@ export default function OrbitalForgeTab({
       });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || tr("Failed to launch mission.", "启动锻造任务失败。"));
-      setMsg({
-        type: "success",
-        text: tr(
-          `Orbital Forge mission launched! Required resources are reserved and your fleet is now in Orbital Mission posture.`,
-          `轨道锻造任务已启动！所需资源已锁定，您的舰队现已切换至「轨道锻造任务」姿态。`
-        ),
-      });
+      showNotice(
+        "success",
+        tr(
+          "Orbital Forge mission launched! Required resources are reserved and your fleet is now in Orbital Mission posture.",
+          "轨道锻造任务已启动！所需资源已锁定，您的舰队现已切换至「轨道锻造任务」姿态。"
+        )
+      );
       await Promise.all([fetchForge(), onRefreshAll?.()]);
     } catch (err) {
-      setMsg({ type: "error", text: err?.message || tr("Mission launch cancelled or failed.", "任务启动已取消或失败。") });
+      showNotice("error", err?.message || tr("Mission launch cancelled or failed.", "任务启动已取消或失败。"));
     } finally {
+      setSagePrompt("");
       setBusyKey("");
     }
   }
@@ -223,8 +330,16 @@ export default function OrbitalForgeTab({
   async function handleGenerateForgeOffer(missionId) {
     setBusyKey(`forge_buy:${missionId}`);
     setMsg(null);
+    setInlineOfferNote(null);
+    setSagePrompt(
+      tr(
+        "Open your Sage Wallet app to sign your Forged NFT purchase request...",
+        "请打开您的 Sage 钱包应用，签名确认动态锻造 NFT 购买请求..."
+      )
+    );
     try {
       const { nonce, signature, pubkey } = await requestSignedNonce("claim_forged");
+      setSagePrompt("");
       const resp = await fetch(`${API_BASE_URL}/api/chapter/forge/purchase`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -239,24 +354,26 @@ export default function OrbitalForgeTab({
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || tr("Failed to build Forge offer.", "生成锻造购买报价失败。"));
       setActiveForgeOffer(data);
-      setMsg({
-        type: "success",
-        text: tr(
+      showNotice(
+        "success",
+        tr(
           `Forged NFT offer ready (${data.price_xch} XCH, ${data.dust_used} Starlight Dust applied)! Accept in Sage within 40 min.`,
           `锻造 NFT 报价已生成（${data.price_xch} XCH，已抵扣 ${data.dust_used} 星尘）！请在 40 分钟内于 Sage 接受。`
         ),
-      });
+        true
+      );
       await Promise.all([fetchForge(), onRefreshAll?.()]);
     } catch (err) {
-      setMsg({ type: "error", text: err?.message || tr("Offer creation failed.", "生成报价失败。") });
+      showNotice("error", err?.message || tr("Offer creation failed.", "生成报价失败。"));
     } finally {
+      setSagePrompt("");
       setBusyKey("");
     }
   }
 
   async function handleVerifyForgePurchase(missionId) {
     setBusyKey(`forge_verify:${missionId}`);
-    setMsg(null);
+    setInlineOfferNote(null);
     try {
       const resp = await fetch(`${API_BASE_URL}/api/chapter/forge/purchase/verify`, {
         method: "POST",
@@ -267,19 +384,21 @@ export default function OrbitalForgeTab({
       if (!resp.ok) throw new Error(data.error || "Verify failed.");
       if (data.purchased) {
         setActiveForgeOffer(null);
-        setMsg({
-          type: "success",
-          text: tr("Forged Animated NFT confirmed in your wallet!", "动态锻造 NFT 已在您的链上钱包中确认！"),
-        });
+        showNotice(
+          "success",
+          tr("Forged Animated NFT confirmed in your wallet!", "动态锻造 NFT 已在您的链上钱包中确认！"),
+          true
+        );
       } else {
-        setMsg({
-          type: "success",
-          text: tr("Not settled on-chain yet. Accept the offer in Sage and verify after 1 block.", "链上尚未结算。请在 Sage 中接受报价并等待 1 个区块后重新验证。"),
-        });
+        showNotice(
+          "pending",
+          tr("Not settled on-chain yet. Accept the offer in Sage and verify after 1 block.", "链上尚未结算。请在 Sage 中接受报价并等待 1 个区块后重新验证。"),
+          true
+        );
       }
       await Promise.all([fetchForge(), onRefreshAll?.()]);
     } catch (err) {
-      setMsg({ type: "error", text: err?.message || "Verification failed." });
+      showNotice("error", err?.message || "Verification failed.", true);
     } finally {
       setBusyKey("");
     }
@@ -294,18 +413,95 @@ export default function OrbitalForgeTab({
   const stock = forgeData?.forged_stock || {};
   const missions = commander?.missions || [];
 
+  const renderFeeSelector = () => (
+    <div className="rounded-xl p-3 bg-black/35 border border-white/15 space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="font-bold text-slate-200 flex items-center gap-1.5">
+          <AlertTriangle
+            className={`w-3.5 h-3.5 ${mempoolPct >= 75 ? "text-amber-400" : "text-emerald-400"}`}
+          />
+          {mempoolPct != null
+            ? tr(
+                `Chia Mempool: ${mempoolPct}% full · Recommended fee: ${recommendedFeeXch} XCH`,
+                `Chia 内存池拥堵：${mempoolPct}% · 推荐手续费：${recommendedFeeXch} XCH`
+              )
+            : tr("Chia Network Fee (adjustable)", "Chia 网络手续费（可自由调整）")}
+        </span>
+        <span className="text-[11px] text-slate-400">
+          {tr("Paid to Chia miners, not the game", "支付给 Chia 矿工，项目方不收取")}
+        </span>
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {FEE_PRESETS_XCH.map((preset) => {
+          const active = Number(selectedFeeXch) === preset;
+          return (
+            <button
+              key={preset}
+              type="button"
+              onClick={() => {
+                setFeeTouchedByUser(true);
+                setSelectedFeeXch(preset);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                active
+                  ? "bg-amber-400 text-slate-950 border-amber-300"
+                  : "bg-white/10 text-slate-200 border-white/15 hover:bg-white/20"
+              }`}
+            >
+              {preset === 0 ? "0 XCH" : `${preset} XCH`}
+              {preset === recommendedFeeXch && recommendedFeeXch > 0 ? tr(" (Auto)", " (推荐)") : ""}
+            </button>
+          );
+        })}
+        <input
+          type="number"
+          min="0"
+          step="0.0005"
+          value={selectedFeeXch}
+          onChange={(e) => {
+            setFeeTouchedByUser(true);
+            setSelectedFeeXch(e.target.value);
+          }}
+          className="w-24 px-2 py-1 rounded-lg bg-black/50 border border-white/20 text-xs text-white focus:outline-none focus:border-amber-400"
+          aria-label="Custom XCH fee"
+        />
+      </div>
+    </div>
+  );
+
   return (
     <div className="space-y-6">
-      {msg && (
-        <div
-          className={`rounded-2xl p-4 text-sm font-medium border flex items-start gap-2.5 ${
-            msg.type === "success"
-              ? "bg-emerald-50 border-emerald-300 text-emerald-900 dark:bg-emerald-500/15 dark:border-emerald-500/40 dark:text-emerald-200"
-              : "bg-rose-50 border-rose-300 text-rose-900 dark:bg-rose-500/15 dark:border-rose-500/40 dark:text-rose-200"
-          }`}
-        >
-          <Sparkles className="w-4 h-4 mt-0.5 shrink-0" />
-          <span>{msg.text}</span>
+      {/* Floating bottom toast so Sage prompt & Verify status are ALWAYS visible even when scrolled */}
+      {(sagePrompt || msg) && (
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-50">
+          {sagePrompt ? (
+            <div className="rounded-2xl p-4 bg-amber-500 text-slate-950 shadow-2xl border-2 border-amber-200 flex items-center gap-3 animate-pulse">
+              <Wallet className="w-6 h-6 shrink-0" />
+              <div className="text-xs sm:text-sm font-black leading-snug">{sagePrompt}</div>
+            </div>
+          ) : msg ? (
+            <div
+              className={`rounded-2xl p-3.5 shadow-2xl border flex items-start justify-between gap-2.5 text-xs sm:text-sm font-bold ${
+                msg.type === "success"
+                  ? "bg-emerald-950/95 border-emerald-400 text-emerald-100"
+                  : msg.type === "pending"
+                  ? "bg-amber-950/95 border-amber-400 text-amber-100"
+                  : "bg-rose-950/95 border-rose-400 text-rose-100"
+              }`}
+            >
+              <span>{msg.text}</span>
+              <button onClick={() => setMsg(null)} className="p-0.5 hover:opacity-75 shrink-0">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          ) : null}
+        </div>
+      )}
+
+      {sagePrompt && (
+        <div className="rounded-2xl p-4 bg-amber-500/20 border-2 border-amber-400 text-amber-900 dark:text-amber-200 flex items-center gap-3 font-bold text-sm">
+          <Loader2 className="w-5 h-5 animate-spin shrink-0" />
+          <span>{sagePrompt}</span>
         </div>
       )}
 
@@ -328,7 +524,10 @@ export default function OrbitalForgeTab({
             </p>
           </div>
           <button
-            onClick={fetchForge}
+            onClick={() => {
+              fetchForge();
+              fetchMempoolFee();
+            }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/15"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
@@ -394,9 +593,16 @@ export default function OrbitalForgeTab({
                   <button
                     onClick={() => handleClaimCat(c.code)}
                     disabled={isBusy || !walletAddress || bal < 1}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition disabled:opacity-40 ${acc.btn}`}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition disabled:opacity-40 inline-flex items-center gap-1 ${acc.btn}`}
                   >
-                    {isBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : tr("Claim", "领取")}
+                    {isBusy ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>{tr("Open Sage...", "打开 Sage...")}</span>
+                      </>
+                    ) : (
+                      tr("Claim", "领取")
+                    )}
                   </button>
                 </div>
 
@@ -426,9 +632,9 @@ export default function OrbitalForgeTab({
         </div>
 
         {activeCatOffer && (
-          <div className="rounded-2xl p-4 bg-emerald-950/60 border border-emerald-400/40 text-emerald-100 space-y-3">
+          <div className="rounded-2xl p-4 bg-emerald-950/75 border-2 border-emerald-400/50 text-emerald-100 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-sm font-bold">
+              <div className="text-sm font-black">
                 {tr(
                   `Active 0-XCH Offer: ${activeCatOffer.amount_whole} $${activeCatOffer.cat_code}`,
                   `当前 0 XCH 报价：${activeCatOffer.amount_whole} $${activeCatOffer.cat_code}`
@@ -436,10 +642,31 @@ export default function OrbitalForgeTab({
               </div>
               <div className="flex flex-wrap gap-2">
                 <button
-                  onClick={() => takeOfferInSage({ offer: activeCatOffer.offer, feeMojos: 0 })}
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold"
+                  onClick={() =>
+                    handleAcceptOfferInSage(
+                      activeCatOffer.offer,
+                      `${activeCatOffer.amount_whole} $${activeCatOffer.cat_code}`
+                    )
+                  }
+                  disabled={busyKey.startsWith("sage_take:")}
+                  className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 disabled:opacity-60"
                 >
-                  {tr("Accept in Sage (0 XCH)", "在 Sage 中接受 (0 XCH)")}
+                  {busyKey.startsWith("sage_take:") ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>{tr("Open Sage Wallet...", "请打开 Sage 钱包...")}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Wallet className="w-3.5 h-3.5" />
+                      <span>
+                        {tr(
+                          `Accept in Sage (fee: ${selectedFeeXch} XCH)`,
+                          `在 Sage 中接受 (费: ${selectedFeeXch} XCH)`
+                        )}
+                      </span>
+                    </>
+                  )}
                 </button>
                 <button
                   onClick={() => copyText("cat_offer", activeCatOffer.offer)}
@@ -451,12 +678,33 @@ export default function OrbitalForgeTab({
                 <button
                   onClick={() => handleVerifyCatClaim(activeCatOffer.claim_id)}
                   disabled={busyKey === `verify_cat:${activeCatOffer.claim_id}`}
-                  className="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 hover:bg-sky-500/30 text-sky-200 text-xs font-bold"
+                  className="px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/50 hover:bg-sky-500/35 text-sky-100 text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-60"
                 >
-                  {tr("Verify On-Chain", "验证链上状态")}
+                  {busyKey === `verify_cat:${activeCatOffer.claim_id}` ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>{tr("Checking Coinset...", "正在查询链上...")}</span>
+                    </>
+                  ) : (
+                    <span>{tr("Verify On-Chain", "验证链上状态")}</span>
+                  )}
                 </button>
               </div>
             </div>
+            {renderFeeSelector()}
+            {inlineOfferNote && (
+              <div
+                className={`rounded-xl px-3 py-2 text-xs font-bold border ${
+                  inlineOfferNote.type === "success"
+                    ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-100"
+                    : inlineOfferNote.type === "pending"
+                    ? "bg-amber-500/20 border-amber-400/50 text-amber-100"
+                    : "bg-rose-500/20 border-rose-400/50 text-rose-100"
+                }`}
+              >
+                {inlineOfferNote.text}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -566,13 +814,18 @@ export default function OrbitalForgeTab({
                   <button
                     onClick={() => handleStartMission(r.key)}
                     disabled={isBusy || hasActive || st.available <= 0 || !walletAddress}
-                    className="w-full py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-xs font-extrabold transition disabled:opacity-40"
+                    className="w-full py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-xs font-extrabold transition disabled:opacity-40 inline-flex items-center justify-center gap-1.5"
                   >
-                    {isBusy
-                      ? tr("Sign in Sage Wallet...", "请在 Sage 钱包签名...")
-                      : hasActive
-                      ? tr("1 Active Mission Max", "已有进行中的任务")
-                      : tr("Reserve & Launch Mission", "锁定资源并启动任务")}
+                    {isBusy ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>{tr("Open Sage Wallet to Sign...", "请打开 Sage 钱包签名...")}</span>
+                      </>
+                    ) : hasActive ? (
+                      tr("1 Active Mission Max", "已有进行中的任务")
+                    ) : (
+                      tr("Reserve & Launch Mission", "锁定资源并启动任务")
+                    )}
                   </button>
                 </div>
               </div>
@@ -619,9 +872,16 @@ export default function OrbitalForgeTab({
                     <button
                       onClick={() => handleGenerateForgeOffer(m.id)}
                       disabled={busyKey === `forge_buy:${m.id}`}
-                      className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold"
+                      className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold inline-flex items-center gap-1.5"
                     >
-                      {tr(`Buy Forged NFT (${pricing.priceXch} XCH)`, `购买锻造 NFT (${pricing.priceXch} XCH)`)}
+                      {busyKey === `forge_buy:${m.id}` ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>{tr("Open Sage Wallet...", "请打开 Sage 钱包...")}</span>
+                        </>
+                      ) : (
+                        tr(`Buy Forged NFT (${pricing.priceXch} XCH)`, `购买锻造 NFT (${pricing.priceXch} XCH)`)
+                      )}
                     </button>
                   )}
                 </div>
@@ -630,31 +890,62 @@ export default function OrbitalForgeTab({
           </div>
 
           {activeForgeOffer && (
-            <div className="rounded-2xl p-4 bg-purple-950/70 border border-purple-400/40 text-purple-100 flex flex-wrap items-center justify-between gap-3">
-              <div className="text-sm font-bold">
-                {activeForgeOffer.forged_nft?.name} · {activeForgeOffer.price_xch} XCH
+            <div className="rounded-2xl p-4 bg-purple-950/75 border-2 border-purple-400/50 text-purple-100 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="text-sm font-black">
+                  {activeForgeOffer.forged_nft?.name} · {activeForgeOffer.price_xch} XCH
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() =>
+                      handleAcceptOfferInSage(
+                        activeForgeOffer.offer,
+                        `${activeForgeOffer.forged_nft?.name || "Forged NFT"} (${activeForgeOffer.price_xch} XCH)`
+                      )
+                    }
+                    disabled={busyKey.startsWith("sage_take:")}
+                    className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5"
+                  >
+                    {busyKey.startsWith("sage_take:") ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>{tr("Open Sage Wallet...", "请打开 Sage 钱包...")}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Wallet className="w-3.5 h-3.5" />
+                        <span>
+                          {tr(
+                            `Accept in Sage (fee: ${selectedFeeXch} XCH)`,
+                            `在 Sage 中接受 (费: ${selectedFeeXch} XCH)`
+                          )}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    onClick={() => copyText("forge_offer", activeForgeOffer.offer)}
+                    className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold"
+                  >
+                    {copiedKey === "forge_offer" ? tr("Copied!", "已复制！") : tr("Copy Offer", "复制报价")}
+                  </button>
+                  <button
+                    onClick={() => handleVerifyForgePurchase(activeForgeOffer.mission_id)}
+                    disabled={busyKey === `forge_verify:${activeForgeOffer.mission_id}`}
+                    className="px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-100 text-xs font-bold inline-flex items-center gap-1.5"
+                  >
+                    {busyKey === `forge_verify:${activeForgeOffer.mission_id}` ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>{tr("Checking Coinset...", "正在查询链上...")}</span>
+                      </>
+                    ) : (
+                      <span>{tr("Verify On-Chain", "验证链上状态")}</span>
+                    )}
+                  </button>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={() => takeOfferInSage({ offer: activeForgeOffer.offer, feeMojos: 0 })}
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold"
-                >
-                  {tr("Accept in Sage Wallet", "在 Sage 钱包中接受")}
-                </button>
-                <button
-                  onClick={() => copyText("forge_offer", activeForgeOffer.offer)}
-                  className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold"
-                >
-                  {copiedKey === "forge_offer" ? tr("Copied!", "已复制！") : tr("Copy Offer", "复制报价")}
-                </button>
-                <button
-                  onClick={() => handleVerifyForgePurchase(activeForgeOffer.mission_id)}
-                  disabled={busyKey === `forge_verify:${activeForgeOffer.mission_id}`}
-                  className="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-bold"
-                >
-                  {tr("Verify On-Chain", "验证链上状态")}
-                </button>
-              </div>
+              {renderFeeSelector()}
             </div>
           )}
         </div>
