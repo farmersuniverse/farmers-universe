@@ -24,10 +24,12 @@ import {
   User,
   Check,
   X,
+  Flame,
 } from "lucide-react";
 import { API_BASE_URL, resolveAssetImage } from "../lib/config.js";
 import { signCommanderMessage, takeOfferInSage } from "../lib/sageWallet.js";
 import { useI18n } from "../lib/i18n.jsx";
+import OrbitalForgeTab from "./OrbitalForgeTab.jsx";
 
 const RARITY_STYLES = {
   Epic: {
@@ -93,6 +95,21 @@ const POSTURE_CARDS = [
     credTextZh: "25% $CRED 积分",
     perk: "Free hull restoration back up to 100% on off-weather days.",
     perkZh: "在非加成天气日免费将船体状态恢复至 100%。",
+  },
+  {
+    key: "mission",
+    title: "Orbital Mission",
+    titleZh: "轨道锻造任务",
+    icon: Flame,
+    accent: "purple",
+    hullDelta: "-5% Hull / day",
+    hullDeltaZh: "-5% 船体耐久 / 天",
+    resText: "0% $ENG & $BIO",
+    resTextZh: "0% $ENG 与 $BIO",
+    credText: "0% $CRED · +10 Dust/Set",
+    credTextZh: "0% $CRED · +10 星尘/套",
+    perk: "Advances your active Orbital Forge mission by +1 day and generates Starlight Dust (Full Sets only) to discount Forged NFTs down to 0.01 XCH.",
+    perkZh: "推进当前轨道锻造任务 +1 天，完整套装额外产出星尘，将动态锻造 NFT 价格降至 0.01 XCH。",
   },
 ];
 
@@ -1064,6 +1081,7 @@ export default function Chapter1Hub({
         <div className="inline-flex p-1 rounded-2xl bg-white/90 dark:bg-space-900/90 border border-slate-200 dark:border-white/10 shadow-sm">
           {[
             { id: "mission", label: tr("Mission Control", "任务控制中心"), icon: Rocket },
+            { id: "forge", label: tr("Orbital Forge & CATs", "轨道锻造与 CAT"), icon: Flame },
             {
               id: "gear",
               label: tr(
@@ -1931,7 +1949,7 @@ export default function Chapter1Hub({
                   </div>
                 )}
 
-                <div className="grid md:grid-cols-3 gap-3.5">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                   {POSTURE_CARDS.map((p) => {
                     const Icon = p.icon;
                     const selected = (player?.posture || "production") === p.key;
@@ -2296,6 +2314,22 @@ export default function Chapter1Hub({
             </div>
           </div>
         </div>
+      )}
+
+      {/* ================================================================= */}
+      {/* SUB-TAB 1B: ORBITAL FORGE & OFFICIAL CATS (CRED / ENG / BIO)      */}
+      {/* ================================================================= */}
+      {subTab === "forge" && (
+        <OrbitalForgeTab
+          walletAddress={walletAddress}
+          playerData={playerData}
+          requestSignedNonce={requestSignedNonce}
+          onRefreshAll={() => {
+            fetchPublicData();
+            if (activeWallet) fetchPlayer(activeWallet, true);
+          }}
+          onOpenMissionControl={() => setSubTab("mission")}
+        />
       )}
 
       {/* ================================================================= */}
