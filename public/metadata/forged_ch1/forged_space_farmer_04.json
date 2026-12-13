@@ -1,0 +1,64 @@
+{
+  "format": "CHIP-0007",
+  "name": "Space-Farmer Forged #0004",
+  "description": "Recruited and outfitted via a Chapter 1 Orbital Forge Rescue mission powered by $BIO and $CRED. Distinct from the original evacuation waves, this limited-edition animated Forged Space-Farmer anchors elite Full Sets across First Orbit and beyond.",
+  "minting_tool": "Farmers Universe Orbital Forge",
+  "sensitive_content": false,
+  "series_number": 4,
+  "series_total": 10,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Space-Farmer"
+    },
+    {
+      "trait_type": "Origin",
+      "value": "Orbital Forge"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "Chapter 1 Forged"
+    },
+    {
+      "trait_type": "Media",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Design Variant",
+      "value": "#04"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 250
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "origin": "orbital_forge",
+    "chapter_forged": 1,
+    "animated": true,
+    "category": "space_farmer",
+    "variant": 4
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Rover Forged #0010",
+  "description": "Assembled inside the Orbital Forge from refined $ENG and $CRED during Chapter 1. This limited-edition animated Forged Astro-Rover is built outside the rescue waves, pulsing with Starlight-tempered shielding for heavy orbital harvests.",
+  "minting_tool": "Farmers Universe Orbital Forge",
+  "sensitive_content": false,
+  "series_number": 10,
+  "series_total": 10,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Rover"
+    },
+    {
+      "trait_type": "Origin",
+      "value": "Orbital Forge"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "Chapter 1 Forged"
+    },
+    {
+      "trait_type": "Media",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Design Variant",
+      "value": "#02"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 120
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "origin": "orbital_forge",
+    "chapter_forged": 1,
+    "animated": true,
+    "category": "astro_rover",
+    "variant": 2
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format": "CHIP-0007",
+  "name": "Astro-Plot Forged #0005",
+  "description": "Terraformed in deep orbit through a Chapter 1 Orbital Forge mission fueled by $BIO, $ENG, and $CRED. Unlike rescue-wave habitats, this limited-edition animated Forged Astro-Plot was engineered directly in space and carries the shimmering resonance of Starlight Dust.",
+  "minting_tool": "Farmers Universe Orbital Forge",
+  "sensitive_content": false,
+  "series_number": 5,
+  "series_total": 10,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Astro-Plot"
+    },
+    {
+      "trait_type": "Origin",
+      "value": "Orbital Forge"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "Chapter 1 Forged"
+    },
+    {
+      "trait_type": "Media",
+      "value": "Animated GIF"
+    },
+    {
+      "trait_type": "Design Variant",
+      "value": "#05"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 100
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "origin": "orbital_forge",
+    "chapter_forged": 1,
+    "animated": true,
+    "category": "astro_plot",
+    "variant": 5
+  }
+}
