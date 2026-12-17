@@ -20,11 +20,14 @@ import {
   Moon,
   Download,
   Activity,
+  Smartphone,
+  BarChart3,
 } from "lucide-react";
 import QRCode from "qrcode";
 import ExplorerTab from "./components/ExplorerTab.jsx";
 import Chapter1Hub from "./components/Chapter1Hub.jsx";
 import WhitelistTab from "./components/WhitelistTab.jsx";
+import InstallAppModal, { usePwaInstall } from "./components/InstallAppModal.jsx";
 import {
   API_BASE_URL,
   BURN_ADDRESS,
@@ -155,6 +158,7 @@ function localizeTrack(t, tr) {
 
 export default function App() {
   const { lang, isZh, toggleLang, tr } = useI18n();
+  const pwa = usePwaInstall();
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("fu-theme") === "dark" ? "dark" : "light";
@@ -184,6 +188,10 @@ export default function App() {
       root.classList.add("dark");
     } else {
       root.classList.remove("dark");
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#060812" : "#f6fbf4");
     }
     try {
       localStorage.setItem("fu-theme", theme);
@@ -991,6 +999,19 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Install Web App (PWA) button when installable / on mobile */}
+            {pwa.canShowHeaderBtn && (
+              <button
+                onClick={pwa.triggerInstall}
+                className="flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-xl bg-cyan-100/80 hover:bg-cyan-200/80 border border-cyan-300/70 text-cyan-800 dark:bg-cyan-500/15 dark:hover:bg-cyan-500/25 dark:border-cyan-400/35 dark:text-cyan-300 text-xs font-bold leading-4 transition touch-manipulation shrink-0"
+                title={tr("Install Farmers Universe App", "安装 Farmers Universe 应用")}
+                aria-label={tr("Install Farmers Universe App", "安装 Farmers Universe 应用")}
+              >
+                <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden md:inline">{tr("Install App", "安装应用")}</span>
+              </button>
+            )}
+
             {/* Language Toggle (EN <-> 中文) */}
             <button
               onClick={toggleLang}
@@ -2029,6 +2050,22 @@ export default function App() {
             © {new Date().getFullYear()} Farmers Universe · {tr("Chia Network", "Chia 网络")}
           </span>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            {!pwa.isStandalone && (
+              <button
+                onClick={pwa.triggerInstall}
+                className="text-cyan-700 hover:text-cyan-800 dark:text-cyan-300 dark:hover:text-cyan-200 font-semibold inline-flex items-center gap-1 touch-manipulation"
+              >
+                <Smartphone className="w-3 h-3" /> {tr("Install App", "安装应用")}
+              </button>
+            )}
+            <a
+              href="https://farmersuniverse.vitrinesolaire.fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-700 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200 font-semibold inline-flex items-center gap-1"
+            >
+              <BarChart3 className="w-3 h-3" /> {tr("Community Hub (@Ze_Dingue)", "社区看板 (@Ze_Dingue)")} <ExternalLink className="w-3 h-3" />
+            </a>
             <button
               onClick={openDonateModal}
               className="text-amber-700 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200 font-semibold inline-flex items-center gap-1 touch-manipulation"
@@ -2052,6 +2089,13 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <InstallAppModal
+        open={pwa.showGuide}
+        onClose={() => pwa.setShowGuide(false)}
+        isIos={pwa.isIos}
+        isAndroid={pwa.isAndroid}
+      />
     </div>
   );
 }

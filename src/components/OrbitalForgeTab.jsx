@@ -268,8 +268,8 @@ export default function OrbitalForgeTab({
         showNotice(
           "pending",
           tr(
-            "Still pending in the Chia mempool (not in a block yet). Wait 30–60s and click Verify On-Chain again.",
-            "仍在 Chia 内存池等待打包（尚未出块）。请等待 30–60 秒后再次点击验证。"
+            "Waiting for full Coinset block indexing — Sage may already display your CATs before the block finishes indexing. Wait 30–60s and click Verify On-Chain again (or let the automatic check settle it within 5 minutes).",
+            "等待 Coinset 完整区块索引 — Sage 钱包可能会在区块索引完成前提前显示您的 CAT 代币。请等待 30–60 秒后再次点击链上验证（系统也会在 5 分钟内自动完成结算确认）。"
           ),
           true
         );
@@ -392,7 +392,10 @@ export default function OrbitalForgeTab({
       } else {
         showNotice(
           "pending",
-          tr("Not settled on-chain yet. Accept the offer in Sage and verify after 1 block.", "链上尚未结算。请在 Sage 中接受报价并等待 1 个区块后重新验证。"),
+          tr(
+            "Waiting for full Coinset block indexing. If you already accepted the offer in Sage, wait 30–60s and click Verify again (or let the automatic check confirm it within 5 minutes).",
+            "等待 Coinset 完整区块索引。如果您已在 Sage 中接受报价，请等待 30–60 秒后重新验证（系统也会在 5 分钟内自动确认）。"
+          ),
           true
         );
       }

@@ -25,6 +25,7 @@ import {
   Check,
   X,
   Flame,
+  BarChart3,
 } from "lucide-react";
 import { API_BASE_URL, resolveAssetImage } from "../lib/config.js";
 import { signCommanderMessage, takeOfferInSage } from "../lib/sageWallet.js";
@@ -2453,6 +2454,38 @@ export default function Chapter1Hub({
                   )}
             </span>
           </div>
+
+          {/* Community Dashboard Spotlight (@Ze_Dingue) */}
+          <a
+            href="https://farmersuniverse.vitrinesolaire.fr"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-emerald-300/70 dark:border-emerald-400/25 bg-gradient-to-r from-emerald-50/90 via-teal-50/70 to-cyan-50/80 dark:from-emerald-500/10 dark:via-teal-500/10 dark:to-cyan-500/10 px-4 py-3 hover:border-emerald-400 dark:hover:border-emerald-400/50 transition"
+          >
+            <div className="flex items-start sm:items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-400/40 flex items-center justify-center shrink-0 text-emerald-700 dark:text-emerald-300">
+                <BarChart3 className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5">
+                  <span>{tr("Community Analytics & History", "社区数据分析与历史趋势")}</span>
+                  <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-400/30">
+                    {tr("by @Ze_Dingue", "由 @Ze_Dingue 打造")}
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-snug">
+                  {tr(
+                    "Explore interactive Chapter 1 charts, daily commander progression & fleet statistics on the community hub.",
+                    "在社区数据看板中查看第一章交互式图表、指挥官每日进度与舰队统计。"
+                  )}
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white dark:bg-emerald-400 dark:text-space-950 font-bold text-xs shrink-0 group-hover:brightness-105 transition">
+              <span>{tr("Open Hub", "打开看板")}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </span>
+          </a>
 
           {leaderboard.length === 0 ? (
             <div className="rounded-2xl bg-slate-50 dark:bg-space-950 border border-dashed border-slate-300 dark:border-white/15 p-8 text-center space-y-2">

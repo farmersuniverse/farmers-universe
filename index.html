@@ -2,16 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Farmers Universe — Orbital Migration &amp; Season 0 on Chia Network</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Farmers Universe — Chapter 1, Orbital Forge &amp; Migration on Chia Network</title>
     <meta
       name="description"
-      content="Migrate eligible V1 Farmers Universe NFTs to V2 orbital assets via Sage Wallet (CHIP-0002) and join Season 0 on Chia Network."
+      content="Farmers Universe on Chia Network — Play Chapter 1, claim official CATs, forge animated NFTs, and migrate eligible V1 assets via Sage Wallet (CHIP-0002)."
     />
+    <meta name="theme-color" content="#f6fbf4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Farmers Univ" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <script>
       try {
-        if (localStorage.getItem("fu-theme") === "dark") {
+        var isDark = localStorage.getItem("fu-theme") === "dark";
+        if (isDark) {
           document.documentElement.classList.add("dark");
+        }
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", isDark ? "#060812" : "#f6fbf4");
         }
       } catch (e) {}
     </script>
