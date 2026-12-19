@@ -1438,7 +1438,7 @@ export default function Chapter1Hub({
             </div>
           </div>
 
-          {/* Player Fleet, Hull Condition, Silos & 3 Postures (when wallet selected) */}
+          {/* Player Fleet, Hull Condition, Resources & Postures (when wallet selected) */}
           {activeWallet && /^xch1[0-9a-z]{58}$/.test(activeWallet) && playerData && (
             <div className="space-y-5">
               {/* Commander Profile (Display Name & Owned NFT Avatar) */}
@@ -1713,7 +1713,7 @@ export default function Chapter1Hub({
                 </div>
               </div>
 
-              {/* Hull Condition + Silos 7 Days + Balances */}
+              {/* Hull Condition + Chapter Resources Ledger */}
               <div className="grid lg:grid-cols-2 gap-5">
                 {/* Hull Condition & Quick Repair */}
                 <div className="rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white/90 dark:border-white/10 dark:bg-space-900/80 p-5 sm:p-6 space-y-4 shadow-sm">
@@ -1788,87 +1788,92 @@ export default function Chapter1Hub({
                   )}
                 </div>
 
-                {/* Off-Chain Vault & 7-Day Production Silos */}
+                {/* Chapter Resources Ledger (Chapter N / N-1, No 7-Day Cap) */}
                 <div className="rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white/90 dark:border-white/10 dark:bg-space-900/80 p-5 sm:p-6 space-y-4 shadow-sm">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <Coins className="w-5 h-5 text-emerald-500" />
-                      <span>{tr("Resources & 7-Day Silos", "资源与 7 日储存仓")}</span>
-                    </h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Coins className="w-5 h-5 text-emerald-500" />
+                        <span>{tr("Chapter Resources", "本章资源账户")}</span>
+                      </h3>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+                        {tr("Ch. N/N-1 · No Cap", "N/N-1 章 · 无上限")}
+                      </span>
+                    </div>
                     <span className="text-sm font-black font-mono text-emerald-600 dark:text-emerald-400">
                       {(player?.cred_balance ?? 0).toFixed(2)} $CRED
                     </span>
                   </div>
 
-                  {/* $ENG Silo */}
-                  <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-sky-700 dark:text-cyan-300 inline-flex items-center gap-1">
-                        <BatteryCharging className="w-3.5 h-3.5" /> {tr("$ENG Silo", "$ENG 储存仓")}
-                      </span>
-                      <span className="font-mono text-slate-700 dark:text-slate-200">
-                        {player?.eng_silo ?? 0} / {displayProj?.siloCapEng ?? 0}{" "}
-                        {tr(
-                          `(+${displayProj?.engPotential ?? 0}/day)`,
-                          `(+${displayProj?.engPotential ?? 0}/天)`
-                        )}
-                      </span>
+                  {/* Uncapped $ENG & $BIO Balances */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="rounded-xl border border-sky-200/80 dark:border-cyan-400/20 bg-sky-50/70 dark:bg-space-950/70 px-3.5 py-2.5">
+                      <div className="flex items-center justify-between text-xs font-semibold text-sky-700 dark:text-cyan-300">
+                        <span className="inline-flex items-center gap-1">
+                          <BatteryCharging className="w-3.5 h-3.5" /> $ENG
+                        </span>
+                        <span className="font-mono text-[11px] text-sky-600/90 dark:text-cyan-300/80">
+                          {tr(
+                            `+${displayProj?.engPotential ?? 0}/day`,
+                            `+${displayProj?.engPotential ?? 0}/天`
+                          )}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-lg font-black font-mono text-slate-900 dark:text-white">
+                        {Number(player?.eng_silo ?? 0).toLocaleString()}
+                      </div>
                     </div>
-                    <div className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-space-950 overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-sky-500 to-cyan-400"
-                        style={{
-                          width: `${
-                            displayProj?.siloCapEng
-                              ? Math.min(100, ((player?.eng_silo || 0) / displayProj.siloCapEng) * 100)
-                              : 0
-                          }%`,
-                        }}
-                      />
+
+                    <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-400/20 bg-emerald-50/70 dark:bg-space-950/70 px-3.5 py-2.5">
+                      <div className="flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1">
+                          <Sprout className="w-3.5 h-3.5" /> $BIO
+                        </span>
+                        <span className="font-mono text-[11px] text-emerald-600/90 dark:text-emerald-300/80">
+                          {tr(
+                            `+${displayProj?.bioPotential ?? 0}/day`,
+                            `+${displayProj?.bioPotential ?? 0}/天`
+                          )}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-lg font-black font-mono text-slate-900 dark:text-white">
+                        {Number(player?.bio_silo ?? 0).toLocaleString()}
+                      </div>
                     </div>
                   </div>
 
-                  {/* $BIO Silo */}
-                  <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1">
-                        <Sprout className="w-3.5 h-3.5" /> {tr("$BIO Silo", "$BIO 储存仓")}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span>
+                        {tr("Projected Score:", "预计积分：")}{" "}
+                        <strong className="font-mono text-slate-900 dark:text-white">
+                          {(displayProj?.scoreFinal ?? 0).toLocaleString()} {tr("pts", "分")}
+                        </strong>
                       </span>
-                      <span className="font-mono text-slate-700 dark:text-slate-200">
-                        {player?.bio_silo ?? 0} / {displayProj?.siloCapBio ?? 0}{" "}
-                        {tr(
-                          `(+${displayProj?.bioPotential ?? 0}/day)`,
-                          `(+${displayProj?.bioPotential ?? 0}/天)`
-                        )}
+                      <span>
+                        {tr("Exploration Pity:", "探索保底进度：")}{" "}
+                        <strong className="font-mono text-sky-700 dark:text-cyan-300">
+                          {player?.exploration_pity ?? 0} / 14
+                        </strong>
                       </span>
+                      {Number(player?.starlight_dust ?? 0) > 0 && (
+                        <span>
+                          {tr("Starlight Dust:", "星尘：")}{" "}
+                          <strong className="font-mono text-amber-600 dark:text-amber-300">
+                            {Number(player?.starlight_dust ?? 0).toLocaleString()}
+                          </strong>
+                        </span>
+                      )}
                     </div>
-                    <div className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-space-950 overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-emerald-500 to-lime-400"
-                        style={{
-                          width: `${
-                            displayProj?.siloCapBio
-                              ? Math.min(100, ((player?.bio_silo || 0) / displayProj.siloCapBio) * 100)
-                              : 0
-                          }%`,
-                        }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
-                    <span>
-                      {tr("Projected Score:", "预计积分：")}{" "}
-                      <strong className="font-mono text-slate-900 dark:text-white">
-                        {(displayProj?.scoreFinal ?? 0).toLocaleString()} {tr("pts", "分")}
-                      </strong>
-                    </span>
-                    <span>
-                      {tr("Exploration Pity:", "探索保底进度：")}{" "}
-                      <strong className="font-mono text-sky-700 dark:text-cyan-300">
-                        {player?.exploration_pity ?? 0} / 14
-                      </strong>
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSubTab("forge")}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200 transition touch-manipulation"
+                    >
+                      <Flame className="w-3.5 h-3.5" />
+                      <span>{tr("Claim CATs & Forge", "领取 CAT 与锻造")}</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
                   </div>
                 </div>
               </div>
