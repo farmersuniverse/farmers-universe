@@ -357,8 +357,8 @@ export default function OrbitalForgeTab({
       showNotice(
         "success",
         tr(
-          `Forged NFT offer ready (${data.price_xch} XCH, ${data.dust_used} Starlight Dust applied)! Accept in Sage within 40 min.`,
-          `锻造 NFT 报价已生成（${data.price_xch} XCH，已抵扣 ${data.dust_used} 星尘）！请在 40 分钟内于 Sage 接受。`
+          `Forged NFT offer ready (${data.price_xch} XCH + 10% NFT royalty, ${data.dust_used} Starlight Dust applied)! Accept in Sage within 40 min.`,
+          `锻造 NFT 报价已生成（${data.price_xch} XCH + 10% NFT 版税，已抵扣 ${data.dust_used} 星尘）！请在 40 分钟内于 Sage 接受。`
         ),
         true
       );
@@ -722,8 +722,8 @@ export default function OrbitalForgeTab({
             </div>
             <h3 className="text-lg sm:text-xl font-black mt-0.5">
               {tr(
-                `Your Starlight Dust: ${dust.toLocaleString()} / 1,000 → Forge Price: ${pricing.priceXch} XCH`,
-                `您的星尘：${dust.toLocaleString()} / 1,000 → 当前锻造价：${pricing.priceXch} XCH`
+                `Your Starlight Dust: ${dust.toLocaleString()} / 1,000 → Forge Price: ${pricing.priceXch} XCH (+10% royalty)`,
+                `您的星尘：${dust.toLocaleString()} / 1,000 → 当前锻造价：${pricing.priceXch} XCH（+10% 版税）`
               )}
             </h3>
           </div>
@@ -739,8 +739,8 @@ export default function OrbitalForgeTab({
         </div>
         <p className="text-xs text-slate-300">
           {tr(
-            "Full Sets in Orbital Mission posture generate +10 Starlight Dust per Full Set per snapshot (Duos earn 0 Dust). 1,000 Dust (= 10 Full Sets × 10 mission days) lowers any Forged NFT from 1.00 XCH down to the 0.01 XCH floor. Unused Dust carries over to the next Chapter.",
-            "处于「轨道锻造任务」姿态的完整套装每个快照产出 +10 星尘/套（双人组合不产星尘）。累计 1,000 星尘可将任意锻造 NFT 从 1.00 XCH 降至最低 0.01 XCH，未使用星尘自动保留至下一章。"
+            "Full Sets in Orbital Mission posture generate +10 Starlight Dust per Full Set per snapshot (Duos earn 0 Dust). 1,000 Dust (= 10 Full Sets × 10 mission days) lowers any Forged NFT from 1.00 XCH down to the 0.01 XCH floor (+10% on-chain NFT royalty added automatically by Sage Wallet). Unused Dust carries over to the next Chapter.",
+            "处于「轨道锻造任务」姿态的完整套装每个快照产出 +10 星尘/套（双人组合不产星尘）。累计 1,000 星尘可将任意锻造 NFT 从 1.00 XCH 降至最低 0.01 XCH（在 Sage 钱包确认时会自动附加 10% 链上 NFT 版税），未使用星尘自动保留至下一章。"
           )}
         </p>
       </div>
@@ -883,7 +883,10 @@ export default function OrbitalForgeTab({
                           <span>{tr("Open Sage Wallet...", "请打开 Sage 钱包...")}</span>
                         </>
                       ) : (
-                        tr(`Buy Forged NFT (${pricing.priceXch} XCH)`, `购买锻造 NFT (${pricing.priceXch} XCH)`)
+                        tr(
+                          `Buy Forged NFT (${pricing.priceXch} XCH + 10% royalty)`,
+                          `购买锻造 NFT (${pricing.priceXch} XCH + 10% 版税)`
+                        )
                       )}
                     </button>
                   )}
@@ -895,8 +898,19 @@ export default function OrbitalForgeTab({
           {activeForgeOffer && (
             <div className="rounded-2xl p-4 bg-purple-950/75 border-2 border-purple-400/50 text-purple-100 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="text-sm font-black">
-                  {activeForgeOffer.forged_nft?.name} · {activeForgeOffer.price_xch} XCH
+                <div>
+                  <div className="text-sm font-black">
+                    {activeForgeOffer.forged_nft?.name} · {activeForgeOffer.price_xch} XCH{" "}
+                    <span className="text-xs font-bold text-purple-300">
+                      {tr("(+10% NFT royalty)", "（+10% NFT 版税）")}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-purple-200/80">
+                    {tr(
+                      `Total in Sage: ${(Number(activeForgeOffer.price_xch || 0) * 1.1).toFixed(4)} XCH (excl. Chia network fee)`,
+                      `Sage 合计支付：${(Number(activeForgeOffer.price_xch || 0) * 1.1).toFixed(4)} XCH（不含 Chia 网络手续费）`
+                    )}
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button
