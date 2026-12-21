@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Farmers Universe — Official Whitepaper v1.1</title>
+  <title>Farmers Universe — Official Whitepaper v1.2</title>
   <meta name="description" content="Complete technical, economic, and gameplay specification of Farmers Universe on Chia Network." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -743,7 +743,7 @@
             <tr>
               <td><strong><span class="lang-en">Irreversible plot lock-in</span><span class="lang-fr">Parcelles irréversibles</span><span class="lang-zh">不可逆地块锁定</span></strong></td>
               <td><span class="lang-en">Plots converted into livestock buildings could never be reverted, freezing the economy.</span><span class="lang-fr">Impossible de reconvertir une parcelle animale en parcelle vierge, bloquant toute adaptation.</span><span class="lang-zh">地块一旦改造为畜牧建筑便无法还原，彻底锁死了经济调节空间。</span></td>
-              <td><strong><span class="lang-en">Dynamic daily Postures switchable at any time between snapshots.</span><span class="lang-fr">3 Postures quotidiennes librement modifiables à tout moment entre deux snapshots.</span><span class="lang-zh">动态每日战术姿态，可在任意两次快照之间随时自由切换。</span></strong></td>
+              <td><strong><span class="lang-en">Dynamic daily Postures switchable at any time between snapshots.</span><span class="lang-fr">4 Postures quotidiennes librement modifiables à tout moment entre deux snapshots.</span><span class="lang-zh">动态每日战术姿态，可在任意两次快照之间随时自由切换。</span></strong></td>
             </tr>
             <tr>
               <td><strong><span class="lang-en">16-CAT UTXO friction</span><span class="lang-fr">Friction UTXO des 16 CATs</span><span class="lang-zh">16 种 CAT 的 UTXO 摩擦</span></strong></td>
@@ -1187,7 +1187,7 @@ BIO_raw = P×14×M(plot)  + F×4×M(farmer) + C×1×M(capsule) + FullSets×2 + D
         </div>
         <div class="card">
           <h4>⏱️ <span class="lang-en">Random Daily Snapshots & 24h Cooldown</span><span class="lang-fr">Snapshots aléatoires & Cooldown 24h</span><span class="lang-zh">每日随机快照与 24 小时冷却</span></h4>
-          <p><span class="lang-en">One snapshot runs every 24h UTC at a secret random time. Any newly received V2 NFT must sit continuously in the wallet for <strong>24 hours</strong> before counting, eliminating NFT-lending exploits.</span><span class="lang-fr">Un snapshot tourne toutes les 24h UTC à une heure aléatoire secrète. Tout NFT V2 nouvellement reçu doit rester <strong>24 heures</strong> en détention continue avant d'être comptabilisé (anti-prêt).</span><span class="lang-zh">每 24 小时 UTC 周期内于保密随机时刻执行一次快照。任何新转入的 V2 NFT 必须在钱包内连续持有满 <strong>24 小时</strong> 后方可计入收益，彻底杜绝 NFT 借贷刷分套利。</span></p>
+          <p><span class="lang-en">One snapshot runs per UTC day at a secret random time, with a guaranteed <strong>minimum 12-hour gap</strong> between consecutive snapshots. Any newly received Actor or Gear NFT must sit continuously in the wallet for <strong>24 hours</strong> before counting, eliminating NFT-lending exploits.</span><span class="lang-fr">Un snapshot tourne chaque jour UTC à une heure aléatoire secrète, avec un <strong>écart minimum garanti de 12 heures</strong> entre deux snapshots consécutifs. Tout NFT Acteur ou Gear nouvellement reçu doit rester <strong>24 heures</strong> en détention continue avant d'être comptabilisé (anti-prêt).</span><span class="lang-zh">每个 UTC 日内于保密随机时刻执行一次快照，相邻两次快照之间保证<strong>至少间隔 12 小时</strong>。任何新转入的角色或装备 NFT 必须在钱包内连续持有满 <strong>24 小时</strong> 后方可计入收益，彻底杜绝 NFT 借贷刷分套利。</span></p>
         </div>
       </div>
     </section>
@@ -1196,14 +1196,14 @@ BIO_raw = P×14×M(plot)  + F×4×M(farmer) + C×1×M(capsule) + FullSets×2 + D
     <section id="s7" class="wp-section">
       <div class="sec-kicker">07 · <span class="lang-en">Daily Gameplay</span><span class="lang-fr">Boucle Quotidienne</span><span class="lang-zh">每日玩法</span></div>
       <h2>
-        <span class="lang-en">Hull Condition, 3 Tactical Postures & Quick Repair</span>
-        <span class="lang-fr">Jauge d'État, 3 Postures Tactiques & Réparation Rapide</span>
-        <span class="lang-zh">船体状态、3 大战术姿态与快速维修</span>
+        <span class="lang-en">Hull Condition, 4 Tactical Postures & Quick Repair</span>
+        <span class="lang-fr">Jauge d'État, 4 Postures Tactiques & Réparation Rapide</span>
+        <span class="lang-zh">船体状态、4 大战术姿态与快速维修</span>
       </h2>
       <p>
-        <span class="lang-en">Every registered farm maintains a <strong>Hull Condition Gauge (<code>H</code>, 0%–100%)</strong> and chooses one of <strong>3 Tactical Postures</strong> at any time between daily snapshots — turning daily weather into a meaningful strategic decision.</span>
-        <span class="lang-fr">Chaque ferme dispose d'une <strong>Jauge d'État (<code>H</code>, 0 % à 100 %)</strong> et choisit l'une des <strong>3 Postures Tactiques</strong> à tout moment entre deux snapshots — transformant la météo du jour en vraie décision stratégique.</span>
-        <span class="lang-zh">每座已注册农场均配有<strong>船体状态条（Hull Condition，<code>H</code>，0%–100%）</strong>，玩家可在两次每日快照之间随时切换 <strong>3 种战术姿态</strong> —— 让每日天气成为真正有深度的策略抉择。</span>
+        <span class="lang-en">Every registered farm maintains a <strong>Hull Condition Gauge (<code>H</code>, 0%–100%)</strong> and chooses one of <strong>4 Tactical Postures</strong> at any time between daily snapshots — turning daily weather into a meaningful strategic decision.</span>
+        <span class="lang-fr">Chaque ferme dispose d'une <strong>Jauge d'État (<code>H</code>, 0 % à 100 %)</strong> et choisit l'une des <strong>4 Postures Tactiques</strong> à tout moment entre deux snapshots — transformant la météo du jour en vraie décision stratégique.</span>
+        <span class="lang-zh">每座已注册农场均配有<strong>船体状态条（Hull Condition，<code>H</code>，0%–100%）</strong>，玩家可在两次每日快照之间随时切换 <strong>4 种战术姿态</strong> —— 让每日天气成为真正有深度的策略抉择。</span>
       </p>
 
       <div class="table-wrap">
@@ -1238,6 +1238,13 @@ BIO_raw = P×14×M(plot)  + F×4×M(farmer) + C×1×M(capsule) + FullSets×2 + D
               <td>0%</td>
               <td><strong>25%</strong></td>
               <td><span class="lang-en">Free repair on unfavorable weather days.</span><span class="lang-fr">Réparation gratuite les jours de météo défavorable.</span><span class="lang-zh">在不利天气日免费修复船体状态。</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="lang-en">4. Orbital Mission</span><span class="lang-fr">4. Mission Orbitale</span><span class="lang-zh">4. 轨道锻造任务（Orbital Mission）</span></strong></td>
+              <td><code>-5%</code></td>
+              <td>0%</td>
+              <td><strong>0%</strong> <span class="lang-en">(+10 Dust/Set)</span><span class="lang-fr">(+10 Dust/Set)</span><span class="lang-zh">（+10 星尘/套）</span></td>
+              <td><span class="lang-en">Advance your active Orbital Forge mission by +1 day and generate <strong>Starlight Dust</strong> (Full Sets only) to discount Animated Forged NFTs down to 0.01 XCH.</span><span class="lang-fr">Fait avancer votre mission Orbital Forge active de +1 jour et génère de la <strong>Starlight Dust</strong> (Full Sets uniquement) pour réduire le prix des NFTs Forged animés jusqu'à 0,01 XCH.</span><span class="lang-zh">推进当前激活的轨道锻造任务 +1 天，完整套装额外产出<strong>星尘（Starlight Dust）</strong>，可将动态锻造 NFT 价格降至 0.01 XCH。</span></td>
             </tr>
           </tbody>
         </table>
@@ -1390,20 +1397,20 @@ Pity Télémétrie :                    S'accumule après chaque résultat non-A
           <div>
             <strong><span class="lang-en">Chapter 1 — 30-Day Orbital Expedition, Official CATs &amp; Orbital Forge</span><span class="lang-fr">Chapitre 1 — Expédition Orbitale 30 jours, CATs officiels &amp; Orbital Forge</span><span class="lang-zh">第 1 章 —— 30 天轨道远征、官方 CAT 与轨道锻造</span></strong>
             <p style="margin:4px 0 0;font-size:0.9rem;">
-              <span class="lang-en">Signed Sage Wallet registration, daily Chia block-hash weather (8 weathers including 4 hostile Deep Orbit events), random daily snapshots with 24h anti-lending cooldown, full fleet dashboard (Hull Condition, 4 Postures including Orbital Mission, uncapped Chapter N / N-1 resource ledger, Quick Repairs, 1,000 $CRED/day fixed pool, 0 XCH CAT claims, Animated Forged NFTs, Exploration Pity &amp; live leaderboard).</span>
-              <span class="lang-fr">Inscription signée Sage Wallet, météo quotidienne (8 météos dont 4 hostiles Deep Orbit), snapshots aléatoires avec cooldown 24h anti-prêt, tableau de bord complet (Jauge d'État, 4 Postures dont Mission Orbitale, registre ressources Chapitre N / N-1 sans plafond 7j, Réparation rapide, enveloppe fixe 1 000 $CRED/j, claims CAT à 0 XCH, NFTs Forged animés, Pity Exploration et classement live).</span>
-              <span class="lang-zh">Sage Wallet 签名注册、每日 Chia 区块哈希天气（含 4 种深空恶劣天气）、带 24 小时防借贷冷却的每日随机快照、完整舰队仪表盘（船体状态、含轨道任务的 4 大战术姿态、无 7 天上限的第 N / N-1 章资源账本、快速维修、每日 1,000 $CRED 固定奖池、0 XCH 官方 CAT 领取、动态锻造 NFT、探索保底及实时排行榜）。</span>
+              <span class="lang-en">Signed Sage Wallet registration, daily Chia block-hash weather (8 weathers including 4 hostile Deep Orbit events), random daily snapshots (min. 12h gap) with 24h anti-lending cooldown, full fleet dashboard (Hull Condition, 4 Postures including Orbital Mission, uncapped Chapter N / N-1 resource ledger, Quick Repairs, 1,000 $CRED/day fixed pool, 0 XCH CAT claims, Animated Forged NFTs, Exploration Pity &amp; live leaderboard).</span>
+              <span class="lang-fr">Inscription signée Sage Wallet, météo quotidienne (8 météos dont 4 hostiles Deep Orbit), snapshots aléatoires (écart min. 12h) avec cooldown 24h anti-prêt, tableau de bord complet (Jauge d'État, 4 Postures dont Mission Orbitale, registre ressources Chapitre N / N-1 sans plafond 7j, Réparation rapide, enveloppe fixe 1 000 $CRED/j, claims CAT à 0 XCH, NFTs Forged animés, Pity Exploration et classement live).</span>
+              <span class="lang-zh">Sage Wallet 签名注册、每日 Chia 区块哈希天气（含 4 种深空恶劣天气）、带 24 小时防借贷冷却与至少 12 小时间隔的每日随机快照、完整舰队仪表盘（船体状态、含轨道任务的 4 大战术姿态、无 7 天上限的第 N / N-1 章资源账本、快速维修、每日 1,000 $CRED 固定奖池、0 XCH 官方 CAT 领取、动态锻造 NFT、探索保底及实时排行榜）。</span>
             </p>
           </div>
         </div>
         <div class="rm-step">
           <span class="rm-tag tag-future"><span class="lang-en">PHASE 2</span><span class="lang-fr">PHASE 2</span><span class="lang-zh">第二阶段</span></span>
           <div>
-            <strong><span class="lang-en">On-Chain CATs, Claims, Burn-to-Credit & Rescue Expeditions</span><span class="lang-fr">CATs On-Chain, Claims, Burn-to-Credit & Expéditions de Sauvetage</span><span class="lang-zh">链上 CAT 代币、领取（Claim）、销毁入账与救援远征</span></strong>
+            <strong><span class="lang-en">Chapter 2+ — Treasury Re-Entry, New Forged Seasons &amp; Governance</span><span class="lang-fr">Chapitre 2+ — Retour en Trésorerie, Nouvelles Saisons Forged &amp; Gouvernance</span><span class="lang-zh">第 2 章及以后 —— 链上回流、新赛季锻造与社区治理</span></strong>
             <p style="margin:4px 0 0;font-size:0.9rem;">
-              <span class="lang-en">Issuance of $CRED, $ENG, $BIO CATs and Rare Item NFTs; on-demand Claims (0% tax on $CRED, degressive $XCH tax on $ENG/$BIO); trustless Burn-to-Credit re-entry; Rank 1 & Rank 2 Rescue Expeditions with dynamic difficulty and automatic Chapter halving.</span>
-              <span class="lang-fr">Émission des 3 CATs ($CRED, $ENG, $BIO) et de la collection des Objets Rares NFTs ; module de Claims à la demande (0 % sur $CRED, taxe $XCH dégressive sur $ENG/$BIO) ; Burn-to-Credit trustless ; Expéditions Rang 1 & Rang 2 avec difficulté dynamique et halving automatique à chaque nouveau Chapitre.</span>
-              <span class="lang-zh">发行 $CRED、$ENG、$BIO 三种 CAT 代币及稀有远征装备 NFT；按需链上领取（$CRED 0% 项目税，$ENG/$BIO 递减 $XCH 税）；去信任化销毁入账（Burn-to-Credit）回流机制；支持动态难度与自动章节减半的 1 级与 2 级救援远征。</span>
+              <span class="lang-en">On-chain CAT re-entry into the closed-loop game treasury (deposit $CRED/$ENG/$BIO back in-game without burning fixed supply), Chapter 2+ Orbital Forge seasons with new Animated Forged collections, dynamic difficulty scaling, automatic Chapter halving, and $CRED community governance.</span>
+              <span class="lang-fr">Ré-injection on-chain des CATs vers la trésorerie fermée du jeu (retour in-game de $CRED/$ENG/$BIO sans burn de la supply fixe), saisons Orbital Forge Chapitre 2+ avec de nouvelles collections Forged animées, difficulté dynamique, halving automatique entre Chapitres et gouvernance communautaire via $CRED.</span>
+              <span class="lang-zh">链上 CAT 代币回流至闭环游戏国库（将 $CRED/$ENG/$BIO 存回游戏内且不销毁固定总供应量）、第 2 章及以后的新赛季轨道锻造与全新动态锻造 NFT 系列、动态难度调节、跨章节自动减半机制，以及基于 $CRED 的社区治理。</span>
             </p>
           </div>
         </div>
@@ -1411,9 +1418,9 @@ Pity Télémétrie :                    S'accumule après chaque résultat non-A
     </section>
 
     <footer>
-      <span class="lang-en"><strong>Farmers Universe</strong> · Official Whitepaper v1.1 · Updated December 2026 · Built for the Chia Network community</span>
-      <span class="lang-fr"><strong>Farmers Universe</strong> · Whitepaper Officiel v1.1 · Mis à jour en décembre 2026 · Conçu pour la communauté Chia Network</span>
-      <span class="lang-zh"><strong>Farmers Universe</strong> · 官方白皮书 v1.1 · 2026 年 12 月更新 · 为 Chia Network 社区打造</span><br/>
+      <span class="lang-en"><strong>Farmers Universe</strong> · Official Whitepaper v1.2 · Updated December 2026 · Built for the Chia Network community</span>
+      <span class="lang-fr"><strong>Farmers Universe</strong> · Whitepaper Officiel v1.2 · Mis à jour en décembre 2026 · Conçu pour la communauté Chia Network</span>
+      <span class="lang-zh"><strong>Farmers Universe</strong> · 官方白皮书 v1.2 · 2026 年 12 月更新 · 为 Chia Network 社区打造</span><br/>
       <span class="lang-en">Website: <a href="https://farmersuniverse.com">farmersuniverse.com</a> · Contact: contact@farmersuniverse.com</span>
       <span class="lang-fr">Site officiel : <a href="https://farmersuniverse.com">farmersuniverse.com</a> · Contact : contact@farmersuniverse.com</span>
       <span class="lang-zh">官方网站：<a href="https://farmersuniverse.com">farmersuniverse.com</a> · 联系邮箱：contact@farmersuniverse.com</span>
@@ -1437,9 +1444,9 @@ Pity Télémétrie :                    S'accumule après chaque résultat non-A
       document.getElementById('btn-zh').classList.toggle('active', normalized === 'zh');
 
       const titles = {
-        en: 'Farmers Universe — Official Whitepaper v1.1',
-        fr: 'Farmers Universe — Whitepaper Officiel v1.1',
-        zh: 'Farmers Universe — 官方白皮书 v1.1'
+        en: 'Farmers Universe — Official Whitepaper v1.2',
+        fr: 'Farmers Universe — Whitepaper Officiel v1.2',
+        zh: 'Farmers Universe — 官方白皮书 v1.2'
       };
       document.title = titles[normalized] || titles.en;
 
