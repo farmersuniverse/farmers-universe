@@ -220,6 +220,7 @@ function translatePosture(posture, tr) {
   if (key === "production") return tr("Production", "生产模式");
   if (key === "exploration") return tr("Exploration", "探索模式");
   if (key === "maintenance") return tr("Maintenance", "维护模式");
+  if (key === "mission") return tr("Orbital Mission", "轨道锻造任务");
   return posture || "";
 }
 
@@ -1639,7 +1640,7 @@ export default function Chapter1Hub({
                   <div className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
                     {tr("Full Sets:", "Full Set（完整套装）：")} {displayProj?.fleet?.fullSets ?? 0} ·{" "}
                     {tr("Duos:", "双人组：")}{" "}
-                    {(displayProj?.fleet?.duoAuto ?? 0) + (displayProj?.fleet?.duoManual ?? 0)}
+                    {(displayProj?.fleet?.duoAuto ?? 0) + (displayProj?.fleet?.duoManual ?? 0) + (displayProj?.fleet?.duoMech ?? 0)}
                   </div>
                 </div>
 
@@ -2558,7 +2559,15 @@ export default function Chapter1Hub({
                       </td>
                       <td className="py-3 pr-3 font-mono">{row.full_sets}</td>
                       <td className="py-3 pr-3 font-mono">{row.gear_count}</td>
-                      <td className="py-3 pr-3 capitalize">{translatePosture(row.posture, tr)}</td>
+                      <td
+                        className={`py-3 pr-3 capitalize ${
+                          row.posture === "mission"
+                            ? "font-semibold text-purple-600 dark:text-purple-300"
+                            : ""
+                        }`}
+                      >
+                        {translatePosture(row.posture, tr)}
+                      </td>
                       <td className="py-3 pr-3 font-mono">{row.hull_condition}%</td>
                       <td className="py-3 pr-3 text-right font-mono">{row.last_score.toLocaleString()}</td>
                       <td className="py-3 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">
