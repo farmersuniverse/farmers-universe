@@ -110,20 +110,20 @@ const TRACK_ACCENTS = {
 
 const TRACK_ZH = {
   astro_plot: {
-    title: "Astro-Plot V2（星际农田）",
-    ratioLabel: "2 块 V1 农田、4 块 XPLOTS，或 1 块农田 + 2 块 XPLOTS → 1 块 Astro-Plot V2",
-    shortRatioLabel: "2 V1 农田 / 4 XPLOTS → 1 Astro-Plot V2",
+    title: "Astro-Plot（星际农田）",
+    ratioLabel: "4 块 V1 农田、8 块 XPLOTS，或任意 8 分组合 → 1 块 Astro-Plot",
+    shortRatioLabel: "4 V1 农田 / 8 XPLOTS → 1 Astro-Plot",
     inputCategoryLabel: "Plots / XPLOTS",
     description:
-      "轨道生态穹顶农田，由 2 块符合条件的 V1 农田（每块 2 分）、4 块符合条件的 XPLOTS（每块 1 分），或 1 块农田 + 2 块 XPLOTS（共 4 分）铸造而成。第 0 赛季核心产出引擎。",
+      "轨道生态穹顶农田，需凑满 8 分铸造：4 块符合条件的 V1 农田（每块 2 分）、8 块符合条件的 XPLOTS（每块 1 分），或任意 8 分组合（例如 2 块农田 + 4 块 XPLOTS）。",
   },
   astro_rover: {
-    title: "Astro-Rover V2（星际漫游车）",
-    ratioLabel: "2 台 V1 拖拉机 → 1 台 Astro-Rover V2",
-    shortRatioLabel: "2 台 V1 拖拉机 → 1 台 Astro-Rover V2",
+    title: "Astro-Rover（星际漫游车）",
+    ratioLabel: "4 台 V1 拖拉机 → 1 台 Astro-Rover",
+    shortRatioLabel: "4 台 V1 拖拉机 → 1 台 Astro-Rover",
     inputCategoryLabel: "Tractors（拖拉机）",
     description:
-      "由 2 台符合条件的 V1 拖拉机铸造而成的重型太空收割车，用于耕作轨道风化层。",
+      "由 4 台符合条件的 V1 拖拉机铸造而成的重型太空收割车，用于耕作轨道风化层。",
   },
   capsule: {
     title: "Escape Capsule（逃生舱）",
@@ -131,15 +131,15 @@ const TRACK_ZH = {
     shortRatioLabel: "10 名 V1 农夫 → 1 个逃生舱",
     inputCategoryLabel: "Farmers（农夫）",
     description:
-      "紧急求生舱，将 10 名符合条件的 V1 农夫撤离崩塌中的轨道航线。随着撤离愈发凶险，现在需要 3 个逃生舱（30 名 V1 农夫）才能铸造 1 名幸存的 Space-Farmer（太空农夫）。",
+      "紧急求生舱，将 10 名符合条件的 V1 农夫撤离崩塌中的轨道航线。随着撤离愈发凶险，现在需要 4 个逃生舱（40 名 V1 农夫）才能铸造 1 名幸存的 Space-Farmer（太空农夫）。",
   },
   space_farmer: {
     title: "Space-Farmer（太空农夫）",
-    ratioLabel: "步骤 B：3 个逃生舱 → 1 名 Space-Farmer（太空农夫）",
-    shortRatioLabel: "3 个逃生舱 → 1 名太空农夫",
+    ratioLabel: "步骤 B：4 个逃生舱 → 1 名 Space-Farmer（太空农夫）",
+    shortRatioLabel: "4 个逃生舱 → 1 名太空农夫",
     inputCategoryLabel: "Escape Capsules（逃生舱）",
     description:
-      "随着时间所剩无几，撤离越发险象环生：如今每 30 名 V1 农夫中仅有 1 人能幸存穿越。合并 3 个 Escape Capsule（逃生舱，共 30 名 V1 农夫）即可唤醒 1 名 Space-Farmer（太空农夫）。",
+      "随着时间所剩无几，撤离越发险象环生：如今每 40 名 V1 农夫中仅有 1 人能幸存穿越。合并 4 个 Escape Capsule（逃生舱，共 40 名 V1 农夫）即可唤醒 1 名 Space-Farmer（太空农夫）。",
   },
 };
 
@@ -568,9 +568,14 @@ export default function App() {
     if (track.categoryWeights) {
       const plots = (userNfts.Plots || []).map((n) => n.launcher_id);
       const xplots = (userNfts.XPlots || []).map((n) => n.launcher_id);
-      if (plots.length >= 2) return plots.slice(0, 2);
-      if (plots.length >= 1 && xplots.length >= 2) return [plots[0], ...xplots.slice(0, 2)];
-      if (xplots.length >= 4) return xplots.slice(0, 4);
+      const target = track.requiredWeight || 8;
+      const maxPlots = Math.min(plots.length, Math.floor(target / 2));
+      for (let p = maxPlots; p >= 0; p--) {
+        const neededX = target - p * 2;
+        if (xplots.length >= neededX) {
+          return [...plots.slice(0, p), ...xplots.slice(0, neededX)];
+        }
+      }
       return [];
     }
     return eligibleForCurrentTrack.length >= track.requiredCount
@@ -580,7 +585,7 @@ export default function App() {
 
   const autoBatchIds = computeAutoBatch();
 
-  // Auto-Batch: selects exact required batch (2 Plots / 1 Plot+2 XPLOTS / 4 XPLOTS, 2 Tractors, 10 Farmers, or 2 Capsules)
+  // Auto-Batch: selects exact required batch (8 pts Plots/XPLOTS, 4 Tractors, 10 Farmers, or 4 Capsules)
   function handleAutoBatch() {
     if (!autoBatchIds.length) return;
     setSelectedIds(autoBatchIds);

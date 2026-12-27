@@ -35,29 +35,29 @@ export const MIGRATION_TRACKS = [
   {
     key: "astro_plot",
     title: "Astro-Plot V2",
-    ratioBadge: "2:1 / 4:1",
-    ratioLabel: "2 Plots V1, 4 XPLOTS, or 1 Plot + 2 XPLOTS → 1 Astro-Plot V2",
+    ratioBadge: "4:1 / 8:1",
+    ratioLabel: "4 Plots V1, 8 XPLOTS, or any 8-pt mix → 1 Astro-Plot",
     inputCategory: "Plots",
     categoryWeights: { Plots: 2, XPlots: 1 },
-    requiredWeight: 4,
-    requiredCount: 2,
+    requiredWeight: 8,
+    requiredCount: 4,
     season0Power: 100,
     previewImage: "/images/actors/astro_plot_01.webp",
     accent: "emerald",
     description:
-      "Orbital biodome farm plot forged from 2 eligible V1 Plots (2 pts each), 4 eligible XPLOTS (1 pt each), or 1 Plot + 2 XPLOTS (4 pts total). Core yield engine for Season 0.",
+      "Orbital biodome farm plot forged from 8 points total: 4 eligible V1 Plots (2 pts each), 8 eligible XPLOTS (1 pt each), or any 8-point combination (e.g. 2 Plots + 4 XPLOTS).",
   },
   {
     key: "astro_rover",
     title: "Astro-Rover V2",
-    ratioLabel: "2 Tractors V1 → 1 Astro-Rover V2",
+    ratioLabel: "4 Tractors V1 → 1 Astro-Rover",
     inputCategory: "Tractors",
-    requiredCount: 2,
+    requiredCount: 4,
     season0Power: 120,
     previewImage: "/images/actors/astro_rover_01.webp",
     accent: "sky",
     description:
-      "Heavy-duty space harvester forged from 2 eligible V1 Tractors to work orbital regolith.",
+      "Heavy-duty space harvester forged from 4 eligible V1 Tractors to work orbital regolith.",
   },
   {
     key: "capsule",
@@ -69,19 +69,19 @@ export const MIGRATION_TRACKS = [
     previewImage: "/images/actors/capsule_01.webp",
     accent: "amber",
     description:
-      "Emergency survival pod evacuating 10 eligible V1 Farmers through the collapsing orbital lanes. As the exodus grows deadlier, 3 Capsules (30 V1 Farmers) are now needed to forge 1 surviving Space-Farmer.",
+      "Emergency survival pod evacuating 10 eligible V1 Farmers through the collapsing orbital lanes. As the exodus grows deadlier, 4 Capsules (40 V1 Farmers) are now needed to forge 1 surviving Space-Farmer.",
   },
   {
     key: "space_farmer",
     title: "Space-Farmer",
-    ratioLabel: "Step B: 3 Escape Capsules → 1 Space-Farmer",
+    ratioLabel: "Step B: 4 Escape Capsules → 1 Space-Farmer",
     inputCategory: "capsule",
-    requiredCount: 3,
+    requiredCount: 4,
     season0Power: 250,
     previewImage: "/images/actors/space_farmer_03.webp",
     accent: "violet",
     description:
-      "As time runs out, evacuation grows ever more perilous: only 1 in 30 V1 Farmers now survives the crossing. Combine 3 Escape Capsules (30 V1 Farmers) to awaken 1 Space-Farmer.",
+      "As time runs out, evacuation grows ever more perilous: only 1 in 40 V1 Farmers now survives the crossing. Combine 4 Escape Capsules (40 V1 Farmers) to awaken 1 Space-Farmer.",
   },
 ];
 
