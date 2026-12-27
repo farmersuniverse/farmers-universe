@@ -41,7 +41,7 @@ export const MIGRATION_TRACKS = [
     categoryWeights: { Plots: 2, XPlots: 1 },
     requiredWeight: 8,
     requiredCount: 4,
-    season0Power: 100,
+    season0Power: 170,
     previewImage: "/images/actors/astro_plot_01.webp",
     accent: "emerald",
     description:
@@ -53,7 +53,7 @@ export const MIGRATION_TRACKS = [
     ratioLabel: "4 Tractors V1 → 1 Astro-Rover",
     inputCategory: "Tractors",
     requiredCount: 4,
-    season0Power: 120,
+    season0Power: 160,
     previewImage: "/images/actors/astro_rover_01.webp",
     accent: "sky",
     description:
@@ -68,7 +68,7 @@ export const MIGRATION_TRACKS = [
     categoryWeights: { Farmers: 1, XPlots: 5, Plots: 10, Tractors: 10 },
     requiredWeight: 10,
     requiredCount: 10,
-    season0Power: 25,
+    season0Power: 35,
     previewImage: "/images/actors/capsule_01.webp",
     accent: "amber",
     description:
@@ -80,7 +80,7 @@ export const MIGRATION_TRACKS = [
     ratioLabel: "Step B: 4 Escape Capsules → 1 Space-Farmer",
     inputCategory: "capsule",
     requiredCount: 4,
-    season0Power: 250,
+    season0Power: 140,
     previewImage: "/images/actors/space_farmer_03.webp",
     accent: "violet",
     description:

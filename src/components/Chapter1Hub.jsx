@@ -260,7 +260,7 @@ function computeSimScore({ plots, rovers, farmers, capsules, epicGear, rareGear,
     ...Array(commonGear).fill(0.15),
   ].slice(0, S);
 
-  const oneSetPts = 100 * mP + 120 * mR + 250 * mF + 150 * synM;
+  const oneSetPts = 170 * mP + 160 * mR + 140 * mF + 150 * synM;
   let setsScore = 0;
   for (let k = 1; k <= S; k++) {
     const w = k <= 5 ? 1 : k <= 15 ? 0.75 : k <= 30 ? 0.5 : 0.25;
@@ -269,7 +269,7 @@ function computeSimScore({ plots, rovers, farmers, capsules, epicGear, rareGear,
   }
   const curW = S <= 5 ? 1 : S <= 15 ? 0.75 : S <= 30 ? 0.5 : 0.25;
   const offPts =
-    (remP * 100 * mP + remR * 120 * mR + remF * 250 * mF + capsules * 25 * mC + (dAuto + dMan) * 50 * synM) * curW;
+    (remP * 170 * mP + remR * 160 * mR + remF * 140 * mF + capsules * 35 * mC + (dAuto + dMan) * 50 * synM) * curW;
 
   const gearSum = gearList.reduce((a, b) => a + b, 0);
   const eng = Math.floor(
@@ -1646,10 +1646,10 @@ export default function Chapter1Hub({
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
-                    { key: "astro_plot", label: "Astro-Plots", pts: tr("100 pts · 14 BIO", "100 分 · 14 BIO") },
-                    { key: "astro_rover", label: "Astro-Rovers", pts: tr("120 pts · 10 ENG", "120 分 · 10 ENG") },
-                    { key: "space_farmer", label: "Space-Farmers", pts: tr("250 pts · 6E / 4B", "250 分 · 6E / 4B") },
-                    { key: "capsule", label: "Escape Capsules", pts: tr("25 pts · 1E / 1B", "25 分 · 1E / 1B") },
+                    { key: "astro_plot", label: "Astro-Plots", pts: tr("170 pts · 14 BIO", "170 分 · 14 BIO") },
+                    { key: "astro_rover", label: "Astro-Rovers", pts: tr("160 pts · 10 ENG", "160 分 · 10 ENG") },
+                    { key: "space_farmer", label: "Space-Farmers", pts: tr("140 pts · 6E / 4B", "140 分 · 6E / 4B") },
+                    { key: "capsule", label: "Escape Capsules", pts: tr("35 pts · 1E / 1B", "35 分 · 1E / 1B") },
                   ].map((c) => {
                     const owned = playerData.fleet?.total_owned?.[c.key] ?? 0;
                     const elig = playerData.fleet?.eligible?.[c.key] ?? 0;
