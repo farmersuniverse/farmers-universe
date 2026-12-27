@@ -62,14 +62,17 @@ export const MIGRATION_TRACKS = [
   {
     key: "capsule",
     title: "Escape Capsule",
-    ratioLabel: "Step A: 10 Farmers V1 → 1 Escape Capsule",
+    ratioBadge: "10 pts",
+    ratioLabel: "Step A: 10 pts (10 Farmers, 2 XPLOTS, 1 Plot, 1 Tractor, or mix) → 1 Escape Capsule",
     inputCategory: "Farmers",
+    categoryWeights: { Farmers: 1, XPlots: 5, Plots: 10, Tractors: 10 },
+    requiredWeight: 10,
     requiredCount: 10,
     season0Power: 25,
     previewImage: "/images/actors/capsule_01.webp",
     accent: "amber",
     description:
-      "Emergency survival pod evacuating 10 eligible V1 Farmers through the collapsing orbital lanes. As the exodus grows deadlier, 4 Capsules (40 V1 Farmers) are now needed to forge 1 surviving Space-Farmer.",
+      "Universal V1 evacuation pod (10 pts exact): Farmer = 1 pt, XPLOT = 5 pts, Plot V1 = 10 pts, Tractor V1 = 10 pts. Rescues orphan V1 NFTs in any 10-point mix. Combine 4 Capsules to forge 1 Space-Farmer.",
   },
   {
     key: "space_farmer",

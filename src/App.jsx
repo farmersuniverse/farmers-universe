@@ -127,11 +127,11 @@ const TRACK_ZH = {
   },
   capsule: {
     title: "Escape Capsule（逃生舱）",
-    ratioLabel: "步骤 A：10 名 V1 农夫 → 1 个 Escape Capsule（逃生舱）",
-    shortRatioLabel: "10 名 V1 农夫 → 1 个逃生舱",
-    inputCategoryLabel: "Farmers（农夫）",
+    ratioLabel: "步骤 A：10 分（10 名农夫、2 块 XPLOTS、1 块 V1 农田、1 台 V1 拖拉机或任意 10 分组合）→ 1 个逃生舱",
+    shortRatioLabel: "10 分通用 V1 组合 → 1 个逃生舱",
+    inputCategoryLabel: "Farmers / XPLOTS / Plots / Tractors",
     description:
-      "紧急求生舱，将 10 名符合条件的 V1 农夫撤离崩塌中的轨道航线。随着撤离愈发凶险，现在需要 4 个逃生舱（40 名 V1 农夫）才能铸造 1 名幸存的 Space-Farmer（太空农夫）。",
+      "通用 V1 撤离求生舱（精准 10 分）：V1 农夫 = 1 分、XPLOT = 5 分、V1 农田 = 10 分、V1 拖拉机 = 10 分。支持任意 10 分混搭以拯救零散孤儿 V1 NFT，集齐 4 个逃生舱即可铸造 1 名太空农夫。",
   },
   space_farmer: {
     title: "Space-Farmer（太空农夫）",
@@ -146,7 +146,7 @@ const TRACK_ZH = {
 function localizeTrack(t, tr) {
   const zh = TRACK_ZH[t.key];
   const enShortRatio = t.ratioLabel.replace("Step A: ", "").replace("Step B: ", "");
-  const enInputCategory = t.categoryWeights ? "Plots / XPLOTS" : t.inputCategory;
+  const enInputCategory = t.categoryWeights ? Object.keys(t.categoryWeights).join(" / ") : t.inputCategory;
   return {
     title: tr(t.title, zh?.title || t.title),
     ratioLabel: tr(t.ratioLabel, zh?.ratioLabel || t.ratioLabel),
@@ -565,6 +565,19 @@ export default function App() {
   const isSelectionComplete = selectedWeight === requiredTarget;
 
   function computeAutoBatch() {
+    if (track.key === "capsule" && track.categoryWeights) {
+      // Prefer Farmers first, then XPlots+Farmers, only touching Tractors/Plots when needed
+      const farmers = (userNfts.Farmers || []).map((n) => n.launcher_id);
+      const xplots = (userNfts.XPlots || []).map((n) => n.launcher_id);
+      const tractors = (userNfts.Tractors || []).map((n) => n.launcher_id);
+      const plots = (userNfts.Plots || []).map((n) => n.launcher_id);
+      if (farmers.length >= 10) return farmers.slice(0, 10);
+      if (xplots.length >= 1 && farmers.length >= 5) return [xplots[0], ...farmers.slice(0, 5)];
+      if (xplots.length >= 2) return xplots.slice(0, 2);
+      if (tractors.length >= 1) return [tractors[0]];
+      if (plots.length >= 1) return [plots[0]];
+      return [];
+    }
     if (track.categoryWeights) {
       const plots = (userNfts.Plots || []).map((n) => n.launcher_id);
       const xplots = (userNfts.XPlots || []).map((n) => n.launcher_id);
@@ -1477,7 +1490,7 @@ export default function App() {
                         <strong className="text-slate-900 dark:text-white">Sage Wallet</strong> to load
                         eligible{" "}
                         <strong className="text-slate-900 dark:text-white">
-                          {track.categoryWeights ? "Plots / XPLOTS" : track.inputCategory}
+                          {track.categoryWeights ? Object.keys(track.categoryWeights).join(" / ") : track.inputCategory}
                         </strong>{" "}
                         verified against{" "}
                         <a
@@ -1526,12 +1539,18 @@ export default function App() {
                               {track.categoryWeights && (
                                 <span
                                   className={`text-[9px] shrink-0 font-bold px-1.5 py-0.5 rounded-full ${
-                                    nft.category === "Plots"
+                                    nft.weight >= 10
+                                      ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
+                                      : nft.weight >= 5
+                                      ? "bg-violet-100 text-violet-800 dark:bg-violet-500/20 dark:text-violet-300"
+                                      : nft.weight >= 2
                                       ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
                                       : "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
                                   }`}
                                 >
-                                  {nft.category === "Plots" ? tr("2 pts", "2 分") : tr("1 pt", "1 分")}
+                                  {nft.weight === 1
+                                    ? tr("1 pt", "1 分")
+                                    : tr(`${nft.weight} pts`, `${nft.weight} 分`)}
                                 </span>
                               )}
                             </div>
