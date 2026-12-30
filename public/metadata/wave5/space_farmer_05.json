@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Space-Farmer — Amber-Light Harvester",
+  "description": "Forged in the perilous 5th Rescue evacuation — one Space-Farmer standing for forty V1 Farmers launched across four Escape Capsules. This Amber-Light Harvester keeps orbital greenhouses thriving.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Space-Farmer"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Amber-Light Harvester"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "5th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 140
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 73
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 40 (4 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "space_farmer",
+    "variant_index": 5,
+    "image_filename": "space_farmer_05.png",
+    "image_sha256": "f3af3d9948e66cc3b0c30f8d5762077fb453f86e3fd1c81f40cda7caa1d0db9b",
+    "voyage": "5th Rescue",
+    "wave": "wave5"
+  }
+}

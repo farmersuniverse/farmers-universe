@@ -1,0 +1,67 @@
+{
+  "format": "CHIP-0007",
+  "name": "Space-Farmer — Plasma-Hoe Pioneer",
+  "description": "The lone survivor of forty V1 Farmers who braved the brutal 5th Rescue crossing inside four Escape Capsules. Armed as a Plasma-Hoe Pioneer, they turn scarred asteroid rock into thriving Chapter 1 Space Farms.",
+  "minting_tool": "Farmers Universe Engine",
+  "sensitive_content": false,
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Space-Farmer"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Plasma-Hoe Pioneer"
+    },
+    {
+      "trait_type": "Era",
+      "value": "Orbital Exodus"
+    },
+    {
+      "trait_type": "Voyage",
+      "value": "5th Rescue"
+    },
+    {
+      "trait_type": "Chapter 1 Power",
+      "value": 140
+    },
+    {
+      "trait_type": "Variant Cap",
+      "value": 73
+    },
+    {
+      "trait_type": "Evacuation Odds",
+      "value": "1 in 40 (4 Capsules)"
+    }
+  ],
+  "collection": {
+    "id": "5fa4f9a5-c882-53e5-905e-e424fd71477c",
+    "name": "Farmers Universe",
+    "attributes": [
+      {
+        "type": "description",
+        "value": "Farmers Universe — Orbital Space Farming & Chapter 1 on Chia Network."
+      },
+      {
+        "type": "icon",
+        "value": "https://farmersuniverse.com/images/icon.png"
+      },
+      {
+        "type": "twitter",
+        "value": "FarmersUniverse"
+      },
+      {
+        "type": "website",
+        "value": "https://farmersuniverse.com"
+      }
+    ]
+  },
+  "data": {
+    "category_key": "space_farmer",
+    "variant_index": 1,
+    "image_filename": "space_farmer_01.png",
+    "image_sha256": "17c93cdb129e73acf624170f5ef62c2b7a662bce93e6eaeaf78d7e33da71aaa4",
+    "voyage": "5th Rescue",
+    "wave": "wave5"
+  }
+}
